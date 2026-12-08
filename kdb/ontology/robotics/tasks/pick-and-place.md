@@ -16,7 +16,7 @@ related_match:
 - http://www.ease-crc.org/ont/SOMA.owl#Transporting
 generated:
   by: okf-seed/1
-  at: '2026-12-08T19:48:54Z'
+  at: '2026-12-08T20:38:45Z'
 sources:
 - id: seed-pick-and-place-1
   resource: /papers/2308.12952.pdf

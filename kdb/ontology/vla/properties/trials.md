@@ -6,7 +6,7 @@ datatype: integer
 required: false
 generated:
   by: okf-seed/1
-  at: '2026-12-08T19:48:31Z'
+  at: '2026-12-08T20:38:30Z'
 ---
 
 The number of trials a result was measured over.
