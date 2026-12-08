@@ -1,25 +1,7 @@
-# Tue Dec  8 15:37:03 EST 2026  branch setup-architecture-and-starter  commit a7ac644
+# Tue Dec  8 15:39:19 EST 2026  branch setup-architecture-and-starter  commit 2c6607c
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 1-2 of 37
     model answering...
-Traceback (most recent call last):
-  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/bin/kdb", line 10, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/Users/himanikamuthukumar/Himanika/ai-kdb/kdbagent/cli.py", line 56, in main
-    return _ingest(toml, root, args)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/himanikamuthukumar/Himanika/ai-kdb/kdbagent/cli.py", line 91, in _ingest
-    done = ingest.ingest(ctx, args.pdf, agent, cfg.context, origin=args.origin, allow_last=args.final, progress=True)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/himanikamuthukumar/Himanika/ai-kdb/kdbagent/ingest.py", line 278, in ingest
-    u = run.usage()
-        ^^^^^^^^^^^
-TypeError: 'RunUsage' object is not callable
-[exit 1]
-$ uv run okf-validate kdb
-okf-validate: 0 errors, 0 warnings
-[exit 0]
-$ uv run okf-ground kdb
-okf-ground: 0 errors, 0 warnings
-[exit 0]
+    1 requests, 3840 in / 268 out tokens
+  pages 3-4 of 37
+    model answering...
