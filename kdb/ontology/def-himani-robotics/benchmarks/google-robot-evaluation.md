@@ -2,11 +2,12 @@
 type: Term
 title: Google robot evaluation
 pref_label: Google robot evaluation
-alt_labels: []
+alt_labels:
+- Google Robot tasks
 iri: https://kdb.aegean.ai/vla/def-himani/robotics/benchmarks/google-robot-evaluation
 generated:
   by: okf-seed/1
-  at: '2026-12-08T22:00:22Z'
+  at: '2026-12-08T23:56:35Z'
 sources:
 - id: seed-google-robot-evaluation-1
   resource: /papers/2406.09246.pdf

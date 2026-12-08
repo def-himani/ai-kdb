@@ -5,3 +5,4 @@
 * [Robotics ontology](ontology/robotics/index.md) - seed terms
 * [VLA datasets ontology](ontology/vla-datasets/index.md) - seed terms
 * [def-himani robotics terms ontology](ontology/def-himani-robotics/index.md) - seed terms
+* [def-himani vla-datasets terms ontology](ontology/def-himani-vla-datasets/index.md) - seed terms
