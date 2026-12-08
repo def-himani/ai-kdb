@@ -267,12 +267,20 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
             suite = terms.resolve(r.suite, "benchmarks")
             if (not suite or suite == conds["benchmark"]) and conds["benchmark"]:
                 suite = terms.suite_in(f"{r.column} {r.row}", conds["benchmark"])  # "LIBERO-Long SR" names the suite
+            if r.suite and not suite and norm(r.suite) != norm(r.benchmark):
+                dropped.append(f"result {r.model}/{r.row}/{r.column}: waiting for suite {r.suite!r} (a proposed new "
+                               f"term is added by the terms step; the second pass then writes it)")
+                continue
             conds["suite"] = suite or conds["benchmark"]
             pert = terms.resolve(r.perturbation, "perturbations")
             value = _number(r.value)
             m_iri = reg.find(_clean_name(r.model, method))
             if not all(conds.values()) or value is None or not m_iri:
-                dropped.append(f"result {r.model}/{r.row}/{r.column}: missing condition term, value or model")
+                missing = [f"{k} {getattr(r, k)!r}" for k, v in conds.items() if k != "suite" and not v]
+                missing += [] if value is not None else [f"value {r.value!r}"]
+                missing += [] if m_iri else [f"model {r.model!r}"]
+                dropped.append(f"result {r.model}/{r.row}/{r.column}: waiting for {', '.join(missing)} "
+                               f"(a proposed new term is added by the terms step; the second pass then writes it)")
                 continue
             iri = f"{base}results/{paper.arxiv_id}/{slug(r.table)}/{slug(r.row)}/{slug(r.column)}"
             if iri in results:
