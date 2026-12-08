@@ -1,0 +1,64 @@
+- kind: embodiments
+  label: SpatialVLA
+  alt_labels: []
+  broader: null
+  definition: equips the VLA model with 3D spatial intelligence by exploring aligned
+    spatial representations of robot observation and action signals
+  arxiv: '2501.15830'
+  page: 2
+  quote: SpatialVLA, which equips the VLA model with 3D spatial intelligence by exploring
+    aligned spatial representations of robot observation and action signals.
+- kind: tasks
+  label: Pick Coke Can
+  alt_labels: []
+  broader: null
+  definition: a task from the SimplerEnv benchmark on the Google Robot
+  arxiv: '2501.15830'
+  page: 9
+  quote: We select four tasks from the SimplerEnv benchmark [35], namely “Pick Coke
+    Can” and “Move Near” on the Google Robot, as well as “Put Carrot on Plate” and
+    “Put Eggplant in Yellow Basket” on the WidowX Robot, to dissect the model’s component-wise
+    performance.
+- kind: tasks
+  label: Move Near
+  alt_labels: []
+  broader: null
+  definition: a task from the SimplerEnv benchmark on the Google Robot
+  arxiv: '2501.15830'
+  page: 9
+  quote: We select four tasks from the SimplerEnv benchmark [35], namely “Pick Coke
+    Can” and “Move Near” on the Google Robot, as well as “Put Carrot on Plate” and
+    “Put Eggplant in Yellow Basket” on the WidowX Robot, to dissect the model’s component-wise
+    performance.
+- kind: tasks
+  label: Put Carrot on Plate
+  alt_labels: []
+  broader: null
+  definition: a task from the SimplerEnv benchmark on the WidowX Robot
+  arxiv: '2501.15830'
+  page: 9
+  quote: We select four tasks from the SimplerEnv benchmark [35], namely “Pick Coke
+    Can” and “Move Near” on the Google Robot, as well as “Put Carrot on Plate” and
+    “Put Eggplant in Yellow Basket” on the WidowX Robot, to dissect the model’s component-wise
+    performance.
+- kind: tasks
+  label: Put Eggplant in Yellow Basket
+  alt_labels: []
+  broader: null
+  definition: a task from the SimplerEnv benchmark on the WidowX Robot
+  arxiv: '2501.15830'
+  page: 9
+  quote: We select four tasks from the SimplerEnv benchmark [35], namely “Pick Coke
+    Can” and “Move Near” on the Google Robot, as well as “Put Carrot on Plate” and
+    “Put Eggplant in Yellow Basket” on the WidowX Robot, to dissect the model’s component-wise
+    performance.
+- kind: benchmarks
+  label: Stanford Hydra
+  alt_labels: []
+  broader: null
+  definition: A dataset/benchmark used in the training mixture for SpatialVLA.
+  arxiv: '2501.15830'
+  page: 14
+  quote: 'The training dataset is primarily composed of: Bridge (15.34%), Fractal
+    (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford
+    Hydra (5.15%) and Language Table (5.06%).'
