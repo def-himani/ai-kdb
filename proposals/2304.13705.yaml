@@ -1,0 +1,145 @@
+- kind: tasks
+  label: fine manipulation
+  alt_labels: []
+  broader: null
+  definition: Tasks that require precision, careful coordination of contact forces,
+    and closed-loop visual feedback.
+  arxiv: '2304.13705'
+  page: 1
+  quote: ALOHA is capable of precise, contact-rich, and dynamic tasks.
+- kind: embodiments
+  label: ViperX 6dof Arm
+  alt_labels: []
+  broader: null
+  definition: A low-cost 6-DoF robot arm used as the follower in the ALOHA system.
+  arxiv: '2304.13705'
+  page: 3
+  quote: We build our system with only off-the-shelf robots and a handful of 3D printed
+    parts, allowing non-experts to assemble it in less than 2 hours.
+- kind: tasks
+  label: Slide Ziploc
+  alt_labels: []
+  broader: null
+  definition: Grasping and opening the slider of a ziploc bag using two robot arms.
+  arxiv: '2304.13705'
+  page: 6
+  quote: the right gripper needs to accurately grasp the slider of the ziploc bag
+    and open it, with the left gripper securing the body of the bag.
+- kind: tasks
+  label: Slot Battery
+  alt_labels: []
+  broader: null
+  definition: Inserting a battery into a remote controller slot using bimanual manipulation.
+  arxiv: '2304.13705'
+  page: 6
+  quote: the right gripper needs to first place the battery into the slot of the remote
+    controller, then using the tip of fingers to delicately push in the edge of the
+    battery, until it is fully inserted.
+- kind: tasks
+  label: Open Cup
+  alt_labels: []
+  broader: null
+  definition: Opening the lid of a small condiment cup using bimanual coordination.
+  arxiv: '2304.13705'
+  page: 6
+  quote: the goal is to open the lid of a small condiment cup.
+- kind: tasks
+  label: Thread Velcro
+  alt_labels: []
+  broader: null
+  definition: Inserting one end of a velcro cable tie into a loop at the other end.
+  arxiv: '2304.13705'
+  page: 6
+  quote: The goal of Thread Velcro is to insert one end of a velcro cable tie into
+    the small loop attached to other end.
+- kind: tasks
+  label: Prep Tape
+  alt_labels: []
+  broader: null
+  definition: Cutting and hanging a segment of tape on the edge of a cardboard box.
+  arxiv: '2304.13705'
+  page: 6
+  quote: the goal is to hang a small segment of the tape on the edge of a cardboard
+    box.
+- kind: tasks
+  label: Put On Shoe
+  alt_labels: []
+  broader: null
+  definition: Putting a shoe on a mannequin foot and securing the strap.
+  arxiv: '2304.13705'
+  page: 6
+  quote: the goal is to put the shoe on a fixed manniquin foot, and secure it with
+    the shoe’s velcro strap.
+- kind: tasks
+  label: Transfer Cube
+  alt_labels: []
+  broader: null
+  definition: Picking up a cube and transferring it to the other arm's gripper in
+    simulation.
+  arxiv: '2304.13705'
+  page: 6
+  quote: the right arm needs to first pick up the red cube lying on the table, then
+    place it inside the gripper of the other arm.
+- kind: tasks
+  label: Bimanual Insertion
+  alt_labels: []
+  broader: null
+  definition: Picking up a socket and peg and inserting them in mid-air in simulation.
+  arxiv: '2304.13705'
+  page: 6
+  quote: the left and right arms need to pick up the socket and peg respectively,
+    and then insert in mid-air so the peg touches the “pins” inside the socket.
+- kind: benchmarks
+  label: benchmarks
+  alt_labels: []
+  broader: null
+  definition: simulated task evaluation environment
+  arxiv: '2304.13705'
+  page: 8
+  quote: 'For the two simulated tasks, we collect two types of demonstrations: one
+    type with a scripted policy and one with human demonstrations.'
+- kind: embodiments
+  label: embodiments
+  alt_labels: []
+  broader: null
+  definition: ALOHA robot used for teleoperation and evaluation
+  arxiv: '2304.13705'
+  page: 8
+  quote: ALOHA teleoperation.
+- kind: roles
+  label: models
+  alt_labels: []
+  broader: null
+  definition: an imitation learning baseline model using a convolutional network and
+    MLP
+  arxiv: '2304.13705'
+  page: 8
+  quote: BC-ConvMLP is the simplest yet most widely used baseline [69, 26], which
+    processes the current image observations with a convolutional network, whose output
+    features are concatenated with the joint positions to predict the action.
+- kind: tasks
+  label: tasks
+  alt_labels: []
+  broader: null
+  definition: a simulated task of transferring a cube between robot arms
+  arxiv: '2304.13705'
+  page: 8
+  quote: Cube Transfer. Transfer the red cube to the other arm.
+- kind: benchmarks
+  label: ALOHA real-world evaluation
+  alt_labels: []
+  broader: null
+  definition: real-world tasks evaluation
+  arxiv: '2304.13705'
+  page: 9
+  quote: For real-world tasks, we run one seed and evaluate with 25 trials.
+- kind: tasks
+  label: Cup Open
+  alt_labels: []
+  broader: null
+  definition: real-world task
+  arxiv: '2304.13705'
+  page: 9
+  quote: Our method ACT reaches 84% success for Cup Open, 20% for Thread Velcro, 64%
+    for Prep Tape and 92% for Put On Shoe, again outperforming BeT, which achieve
+    zero final success on these challenging tasks.
