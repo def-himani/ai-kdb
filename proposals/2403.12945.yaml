@@ -1,0 +1,210 @@
+- kind: embodiments
+  label: DROID robot platform
+  alt_labels: []
+  broader: null
+  definition: A portable hardware platform for data collection featuring a Franka
+    Panda arm, Zed cameras, and Oculus Quest 2 headset.
+  arxiv: '2403.12945'
+  page: 4
+  quote: The setup consists of a Franka Panda 7DoF robot arm, two adjustable Zed 2
+    stereo cameras, a wrist-mounted Zed Mini stereo camera, and an Oculus Quest 2
+    headset with controllers for teleoperation.
+- kind: embodiments
+  label: Robotiq 2F-85 gripper
+  alt_labels: []
+  broader: null
+  definition: A gripper equipped on the Franka Emika Panda arm.
+  arxiv: '2403.12945'
+  page: 4
+  quote: The robot arm is equipped with a Robotiq 2F-85 gripper and is mounted on
+    a height-adjustable standing desk with wheels so it can easily move between scenes
+    and buildings.
+- kind: embodiments
+  label: Polymetis controller
+  alt_labels: []
+  broader: null
+  definition: The controller used for the DROID robot platform.
+  arxiv: '2403.12945'
+  page: 4
+  quote: We use the Polymetis controller [33] and record actions both in robot joint
+    space and in end-effector space at a control frequency of 15Hz.
+- kind: embodiments
+  label: Franka robot control box
+  alt_labels: []
+  broader: null
+  definition: Control box for the Franka robot.
+  arxiv: '2403.12945'
+  page: 4
+  quote: The setup is completed with the Franka robot control box, a NUC that hosts
+    the Polymetis server and an Alienware laptop that runs our data collection GUI
+    (see Section III-B).
+- kind: embodiments
+  label: Meta Quest 2 headset
+  alt_labels: []
+  broader: null
+  definition: Controllers used for teleoperation to control the robot arm and gripper.
+  arxiv: '2403.12945'
+  page: 4
+  quote: For teleoperation, we use the controllers of a Meta Quest 2 headset to control
+    the pose of the arm in 6D space as well as the gripper in continuous space.
+- kind: embodiments
+  label: Zed 2 stereo cameras
+  alt_labels: []
+  broader: null
+  definition: Adjustable stereo cameras used for the DROID setup.
+  arxiv: '2403.12945'
+  page: 4
+  quote: The setup consists of a Franka Panda 7DoF robot arm, two adjustable Zed 2
+    stereo cameras, a wrist-mounted Zed Mini stereo camera, and an Oculus Quest 2
+    headset with controllers for teleoperation.
+- kind: embodiments
+  label: Zed Mini stereo camera
+  alt_labels: []
+  broader: null
+  definition: Wrist-mounted stereo camera used for the DROID setup.
+  arxiv: '2403.12945'
+  page: 4
+  quote: The setup consists of a Franka Panda 7DoF robot arm, two adjustable Zed 2
+    stereo cameras, a wrist-mounted Zed Mini stereo camera, and an Oculus Quest 2
+    headset with controllers for teleoperation.
+- kind: embodiments
+  label: height-adjustable desk
+  alt_labels: []
+  broader: null
+  definition: A portable desk used to mount the robot and cameras.
+  arxiv: '2403.12945'
+  page: 4
+  quote: Everything is mounted on a portable, height-adjustable desk for quick scene
+    changes.
+- kind: embodiments
+  label: Alienware laptop
+  alt_labels: []
+  broader: null
+  definition: Laptop that runs the data collection GUI.
+  arxiv: '2403.12945'
+  page: 4
+  quote: The setup is completed with the Franka robot control box, a NUC that hosts
+    the Polymetis server and an Alienware laptop that runs our data collection GUI
+    (see Section III-B).
+- kind: embodiments
+  label: NUC
+  alt_labels: []
+  broader: null
+  definition: Computer that hosts the Polymetis server.
+  arxiv: '2403.12945'
+  page: 4
+  quote: The setup is completed with the Franka robot control box, a NUC that hosts
+    the Polymetis server and an Alienware laptop that runs our data collection GUI
+    (see Section III-B).
+- kind: perturbations
+  label: scene augmentations
+  alt_labels: []
+  broader: null
+  definition: Changes to the environment such as nudges to the mobile base, camera
+    movement, lighting changes, or object modification.
+  arxiv: '2403.12945'
+  page: 4
+  quote: the GUI periodically prompts the data collector to perform randomly sampled
+    “scene augmentations” like nudges to the mobile base, moving and re-calibrating
+    the 3rd person cameras, changing the room lighting, and adding or removing items
+    within the scene.
+- kind: perturbations
+  label: nudges to the mobile base
+  alt_labels: []
+  broader: null
+  definition: A type of scene augmentation.
+  arxiv: '2403.12945'
+  page: 4
+  quote: the GUI periodically prompts the data collector to perform randomly sampled
+    “scene augmentations” like nudges to the mobile base, moving and re-calibrating
+    the 3rd person cameras, changing the room lighting, and adding or removing items
+    within the scene.
+- kind: perturbations
+  label: moving and re-calibrating the 3rd person cameras
+  alt_labels: []
+  broader: null
+  definition: A type of scene augmentation.
+  arxiv: '2403.12945'
+  page: 4
+  quote: the GUI periodically prompts the data collector to perform randomly sampled
+    “scene augmentations” like nudges to the mobile base, moving and re-calibrating
+    the 3rd person cameras, changing the room lighting, and adding or removing items
+    within the scene.
+- kind: perturbations
+  label: adding or removing items within the scene
+  alt_labels: []
+  broader: null
+  definition: A type of scene augmentation.
+  arxiv: '2403.12945'
+  page: 4
+  quote: the GUI periodically prompts the data collector to perform randomly sampled
+    “scene augmentations” like nudges to the mobile base, moving and re-calibrating
+    the 3rd person cameras, changing the room lighting, and adding or removing items
+    within the scene.
+- kind: perturbations
+  label: changing the room lighting
+  alt_labels: []
+  broader: null
+  definition: A type of scene augmentation.
+  arxiv: '2403.12945'
+  page: 4
+  quote: the GUI periodically prompts the data collector to perform randomly sampled
+    “scene augmentations” like nudges to the mobile base, moving and re-calibrating
+    the 3rd person cameras, changing the room lighting, and adding or removing items
+    within the scene.
+- kind: benchmarks
+  label: scene types
+  alt_labels: []
+  broader: null
+  definition: A set of 10 categories used to classify the environments in the DROID
+    dataset.
+  arxiv: '2403.12945'
+  page: 6
+  quote: We define 10 scene types (see Fig. 4) and use GPT-4V to determine the scene
+    type for a given episode in DROID (see Appendix C for the used prompt).
+- kind: embodiments
+  label: DROID hardware stack
+  alt_labels: []
+  broader: null
+  definition: The hardware stack used for robot policy evaluations in the DROID dataset
+    study.
+  arxiv: '2403.12945'
+  page: 7
+  quote: All experiments use the DROID hardware stack for policy evaluations.
+- kind: collection
+  label: Distributed Robot Interaction
+  alt_labels: []
+  broader: null
+  definition: A method of collecting robot interaction data across multiple distributed
+    labs.
+  arxiv: '2403.12945'
+  page: 9
+  quote: In this work, we introduced DROID (Distributed Robot Interaction Dataset),
+    a new robot manipulation dataset with a large diversity of scenes, tasks, objects
+    and viewpoints.
+- kind: benchmarks
+  label: DROID dataset
+  alt_labels: []
+  broader: null
+  definition: A dataset containing robot trajectories from 2,080 unique scene IDs.
+  arxiv: '2403.12945'
+  page: 15
+  quote: In total, there are 2,080 unique scene IDs in the dataset.
+- kind: benchmarks
+  label: DROID
+  alt_labels: []
+  broader: null
+  definition: A large-scale dataset of robotics manipulation data used for camera
+    calibration.
+  arxiv: '2403.12945'
+  page: 22
+  quote: Calibrating a large-scale dataset like DROID is a challenging task.
+- kind: collection
+  label: robotics manipulation datasets
+  alt_labels: []
+  broader: null
+  definition: robotics manipulation datasets
+  arxiv: '2403.12945'
+  page: 24
+  quote: DROID features a long tail of diverse verb classes that is only matched by
+    Bridge V2, while the RH20T and RT-1 datasets have a more constrained set of skills.
