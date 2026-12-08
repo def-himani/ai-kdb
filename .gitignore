@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+# The lake is submitted with `kdb export` to Google Drive, not through git.
+lake/
+# Images written by `ask --show`
+show/

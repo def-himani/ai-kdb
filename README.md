@@ -16,3 +16,17 @@ Private repository for the AI project.
 3. Open the terminal in VS Code (`` Ctrl+` ``). It opens in the repository folder.
 4. Run `claude` and sign in with your Claude account the first time.
 5. Optionally, run `/init` inside Claude Code to create a `CLAUDE.md` describing the project.
+
+## Project layout
+
+See [docs/architecture.md](docs/architecture.md) for the design and [docs/runbook.md](docs/runbook.md)
+for the exact commands to run, in order.
+
+## Submission links
+
+All links must open without requesting access.
+
+- Shared Google Drive folder (lake exports): _TODO_
+- Submission 1 export: _TODO_
+- Submission 2 export and findings report: _TODO_
+- Demo video: _TODO_
