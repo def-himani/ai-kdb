@@ -1,0 +1,239 @@
+- kind: benchmarks
+  label: Open X-Embodiment (OXE) Repository
+  alt_labels: []
+  broader: null
+  definition: a dataset with 22 different robotic embodiments from 21 different institutions
+    that can enable the robotics community to pursue further research on X-embodiment
+    models, along with open-source tools to facilitate such research.
+  arxiv: '2310.08864'
+  page: 2
+  quote: We assemble a dataset from 22 different robots collected through a collaboration
+    between 21 institutions, demonstrating 527 skills (160266 tasks).
+- kind: tasks
+  label: RT-1-X
+  alt_labels: []
+  broader: null
+  definition: An architecture designed for robotics based on RT-1 adapted for X-embodiment.
+  arxiv: '2310.08864'
+  page: 4
+  quote: RT-1-X is an architecture designed for robotics, with a FiLM [116] conditioned
+    EfficientNet [117] and a Transformer [118].
+- kind: tasks
+  label: RT-2-X
+  alt_labels: []
+  broader: null
+  definition: An architecture based on RT-2 adapted for X-embodiment.
+  arxiv: '2310.08864'
+  page: 4
+  quote: RT-2-X builds on a VLM backbone by representing actions as another language,
+    and training action text tokens together with vision-language data.
+- kind: tasks
+  label: RT-1
+  alt_labels: []
+  broader: null
+  definition: A Transformer-based architecture designed for robotic control.
+  arxiv: '2310.08864'
+  page: 4
+  quote: RT-1 [8] is a 35M parameter network built on a Transformer architecture [118]
+    and designed for robotic control, as shown in Fig. 3.
+- kind: tasks
+  label: RT-2
+  alt_labels: []
+  broader: null
+  definition: A family of large vision-language-action models (VLAs).
+  arxiv: '2310.08864'
+  page: 4
+  quote: RT-2 [9] is a family of large vision-language-action models (VLAs) trained
+    on Internet-scale vision and language data along with robotic control data.
+- kind: tasks
+  label: discretized end-effector actions
+  alt_labels: []
+  broader: null
+  definition: Actions tokenized into 256 bins uniformly distributed along each of
+    eight dimensions.
+  arxiv: '2310.08864'
+  page: 4
+  quote: RT-1-X and RT-2-X both take images and a text instruction as input and output
+    discretized end-effector actions.
+- kind: benchmarks
+  label: Kitchen Manipulation
+  alt_labels: []
+  broader: null
+  definition: A small-scale dataset domain for robot evaluation.
+  arxiv: '2310.08864'
+  page: 5
+  quote: For small-scale dataset experiments, we use Kitchen Manipulation [128], Cable
+    Routing [129], NYU Door Opening [130], AUTOLab UR5 [132], and Robot Play [134].
+- kind: benchmarks
+  label: Cable Routing
+  alt_labels: []
+  broader: null
+  definition: A small-scale dataset domain for robot evaluation.
+  arxiv: '2310.08864'
+  page: 5
+  quote: For small-scale dataset experiments, we use Kitchen Manipulation [128], Cable
+    Routing [129], NYU Door Opening [130], AUTOLab UR5 [132], and Robot Play [134].
+- kind: benchmarks
+  label: NYU Door Opening
+  alt_labels: []
+  broader: null
+  definition: A small-scale dataset domain for robot evaluation.
+  arxiv: '2310.08864'
+  page: 5
+  quote: For small-scale dataset experiments, we use Kitchen Manipulation [128], Cable
+    Routing [129], NYU Door Opening [130], AUTOLab UR5 [132], and Robot Play [134].
+- kind: benchmarks
+  label: AUTOLab UR5
+  alt_labels: []
+  broader: null
+  definition: A small-scale dataset domain for robot evaluation.
+  arxiv: '2310.08864'
+  page: 5
+  quote: For small-scale dataset experiments, we use Kitchen Manipulation [128], Cable
+    Routing [129], NYU Door Opening [130], AUTOLab UR5 [132], and Robot Play [134].
+- kind: benchmarks
+  label: Robot Play
+  alt_labels: []
+  broader: null
+  definition: A small-scale dataset domain for robot evaluation.
+  arxiv: '2310.08864'
+  page: 5
+  quote: For small-scale dataset experiments, we use Kitchen Manipulation [128], Cable
+    Routing [129], NYU Door Opening [130], AUTOLab UR5 [132], and Robot Play [134].
+- kind: benchmarks
+  label: Bridge evaluation
+  alt_labels: []
+  broader: null
+  definition: Large-scale dataset evaluation for the Bridge dataset.
+  arxiv: '2310.08864'
+  page: 5
+  quote: 'For large-scale dataset experiments, we consider Bridge [95] and RT-1 [8]
+    for in-distribution evaluation and use their respective robots: WidowX and Google
+    Robot.'
+- kind: benchmarks
+  label: RT-1 evaluation
+  alt_labels: []
+  broader: null
+  definition: Large-scale dataset evaluation for the RT-1 dataset.
+  arxiv: '2310.08864'
+  page: 5
+  quote: 'For large-scale dataset experiments, we consider Bridge [95] and RT-1 [8]
+    for in-distribution evaluation and use their respective robots: WidowX and Google
+    Robot.'
+- kind: benchmarks
+  label: Google Robot Emergent Skills evaluation
+  alt_labels: []
+  broader: null
+  definition: Evaluation of emergent skills on the Google Robot.
+  arxiv: '2310.08864'
+  page: 6
+  quote: To investigate the transfer of knowledge across robots, we conduct experiments
+    with the Google Robot, assessing the performance on tasks like the ones shown
+    in Fig. 5.
+- kind: benchmarks
+  label: Google Robot Generalization evaluation
+  alt_labels: []
+  broader: null
+  definition: Evaluation of generalization properties on the Google Robot.
+  arxiv: '2310.08864'
+  page: 6
+  quote: We first conduct the same evaluation of generalization properties as proposed
+    in [9], testing for the ability to manipulate unseen objects in unseen environments
+    and against unseen backgrounds.
+- kind: roles
+  label: Web-pretraining
+  alt_labels: []
+  broader: null
+  definition: Web-based pre-training of a model.
+  arxiv: '2310.08864'
+  page: 6
+  quote: Web-based pre-training of the model is critical to achieving a high performance
+    for the large models (row (4) vs row (6)).
+- kind: perturbations
+  label: history of images
+  alt_labels: []
+  broader: null
+  definition: Including a short history of images to improve generalization.
+  arxiv: '2310.08864'
+  page: 6
+  quote: including a short history of images significantly improves generalization
+    performance (row (4) vs row (5)).
+- kind: benchmarks
+  label: Emergent Skills Evaluation
+  alt_labels: []
+  broader: null
+  definition: Evaluation of skills that are not present in the RT-2 dataset but occur
+    in the Bridge dataset.
+  arxiv: '2310.08864'
+  page: 6
+  quote: Comparing rows (1) and (2), we find that RT-2-X outperforms RT-2 by ∼ 3×,
+    suggesting that incorporating data from other robots into the training improves
+    the range of tasks that can be performed even by a robot that already has large
+    amounts of data available.
+- kind: benchmarks
+  label: Generalization Evaluation
+  alt_labels: []
+  broader: null
+  definition: Testing for the ability to manipulate unseen objects in unseen environments
+    and against unseen backgrounds.
+  arxiv: '2310.08864'
+  page: 6
+  quote: We find that RT-2 and RT-2-X perform roughly on par (Table II, rows (1) and
+    (2), last column).
+- kind: benchmarks
+  label: Real robot evaluation in Table I
+  alt_labels: []
+  broader: null
+  definition: Real robot evaluations across different labs and embodiments as presented
+    in Table I.
+  arxiv: '2310.08864'
+  page: 5
+  quote: The lab logos indicate the physical location of real robot evaluation, and
+    the robot pictures indicate the embodiment used for the evaluation.
+- kind: benchmarks
+  label: RT-1 paper 6 skills evaluation in Table I
+  alt_labels: []
+  broader: null
+  definition: Evaluation based on 6 skills from the RT-1 paper.
+  arxiv: '2310.08864'
+  page: 5
+  quote: 'For large-scale dataset experiments, we consider Bridge [95] and RT-1 [8]
+    for in-distribution evaluation and use their respective robots: WidowX and Google
+    Robot.'
+- kind: benchmarks
+  label: Bridge evaluation in Table I
+  alt_labels: []
+  broader: null
+  definition: Evaluation of the Bridge dataset in Table I.
+  arxiv: '2310.08864'
+  page: 5
+  quote: The lab logos indicate the physical location of real robot evaluation, and
+    the robot pictures indicate the embodiment used for the evaluation.
+- kind: benchmarks
+  label: Bridge evaluation in Table I (RAIL Lab)
+  alt_labels: []
+  broader: null
+  definition: Evaluation of the Bridge dataset at the RAIL Lab in Table I.
+  arxiv: '2310.08864'
+  page: 5
+  quote: The lab logos indicate the physical location of real robot evaluation, and
+    the robot pictures indicate the embodiment used for the evaluation.
+- kind: benchmarks
+  label: Bridge evaluation in Table I (IRIS)
+  alt_labels: []
+  broader: null
+  definition: Evaluation of the Bridge dataset at IRIS in Table I.
+  arxiv: '2310.08864'
+  page: 5
+  quote: The lab logos indicate the physical location of real robot evaluation, and
+    the robot pictures indicate the embodiment used for the evaluation.
+- kind: benchmarks
+  label: RT-1 paper 6 skills evaluation in Table I (Google Robotic Lab)
+  alt_labels: []
+  broader: null
+  definition: Evaluation of the RT-1 paper 6 skills at Google Robotic Lab in Table
+    I.
+  arxiv: '2310.08864'
+  page: 5
+  quote: The lab logos indicate the physical location of real robot evaluation, and
+    the robot pictures indicate the embodiment used for the evaluation.
