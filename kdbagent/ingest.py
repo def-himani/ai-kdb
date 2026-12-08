@@ -191,7 +191,7 @@ class Ingested:
 
 
 def make_agent(model, root: Path | None = None, settings: dict | None = None) -> Agent[Chunk, ChunkFacts]:
-    agent = extraction_agent(model, ChunkFacts, INSTRUCTIONS, root=root, settings=settings, retries=3)
+    agent = extraction_agent(model, ChunkFacts, INSTRUCTIONS, root=root, settings=settings, retries=4)
     terms = Terms.load(root) if root is not None else None
 
     @agent.output_validator
@@ -281,15 +281,30 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
     async def one(group: list[int], gate: asyncio.Semaphore) -> ChunkFacts | None:
         prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
         guard.check(prompt, context)
+        split = False
         async with gate:
             try:
                 run = await agent.run(prompt, deps=Chunk(paper.pdf, group),
                                       event_stream_handler=_progress if progress and workers == 1 else None,
                                       model_settings={"timeout": 240, **extra},
-                                      usage_limits=UsageLimits(request_limit=12))
-            except AgentRunError as e:  # gave up on this chunk: keep going with the rest of the paper
-                print(f"  pages {group[0]}-{group[-1]}: skipped: {e}", file=sys.stderr, flush=True)
-                return None
+                                      usage_limits=UsageLimits(request_limit=16))
+            except AgentRunError as e:
+                if len(group) > 1:  # try its pages one at a time, a smaller task for the model
+                    print(f"  pages {group[0]}-{group[-1]}: retrying page by page ({e})", file=sys.stderr, flush=True)
+                    split = True
+                else:
+                    print(f"  page {group[0]}: skipped: {e}", file=sys.stderr, flush=True)
+                    return None
+        if split:
+            parts = [await one([p], gate) for p in group]
+            merged = ChunkFacts()
+            for part in parts:
+                if part:
+                    for name in ("models", "datasets", "trained_on", "results", "new_terms"):
+                        getattr(merged, name).extend(getattr(part, name))
+                    merged.paper_title = merged.paper_title or part.paper_title
+                    merged.method_name = merged.method_name or part.method_name
+            return merged
         u = run.usage() if callable(run.usage) else run.usage
         print(f"  pages {group[0]}-{group[-1]} of {len(texts)}: {u.requests} requests, "
               f"{u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
