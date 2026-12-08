@@ -1,27 +1,32 @@
-# Tue Dec  8 15:47:37 EST 2026  branch setup-architecture-and-starter  commit 0613983
+# Tue Dec  8 16:25:15 EST 2026  branch setup-architecture-and-starter  commit a82296f
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
-  pages 1-2 of 37: 1 requests, 5806 in / 481 out tokens
-  pages 7-8 of 37: 1 requests, 6232 in / 1067 out tokens
-  pages 11-12 of 37: 1 requests, 6733 in / 277 out tokens
-  pages 13-14 of 37: 1 requests, 6816 in / 119 out tokens
-  pages 15-16 of 37: 1 requests, 4490 in / 140 out tokens
-  pages 17-18 of 37: 2 requests, 9485 in / 1609 out tokens
-  pages 19-20 of 37: 1 requests, 3402 in / 34 out tokens
-  pages 5-6: skipped: Exceeded maximum output retries (3)
-  pages 21-22 of 37: 1 requests, 4965 in / 2589 out tokens
-  pages 23-24 of 37: 1 requests, 5894 in / 142 out tokens
-  pages 25-26 of 37: 1 requests, 6106 in / 312 out tokens
-  pages 27-28 of 37: 1 requests, 3500 in / 142 out tokens
-  pages 29-30 of 37: 1 requests, 3351 in / 220 out tokens
-  pages 9-10 of 37: 7 requests, 52195 in / 3991 out tokens
-  pages 31-32 of 37: 3 requests, 19344 in / 4105 out tokens
-  pages 37-37: skipped: The next request would exceed the request_limit of 12. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  pages 35-36 of 37: 2 requests, 8640 in / 131999 out tokens
-  pages 33-34 of 37: 2 requests, 9400 in / 132270 out tokens
-  pages 3-4: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/62214bdc4a379f2beae13ad3b2ac622dbdc314eebce842dde08aeca3d86fc984 $1.08 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/62214bdc4a379f2beae13ad3b2ac622dbdc314eebce842dde08aeca3d86fc984, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.078604809, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/62214bdc4a379f2beae13ad3b2ac622dbdc314eebce842dde08aeca3d86fc984'}}
-  40 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
-48 facts, 46 rows written, 1 dropped
-dropped result OpenVLA/Mean Success Rate/OpenVLA: missing condition term, value or model
+  pages 1-2 of 37: 4 requests, 100164 in / 17456 out tokens
+  pages 9-10 of 37: 1 requests, 6578 in / 681 out tokens
+  pages 3-4 of 37: 1 requests, 4307 in / 262 out tokens
+  pages 13-14 of 37: 1 requests, 7015 in / 51 out tokens
+  pages 7-8 of 37: 1 requests, 4465 in / 658 out tokens
+  pages 15-16 of 37: 1 requests, 6656 in / 51 out tokens
+  pages 17-18 of 37: 1 requests, 4479 in / 53 out tokens
+  pages 19-20 of 37: 1 requests, 3601 in / 28 out tokens
+  pages 11-12 of 37: 2 requests, 10204 in / 466 out tokens
+  pages 21-22 of 37: 1 requests, 5164 in / 190 out tokens
+  pages 23-24 of 37: 1 requests, 4126 in / 143 out tokens
+  pages 27-28 of 37: 1 requests, 3699 in / 141 out tokens
+  pages 29-30 of 37: 1 requests, 3550 in / 299 out tokens
+  pages 25-26 of 37: 3 requests, 27846 in / 8815 out tokens
+  pages 35-36 of 37: 2 requests, 8885 in / 8763 out tokens
+  pages 5-6: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 33-34 of 37: 2 requests, 14476 in / 13227 out tokens
+  pages 5-5 of 37: 3 requests, 10331 in / 717 out tokens
+  pages 6-6 of 37: 1 requests, 3163 in / 57 out tokens
+  pages 37-37 of 37: 2 requests, 9108 in / 4693 out tokens
+  pages 31-32: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 31-31 of 37: 2 requests, 6142 in / 415 out tokens
+  pages 32-32 of 37: 1 requests, 5983 in / 7123 out tokens
+  read all pages: 66 facts; writing rows...
+  53 rows written; checking them with okf-validate and okf-ground...
+  23 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
+66 facts, 53 rows written, 0 dropped
 [exit 0]
 $ uv run okf-validate kdb
 okf-validate: 0 errors, 0 warnings

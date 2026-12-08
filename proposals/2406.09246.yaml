@@ -1,361 +1,216 @@
 - kind: benchmarks
-  label: RT-2-X evaluation
+  label: N/A
   alt_labels: []
   broader: null
-  definition: A set of 29 tasks across multiple robot embodiments used to compare
-    OpenVLA with RT-2-X.
+  definition: 29 evaluation tasks on the WidowX and GoogleRobot embodiments
+  arxiv: '2406.09246'
+  page: 2
+  quote: As a product of increased data diversity and new model components, OpenVLA
+    outperforms the 55B-parameter RT-2-X model [1, 7], the prior state-of-the-art
+    VLA, by 16.5% absolute success rate across 29 evaluation tasks on the WidowX and
+    GoogleRobot embodiments.
+- kind: tasks
+  label: generalist manipulation
+  alt_labels: []
+  broader: null
+  definition: generalist robot manipulation policies
   arxiv: '2406.09246'
   page: 1
-  quote: OpenVLA demonstrates strong results for generalist manipulation, outperforming
-    closed models such as RT-2-X(55B) by 16.5% in absolute task success rate across
-    29 tasks and multiple robot embodiments, with 7x fewer parameters.
-- kind: benchmarks
-  label: BridgeData V2
+  quote: OpenVLA sets a new state of the art for generalist robot manipulation policies.
+- kind: embodiments
+  label: Llama 2 7B
   alt_labels: []
   broader: null
-  definition: An evaluation suite for the WidowX robot.
+  definition: a Llama 2 7B-parameter large language model
   arxiv: '2406.09246'
-  page: 7
-  quote: 'WeevaluateOpenVLA’sperformance“out-of-the-box”ontworobot embodiments: the
-    WidowX robot from the BridgeData V2 evaluations [6] (see Fig. 1, left) and the
-    mobile manipulation robot from the RT-1 and RT-2 evaluations [2, 7] (“Google robot”;
-    see Fig.1,middle).'
-- kind: benchmarks
-  label: Google robot evaluations
-  alt_labels: []
-  broader: null
-  definition: An evaluation suite for the mobile manipulation robot used in RT-1 and
-    RT-2.
-  arxiv: '2406.09246'
-  page: 7
-  quote: 'WeevaluateOpenVLA’sperformance“out-of-the-box”ontworobot embodiments: the
-    WidowX robot from the BridgeData V2 evaluations [6] (see Fig. 1, left) and the
-    mobile manipulation robot from the RT-1 and RT-2 evaluations [2, 7] (“Google robot”;
-    see Fig.1,middle).'
+  page: 4
+  quote: the LLM backbone, a Llama 2 7B-parameter large language model[10].
 - kind: embodiments
   label: Franka-Tabletop
   alt_labels: []
   broader: null
-  definition: A stationary, table-mounted Franka Emika Panda 7-DoF robot arm.
+  definition: Franka-Tabletop, a stationary, table-mounted Franka Emika Panda 7-DoF
+    robot arm
   arxiv: '2406.09246'
   page: 8
-  quote: 'WetestOpenVLAin twosetups: Franka-Tabletop,astationary,table-mountedFrankaEmikaPanda7-DoFrobotarm;
-    andFranka-DROID,theFrankarobotarmsetupfromtherecentlyreleasedDROIDdataset[11],'
+  quote: Franka-Tabletop, a stationary, table-mounted Franka Emika Panda 7-DoF robot
+    arm
 - kind: embodiments
   label: Franka-DROID
   alt_labels: []
   broader: null
-  definition: The Franka robot arm setup from the DROID dataset.
+  definition: Franka-DROID, the Franka robot arm setup from the recently released
+    DROID dataset[11]
   arxiv: '2406.09246'
   page: 8
-  quote: 'WetestOpenVLAin twosetups: Franka-Tabletop,astationary,table-mountedFrankaEmikaPanda7-DoFrobotarm;
-    andFranka-DROID,theFrankarobotarmsetupfromtherecentlyreleasedDROIDdataset[11],'
-- kind: benchmarks
-  label: Franka Emika Panda tasks
-  alt_labels: []
-  broader: null
-  definition: seven Franka Emika Panda tasks (10–150 demonstrations each)
-  arxiv: '2406.09246'
-  page: 9
-  quote: We evaluate the state-of-the-art Diffusion Policy trained from scratchonsevenFrankaEmikaPandatasks(10–150demonstrationseach),aswellasgeneralistrobotpoliciesOctoandOpenVLAfine-tunedonthesamedata.
-- kind: benchmarks
-  label: BridgeData V2 tasks
-  alt_labels: []
-  broader: null
-  definition: A set of representative robotic tasks from the BridgeData V2 dataset
-    used for evaluation.
-  arxiv: '2406.09246'
-  page: 11
-  quote: Concretely, we investigate serving the OpenVLA model with 8-bit and 4-bit
-    precision on 8 representative BridgeData V2 tasks.
-- kind: collection
-  label: Droid
-  alt_labels: []
-  broader: null
-  definition: A large-scale in-the-wild robot manipulation dataset.
-  arxiv: '2406.09246'
-  page: 13
-  quote: 'Droid: A large-scale in-the-wild robot manipulation dataset.'
-- kind: collection
-  label: OBELICS
-  alt_labels: []
-  broader: null
-  definition: open web-scale filtered dataset of interleaved image-text documents
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'OBELICS: An open web-scale filtered dataset of interleaved image-text documents.'
-- kind: benchmarks
-  label: 3d-vla
-  alt_labels: []
-  broader: null
-  definition: 3d vision-language-action generative world model
-  arxiv: '2406.09246'
-  page: 17
-  quote: '3d-vla: 3d vision-language-action generative world model.'
-- kind: benchmarks
-  label: Robocat
-  alt_labels: []
-  broader: null
-  definition: A self-improving foundation agent for robotic manipulation
-  arxiv: '2406.09246'
-  page: 17
-  quote: 'Robocat: A self-improving foundation agent for robotic manipulation.'
-- kind: benchmarks
-  label: ViNT
-  alt_labels: []
-  broader: null
-  definition: A foundation model for visual navigation
-  arxiv: '2406.09246'
-  page: 17
-  quote: 'ViNT: A foundation model for visual navigation.'
-- kind: benchmarks
-  label: Gnm
-  alt_labels: []
-  broader: null
-  definition: A general navigation model to drive any robot
-  arxiv: '2406.09246'
-  page: 17
-  quote: 'Gnm: A general navigation model to drive any robot.'
-- kind: benchmarks
-  label: Roboclip
-  alt_labels: []
-  broader: null
-  definition: One demonstration is enough to learn robot policies
-  arxiv: '2406.09246'
-  page: 17
-  quote: 'Roboclip: One demonstration is enough to learn robot policies.'
-- kind: benchmarks
-  label: An embodied generalist agent in 3d world
-  alt_labels: []
-  broader: null
-  definition: An embodied generalist agent in 3d world
-  arxiv: '2406.09246'
-  page: 17
-  quote: An embodied generalist agent in 3d world.
-- kind: benchmarks
-  label: Vision-language foundation models as effective robot imitators
-  alt_labels: []
-  broader: null
-  definition: Vision-language foundation models as effective robot imitators
-  arxiv: '2406.09246'
-  page: 17
-  quote: Vision-language foundation models as effective robot imitators.
-- kind: benchmarks
-  label: Rt-1
-  alt_labels: []
-  broader: null
-  definition: Robotics transformer for real-world control at scale
-  arxiv: '2406.09246'
-  page: 18
-  quote: 'Rt-1: Robotics transformer for real-world control at scale.'
-- kind: benchmarks
-  label: Vila
-  alt_labels: []
-  broader: null
-  definition: On pre-training for visual language models
-  arxiv: '2406.09246'
-  page: 18
-  quote: 'Vila: On pre-training for visual language models.'
-- kind: benchmarks
-  label: Mm1
-  alt_labels: []
-  broader: null
-  definition: Methods, analysis & insights from multimodal llm pre-training
-  arxiv: '2406.09246'
-  page: 18
-  quote: 'Mm1: Methods, analysis & insights from multimodal llm pre-training.'
-- kind: benchmarks
-  label: BridgeDataV2WidowX
-  alt_labels: []
-  broader: null
-  definition: A real-robot evaluation suite using the WidowX robot on BridgeDataV2
-    tasks.
-  arxiv: '2406.09246'
-  page: 21
-  quote: In this section, we provide more details on the BridgeDataV2WidowX and Googlerobot
-    evaluations discussed in Section 5.1, as well as the Franka-Tabletop and Franka-DROID
-    fine-tuning evaluations discussed in Section 5.2.
-- kind: benchmarks
-  label: BridgeData V2 sink environment
-  alt_labels: []
-  broader: null
-  definition: An evaluation environment consisting of a sink, reproduced from the
-    original BridgeData V2 dataset.
-  arxiv: '2406.09246'
-  page: 24
-  quote: We conduct our evaluations in a sink environment used in the original BridgeData
-    V2 dataset [6].
+  quote: Franka-DROID, the Franka robot arm setup from the recently released DROID
+    dataset[11]
 - kind: benchmarks
   label: BridgeData V2 WidowX evaluation
   alt_labels: []
   broader: null
-  definition: An evaluation suite using the BridgeData V2 environment on a WidowX
-    robot.
+  definition: BridgeData V2 WidowX robot evaluation tasks and results.
   arxiv: '2406.09246'
-  page: 26
-  quote: See Table 4 for the full BridgeData V2 WidowX evaluation results.
+  page: 7
+  quote: BridgeData V2 WidowX robot evaluation tasks and results.
 - kind: benchmarks
   label: Google robot evaluation
   alt_labels: []
   broader: null
-  definition: Each generalist policy is evaluated with 60 rollouts across 12 tasks,
-    covering both in-distribution and out-of-distribution (OOD) testing conditions.
+  definition: Google robot evaluation results.
   arxiv: '2406.09246'
-  page: 28
-  quote: 'Table 6: Detailed Google robot evaluation results.'
-- kind: tasks
-  label: Wipe Table
-  alt_labels: []
-  broader: null
-  definition: Robot grabs a brush and sweeps objects into a dustpan.
-  arxiv: '2406.09246'
-  page: 31
-  quote: In this task, the robot’s goal is to grab the brush and sweep all three small
-    brown objects into the dustpan.
-- kind: perturbations
-  label: OOD (Franka-DROID)
-  alt_labels: []
-  broader: null
-  definition: Out-of-distribution conditions in which distractor objects are also
-    present in the scene on the table.
-  arxiv: '2406.09246'
-  page: 31
-  quote: We evaluate each policy with 18 in-distribution trials and 12 OOD trials,
-    so each policy receives an aggregate score out of 60 points.
-- kind: perturbations
-  label: OOD (PutCarrotinBowl)
-  alt_labels: []
-  broader: null
-  definition: An eggplant (unseen object) replaces the carrot.
-  arxiv: '2406.09246'
-  page: 31
-  quote: 'PutCarrotinBowl(OOD): Aneggplant(unseenobject)replacesthecarrot.'
-- kind: perturbations
-  label: OOD (PourCornintoPot)
-  alt_labels: []
-  broader: null
-  definition: An unseen brown tablecloth covers the tabletop.
-  arxiv: '2406.09246'
-  page: 31
-  quote: 'PourCornintoPot(OOD): Anunseenbrowntableclothcoversthetabletop.'
-- kind: perturbations
-  label: OOD (FlipPotUpright)
-  alt_labels: []
-  broader: null
-  definition: An unseen white tablecloth covers the tabletop.
-  arxiv: '2406.09246'
-  page: 31
-  quote: 'PourCornintoPot(OOD): Anunseenbrowntableclothcoversthetabletop.'
-- kind: perturbations
-  label: OOD (Move <object> onto Plate)
-  alt_labels: []
-  broader: null
-  definition: A set of three unseen objects are placed on the table.
-  arxiv: '2406.09246'
-  page: 31
-  quote: 'Move<object>ontoPlate(OOD): Asetofthreeunseenobjectsareplacedonthetable.'
-- kind: perturbations
-  label: OOD (Knock <object> Over)
-  alt_labels: []
-  broader: null
-  definition: Two unseen distractor objects are positioned behind the seen objects.
-  arxiv: '2406.09246'
-  page: 31
-  quote: 'Knock<object>Over(OOD): Twounseendistractorobjects(redplasticcupandbrown
-    box)arepositionedbehindthesetofthreeseenobjects.'
-- kind: perturbations
-  label: OOD (Cover <object> with Towel)
-  alt_labels: []
-  broader: null
-  definition: Objects are placed upside-down and at unseen positions.
-  arxiv: '2406.09246'
-  page: 31
-  quote: 'Cover<object>withTowel(OOD): Thethreeobjectsonthetableareplacedupside-down
-    andatunseenpositions.'
-- kind: embodiments
-  label: Franka-DROID robot
-  alt_labels: []
-  broader: null
-  definition: Robot used in the Franka-DROID environment.
-  arxiv: '2406.09246'
-  page: 31
-  quote: In this task, the robot’s goal is to grab the brush and sweep all three small
-    brown objects into the dustpan.
+  page: 8
+  quote: Google robot evaluation results.
 - kind: benchmarks
-  label: BridgeData V2 dataset
+  label: BridgeData V2 evaluation
   alt_labels: []
   broader: null
-  definition: A dataset used for training and evaluating VLA models.
+  definition: 8 representative BridgeData V2 tasks
   arxiv: '2406.09246'
-  page: 32
-  quote: During the development of the OpenVLA model, we discovered that the original
-    version of the BridgeDataV2datasetcontainedmanytransitionswithall-zero(no-op)actions.
+  page: 11
+  quote: Concretely, we investigate serving the OpenVLA model with 8-bit and 4-bit
+    precision on 8 representative BridgeData V2 tasks.
+- kind: perturbations
+  label: Quantization
+  alt_labels: []
+  broader: null
+  definition: 8-bit and 4-bit precision serving of the model
+  arxiv: '2406.09246'
+  page: 11
+  quote: We attribute the performance loss to low inference speed, since both 8-bit
+    and 4-bit quantization achieve comparable token accuracy to bfloat16 inference
+    when evaluated offline on training data.
 - kind: embodiments
-  label: BridgeData V2 robot
+  label: Real-world robot setups
   alt_labels: []
   broader: null
-  definition: Robot used in the BridgeData V2 evaluations.
+  definition: heterogeneous, with a wide range of possible sensory inputs
+  arxiv: '2406.09246'
+  page: 11
+  quote: In reality, real-world robot setups are heterogeneous, with a wide range
+    of possible sensory inputs[5].
+- kind: benchmarks
+  label: sink environment
+  alt_labels: []
+  broader: null
+  definition: a sink environment used in the original BridgeData V2 dataset
+  arxiv: '2406.09246'
+  page: 24
+  quote: We conduct our evaluations in a sink environment used in the original BridgeData
+    V2 dataset [6].
+- kind: perturbations
+  label: out-of-distribution
+  alt_labels: []
+  broader: null
+  definition: Generalization conditions where the test data differs from the training
+    distribution.
   arxiv: '2406.09246'
   page: 32
-  quote: During the development of the OpenVLA model, we discovered that the original
-    version of the BridgeDataV2datasetcontainedmanytransitionswithall-zero(no-op)actions.
+  quote: Each policy is tested against both in-distribution and out-of-distribution
+    (OOD) generalization conditions
 - kind: benchmarks
   label: BridgeData V2 WidowX evaluation suite
   alt_labels: []
   broader: null
   definition: a subset of 8 representative tasks from the BridgeData V2 WidowX robot
-    evaluation suite discussed in Appendix B.1.1
+    evaluation suite
   arxiv: '2406.09246'
   page: 33
-  quote: We evaluate OpenVLA and OpenVLA-Bridge on a subset of 8 representative tasks
-    from the BridgeData V2 WidowX robot evaluation suite discussed in Appendix B.1.1.
+  quote: WeevaluateOpenVLAandOpenVLA-Bridgeonasubsetof8representativetasks fromtheBridgeDataV2WidowXrobotevaluationsuitediscussedinAppendixB.1.1.
 - kind: tasks
-  label: LIBERO tasks
+  label: PutEggplantintoPot(EasyVersion)
   alt_labels: []
   broader: null
-  definition: tasks within the LIBERO benchmark used for studying lifelong learning
-    in robotic manipulation
+  definition: a representative task in the BridgeData V2 WidowX evaluation suite
   arxiv: '2406.09246'
-  page: 36
-  quote: The LIBERO benchmark [116] consists of four task suites designed for studying
-    lifelong learning in robotic manipulation, and the original paper therefore investigates
-    both forward and backward transfer to a variety of tasks.
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults. We evaluate various
+    methods on a subset of 8 representative tasks to assess the importance of different
+    components of the OpenVLA model architecture and training scheme.'
 - kind: tasks
-  label: LIBERO-Spatial tasks
+  label: PutEggplantintoPot
   alt_labels: []
   broader: null
-  definition: tasks in LIBERO-Spatial that test the model's understanding of spatial
-    relationships
+  definition: a representative task in the BridgeData V2 WidowX evaluation suite
   arxiv: '2406.09246'
-  page: 36
-  quote: LIBERO-Spatial consists of the same set of objects but different layouts,
-    and tests the model’s understanding of spatial relationships.
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults. We evaluate various
+    methods on a subset of 8 representative tasks to assess the importance of different
+    components of the OpenVLA model architecture and training scheme.'
 - kind: tasks
-  label: LIBERO-Object tasks
+  label: PutCupfromCounterintoSink
   alt_labels: []
   broader: null
-  definition: tasks in LIBERO-Object that test the model's understanding of object
-    types
+  definition: a representative task in the BridgeData V2 WidowX evaluation suite
   arxiv: '2406.09246'
-  page: 36
-  quote: LIBERO-Object consists of the same scene layouts but different objects, and
-    tests the model’s understanding of object types.
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults. We evaluate various
+    methods on a subset of 8 representative tasks to assess the importance of different
+    components of the OpenVLA model architecture and training scheme.'
 - kind: tasks
-  label: LIBERO-Goal tasks
+  label: LiftEggplant
   alt_labels: []
   broader: null
-  definition: tasks in LIBERO-Goal that test the model's knowledge of different task-oriented
-    behaviors
+  definition: a representative task in the BridgeData V2 WidowX evaluation suite
   arxiv: '2406.09246'
-  page: 36
-  quote: LIBERO-Goal consists of the same objects and layouts but different task goals,
-    and tests the model’s knowledge of different task-oriented behaviors.
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults. We evaluate various
+    methods on a subset of 8 representative tasks to assess the importance of different
+    components of the OpenVLA model architecture and training scheme.'
 - kind: tasks
-  label: LIBERO-Long tasks
+  label: PutCarrotonPlate
   alt_labels: []
   broader: null
-  definition: long-horizon tasks with diverse objects, layouts, and tasks in LIBERO-Long
+  definition: a representative task in the BridgeData V2 WidowX evaluation suite
   arxiv: '2406.09246'
-  page: 36
-  quote: LIBERO-Long (also called LIBERO-10) consists of long-horizon tasks with diverse
-    objects, layouts, and tasks.
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults. We evaluate various
+    methods on a subset of 8 representative tasks to assess the importance of different
+    components of the OpenVLA model architecture and training scheme.'
+- kind: tasks
+  label: LiftAAABattery
+  alt_labels: []
+  broader: null
+  definition: a representative task in the BridgeData V2 WidowX evaluation suite
+  arxiv: '2406.09246'
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults. We evaluate various
+    methods on a subset of 8 representative tasks to assess the importance of different
+    components of the OpenVLA model architecture and training scheme.'
+- kind: tasks
+  label: TakePurpleGrapesoutofPot
+  alt_labels: []
+  broader: null
+  definition: a representative task in the BridgeData V2 WidowX evaluation suite
+  arxiv: '2406.09246'
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults. We evaluate various
+    methods on a subset of 8 representative tasks to assess the importance of different
+    components of the OpenVLA model architecture and training scheme.'
+- kind: tasks
+  label: Put{Eggplant,RedBottle}intoPot
+  alt_labels: []
+  broader: null
+  definition: a representative task in the BridgeData V2 WidowX evaluation suite
+  arxiv: '2406.09246'
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults. We evaluate various
+    methods on a subset of 8 representative tasks to assess the importance of different
+    components of the OpenVLA model architecture and training scheme.'
+- kind: tasks
+  label: MeanSuccessRate
+  alt_labels: []
+  broader: null
+  definition: the mean success rate over the subset of 8 tasks
+  arxiv: '2406.09246'
+  page: 34
+  quote: 'Table 9: BridgeDataV2WidowXablationexperimentresults.'
+- kind: tasks
+  label: BridgeData V2 WidowX tasks
+  alt_labels: []
+  broader: null
+  definition: a subset of 8 BridgeData V2 tasks used in Appendix D.1 and Appendix
+    D.2
+  arxiv: '2406.09246'
+  page: 35
+  quote: WereporttheperformanceofOpenVLAwithblockingcontrolandquantizedinferenceonthesamesubsetof8BridgeDataV2tasksusedinAppendixD.1andAppendixD.2.
