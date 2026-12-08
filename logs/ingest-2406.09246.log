@@ -1,32 +1,68 @@
-# Tue Dec  8 16:25:15 EST 2026  branch setup-architecture-and-starter  commit a82296f
+# Tue Dec  8 16:32:42 EST 2026  branch setup-architecture-and-starter  commit ec83ef7
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
-  pages 1-2 of 37: 4 requests, 100164 in / 17456 out tokens
-  pages 9-10 of 37: 1 requests, 6578 in / 681 out tokens
-  pages 3-4 of 37: 1 requests, 4307 in / 262 out tokens
-  pages 13-14 of 37: 1 requests, 7015 in / 51 out tokens
-  pages 7-8 of 37: 1 requests, 4465 in / 658 out tokens
-  pages 15-16 of 37: 1 requests, 6656 in / 51 out tokens
-  pages 17-18 of 37: 1 requests, 4479 in / 53 out tokens
-  pages 19-20 of 37: 1 requests, 3601 in / 28 out tokens
-  pages 11-12 of 37: 2 requests, 10204 in / 466 out tokens
-  pages 21-22 of 37: 1 requests, 5164 in / 190 out tokens
-  pages 23-24 of 37: 1 requests, 4126 in / 143 out tokens
-  pages 27-28 of 37: 1 requests, 3699 in / 141 out tokens
-  pages 29-30 of 37: 1 requests, 3550 in / 299 out tokens
-  pages 25-26 of 37: 3 requests, 27846 in / 8815 out tokens
-  pages 35-36 of 37: 2 requests, 8885 in / 8763 out tokens
-  pages 5-6: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 33-34 of 37: 2 requests, 14476 in / 13227 out tokens
-  pages 5-5 of 37: 3 requests, 10331 in / 717 out tokens
-  pages 6-6 of 37: 1 requests, 3163 in / 57 out tokens
-  pages 37-37 of 37: 2 requests, 9108 in / 4693 out tokens
-  pages 31-32: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 31-31 of 37: 2 requests, 6142 in / 415 out tokens
-  pages 32-32 of 37: 1 requests, 5983 in / 7123 out tokens
-  read all pages: 66 facts; writing rows...
-  53 rows written; checking them with okf-validate and okf-ground...
-  23 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
-66 facts, 53 rows written, 0 dropped
+  pages 1-2 of 37: 1 requests, 4049 in / 589 out tokens
+  pages 5-6 of 37: 1 requests, 4274 in / 557 out tokens
+  pages 11-12 of 37: 1 requests, 4963 in / 43 out tokens
+  pages 7-8 of 37: 1 requests, 4507 in / 823 out tokens
+  pages 3-4 of 37: 1 requests, 4327 in / 470 out tokens
+  pages 17-18 of 37: 1 requests, 6546 in / 30 out tokens
+  pages 19-20 of 37: 1 requests, 3675 in / 55 out tokens
+  pages 21-22 of 37: 1 requests, 3306 in / 139 out tokens
+  pages 9-10 of 37: 1 requests, 4678 in / 2216 out tokens
+  pages 23-24 of 37: 2 requests, 8319 in / 175 out tokens
+  pages 15-16 of 37: 1 requests, 4757 in / 1727 out tokens
+  pages 29-30 of 37: 1 requests, 5587 in / 229 out tokens
+  pages 31-32 of 37: 1 requests, 6928 in / 662 out tokens
+  pages 13-14 of 37: 1 requests, 5116 in / 8192 out tokens
+  pages 33-34: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 37-37 of 37: 2 requests, 14854 in / 8829 out tokens
+  pages 35-36 of 37: 4 requests, 18923 in / 18057 out tokens
+  pages 27-28 of 37: 2 requests, 16063 in / 9414 out tokens
+  page 33: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 25-26: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 25-25 of 37: 1 requests, 4939 in / 145 out tokens
+  pages 34-34 of 37: 1 requests, 5255 in / 3837 out tokens
+  page 26: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=29146). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  read all pages: 59 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+  59 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
+59 facts, 4 rows written, 36 dropped
+dropped result OpenVLA/Full FT/Success Rate: missing condition term, value or model
+dropped result OpenVLA/Last layer only/Success Rate: missing condition term, value or model
+dropped result OpenVLA/Frozen vision/Success Rate: missing condition term, value or model
+dropped result OpenVLA/Sandwich/Success Rate: missing condition term, value or model
+dropped result OpenVLA/LoRA, rank=32/Success Rate: missing condition term, value or model
+dropped result OpenVLA/rank=64/Success Rate: missing condition term, value or model
+dropped result OpenVLA/bfloat16/Bridge Success: missing condition term, value or model
+dropped result OpenVLA/int8/Bridge Success: missing condition term, value or model
+dropped result OpenVLA/int4/Bridge Success: missing condition term, value or model
+dropped result OpenVLA/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
+dropped result OpenVLA/Put Eggplant into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put Eggplant into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put Eggplant into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
+dropped result OpenVLA/Lift Eggplant/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Lift Eggplant/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Lift Eggplant/# Successes: missing condition term, value or model
+dropped result OpenVLA/Put Carrot on Plate/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put Carrot on Plate/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put Carrot on Plate/# Successes: missing condition term, value or model
+dropped result OpenVLA/Lift AAA Battery/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Lift AAA Battery/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Lift AAA Battery/# Successes: missing condition term, value or model
+dropped result OpenVLA/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA/Mean Success Rate/bfloat16: missing condition term, value or model
+dropped result OpenVLA/Mean Success Rate/int8: missing condition term, value or model
+dropped result OpenVLA/Mean Success Rate/int4: missing condition term, value or model
 [exit 0]
 $ uv run okf-validate kdb
 okf-validate: 0 errors, 0 warnings
