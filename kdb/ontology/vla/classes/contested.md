@@ -7,7 +7,7 @@ subclass_of: []
 implements: []
 generated:
   by: himanikamuthukumar
-  at: '2026-12-08T20:38:31Z'
+  at: '2026-12-08T21:41:19Z'
 binding:
   table: contested
   key: iri

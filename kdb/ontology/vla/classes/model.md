@@ -7,7 +7,7 @@ subclass_of: []
 implements: []
 generated:
   by: himanikamuthukumar
-  at: '2026-12-08T20:38:30Z'
+  at: '2026-12-08T21:41:18Z'
 binding:
   table: models
   key: iri

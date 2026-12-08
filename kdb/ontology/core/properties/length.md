@@ -9,7 +9,7 @@ close_match:
 - http://qudt.org/vocab/quantitykind/Length
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:38:30Z'
+  at: '2026-12-08T21:41:17Z'
 ---
 
 A distance along a line, in metres.

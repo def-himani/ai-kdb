@@ -8,7 +8,7 @@ properties:
 links: []
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:38:30Z'
+  at: '2026-12-08T21:41:17Z'
 ---
 
 A machine built from links, joints and actuators that can be commanded to move.

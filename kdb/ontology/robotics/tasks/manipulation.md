@@ -8,7 +8,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/robotics/tasks/manipulation
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:38:45Z'
+  at: '2026-12-08T21:41:32Z'
 sources:
 - id: seed-manipulation-1
   resource: /papers/2308.12952.pdf

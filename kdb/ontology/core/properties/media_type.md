@@ -6,7 +6,7 @@ datatype: string
 required: false
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:38:30Z'
+  at: '2026-12-08T21:41:17Z'
 ---
 
 The media type of a stored file, such as application/pdf or video/mp4.

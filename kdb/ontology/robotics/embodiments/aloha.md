@@ -7,7 +7,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/robotics/embodiments/aloha
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:38:45Z'
+  at: '2026-12-08T21:41:32Z'
 sources:
 - id: seed-aloha-1
   resource: /papers/2502.19645.pdf

@@ -6,7 +6,7 @@ datatype: iri_list
 required: false
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:38:30Z'
+  at: '2026-12-08T21:41:17Z'
 ---
 
 How the data of a dataset was collected, as terms of the datasets ontology or one that extends it.

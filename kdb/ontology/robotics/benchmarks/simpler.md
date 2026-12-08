@@ -8,7 +8,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/robotics/benchmarks/simpler
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:38:45Z'
+  at: '2026-12-08T21:41:32Z'
 sources:
 - id: seed-simpler-1
   resource: /papers/2405.05941.pdf

@@ -11,7 +11,7 @@ broader:
 - /ontology/robotics/tasks/manipulation.md
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:38:45Z'
+  at: '2026-12-08T21:41:32Z'
 sources:
 - id: seed-long-horizon-manipulation-1
   resource: /papers/2112.03227.pdf

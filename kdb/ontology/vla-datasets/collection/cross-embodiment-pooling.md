@@ -10,7 +10,7 @@ broader:
 - /ontology/datasets/collection/pooled.md
 generated:
   by: okf-seed/1
-  at: '2026-12-08T20:39:02Z'
+  at: '2026-12-08T21:41:51Z'
 sources:
 - id: seed-cross-embodiment-pooling-1
   resource: /papers/2310.08864.pdf
