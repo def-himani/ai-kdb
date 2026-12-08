@@ -1,0 +1,61 @@
+domain: def-himani-robotics
+title: def-himani robotics terms
+description: Terms the library needs that the robotics ontology lacks.
+base_iri: https://kdb.aegean.ai/vla/def-himani/robotics/
+extends:
+- robotics
+papers:
+  p240609246: '2406.09246'
+terms:
+- slug: franka-tabletop
+  kind: embodiments
+  pref_label: Franka-Tabletop
+  scope:
+  - text: stationary, table-mounted Franka Emika Panda 7-DoF robot arm
+    quote:
+      paper: p240609246
+      page: 8
+      text: stationary, table-mounted Franka Emika Panda 7-DoF robot arm
+- slug: franka-droid
+  kind: embodiments
+  pref_label: Franka-DROID
+  scope:
+  - text: the Franka robot arm setup from the recently released DROID dataset [11]
+    quote:
+      paper: p240609246
+      page: 8
+      text: the Franka robot arm setup from the recently released DROID dataset [11]
+- slug: bridgedata-v2-widowx-robot-evaluation
+  kind: benchmarks
+  pref_label: BridgeData V2 WidowX robot evaluation
+  scope:
+  - text: C-VLA evaluation suite for WidowX robot
+    quote:
+      paper: p240609246
+      page: 7
+      text: BridgeData V2 WidowX robot evaluation
+  alt_labels:
+  - BridgeData V2 WidowX evaluation
+  - BridgeData V2 WidowX evaluation suite
+- slug: google-robot-evaluation
+  kind: benchmarks
+  pref_label: Google robot evaluation
+  scope:
+  - text: C-VLA evaluation suite for Google robot
+    quote:
+      paper: p240609246
+      page: 8
+      text: Google robot evaluation
+- slug: bridgedata-v2-evaluation-suite
+  kind: benchmarks
+  pref_label: BridgeData V2 evaluation suite
+  scope:
+  - text: An evaluation suite conducted in a sink environment based on the original
+      BridgeData V2 dataset.
+    quote:
+      paper: p240609246
+      page: 24
+      text: We conduct our evaluations in a sink environment used in the original
+        BridgeData V2 dataset [6].
+  alt_labels:
+  - BridgeData V2 Evaluations
