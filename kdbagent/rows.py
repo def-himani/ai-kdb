@@ -27,7 +27,7 @@ from .terms import Terms, norm
 VLA = "https://kdb.aegean.ai/vla/classes/"
 CLASS = {"papers": VLA + "paper", "models": VLA + "model", "datasets": VLA + "dataset",
          "trained_on": VLA + "trained-on", "results": VLA + "result", "contested": VLA + "contested"}
-OURS = re.compile(r"\(?\bours?\b\)?|\bour (best )?(model|method)\b", re.I)
+OURS = re.compile(r"\bour (best )?(model|method)\b|\(?\bours\b\)?", re.I)
 
 
 def slug(text: str) -> str:
