@@ -17,6 +17,7 @@ from __future__ import annotations
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 
 import pdfplumber
 from kdb_tools import guard
@@ -28,9 +29,11 @@ from kdb_tools.media import sha256_of
 from kdb_tools.tools import Checked, KdbTools
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry, RunContext
+from pydantic_ai.exceptions import AgentRunError
+from pydantic_ai.usage import UsageLimits
 
 from . import reader
-from .terms import Terms
+from .terms import Terms, norm
 
 INGEST_LAST = "2510.13626"  # LIBERO-Plus: no row may cite it before Submission 2
 
@@ -59,7 +62,7 @@ class DatasetFact(Quote):
     name: str = Field(description="the dataset's name as the paper writes it")
     aliases: list[str] = Field(default_factory=list)
     description: str = Field(description="one sentence in your own words that the quote supports")
-    collection: list[str] = Field(description="how the data was collected, as labels from the 'collection' terms")
+    collection: list[str] = Field(min_length=1, description="how the data was collected, at least one label from the 'collection' terms")
     embodiments: list[str] = Field(default_factory=list, description="robots, as labels from the 'embodiments' terms")
     tasks: list[str] = Field(default_factory=list, description="tasks, as labels from the 'tasks' terms")
 
@@ -87,6 +90,15 @@ class ResultFact(BaseModel):
     trials_quote: Quote | None = Field(default=None, description="the sentence that states the number of trials")
 
 
+class NewTerm(Quote):
+    """A condition the term list lacks, defined by a sentence of the paper (the quote)."""
+    kind: Literal["tasks", "benchmarks", "embodiments", "perturbations", "collection", "roles"]
+    label: str = Field(description="the name, as the paper writes it")
+    alt_labels: list[str] = Field(default_factory=list, description="other ways the paper writes it")
+    broader: str | None = Field(default=None, description="label of the existing, more general term, if any")
+    definition: str = Field(description="one sentence in your own words that the quote supports")
+
+
 class ChunkFacts(BaseModel):
     paper_title: str | None = Field(default=None, description="the paper's full title, if it is on these pages")
     method_name: str | None = Field(default=None, description="the name of the model this paper presents, if seen")
@@ -94,6 +106,7 @@ class ChunkFacts(BaseModel):
     datasets: list[DatasetFact] = Field(default_factory=list)
     trained_on: list[TrainedOnFact] = Field(default_factory=list)
     results: list[ResultFact] = Field(default_factory=list)
+    new_terms: list[NewTerm] = Field(default_factory=list)
 
 
 @dataclass
@@ -105,6 +118,7 @@ class Facts:
     datasets: list[DatasetFact] = field(default_factory=list)
     trained_on: list[TrainedOnFact] = field(default_factory=list)
     results: list[ResultFact] = field(default_factory=list)
+    new_terms: list[NewTerm] = field(default_factory=list)
 
     def add(self, c: ChunkFacts) -> None:
         self.paper_title = self.paper_title or c.paper_title
@@ -113,6 +127,7 @@ class Facts:
         self.datasets += c.datasets
         self.trained_on += c.trained_on
         self.results += c.results
+        self.new_terms += c.new_terms
 
     def __len__(self) -> int:
         return len(self.models) + len(self.datasets) + len(self.trained_on) + len(self.results)
@@ -126,14 +141,20 @@ Rules:
 - models: each model the pages describe or evaluate, with a quote that says what it is. If the paper calls
   its own method "Ours", "Our model" or "Ours (best)", use the method's real name, and set method_name.
 - datasets: each training dataset with how it was collected (collection labels from the term list).
+- A trained_on dataset must also be listed under datasets (once per paper is enough). A pretrained
+  vision-language model or backbone, such as Prismatic or Llama 2, is not a dataset: leave it out.
 - trained_on: each sentence saying a model was trained, pretrained or fine-tuned on a dataset.
 - results: one entry per numeric cell of a results table. Copy the value exactly as printed. Give its table,
   row label and column header as printed, and the conditions (task, benchmark, suite, embodiment,
   perturbation) as labels from the term list. Give trials only when the paper states the number, with the
-  sentence that states it as trials_quote. Skip results whose benchmark or embodiment is not in the term list.
+  sentence that states it as trials_quote.
+- If a result's task, benchmark, suite, robot or perturbation (or a dataset's collection, or a role) is not in
+  the term list, still return the result with the paper's own name for it, AND add that name to new_terms
+  with a sentence from the page that says what it is, and the label of the broader existing term if any
+  (for example a real-robot evaluation suite, or a robot such as "UR5"). Add each new term once.
 - Text between "--- right column ---" and the next full-width line is the right column of the page.
   Tables that sit side by side are separate tables.
-- Use only labels from the term list for task, benchmark, suite, embodiment, perturbation, collection, role.
+- Otherwise use only labels from the term list for task, benchmark, suite, embodiment, perturbation, collection, role.
 - Return empty lists when the pages hold nothing of a kind. Never invent a fact.
 """
 
@@ -173,9 +194,12 @@ def make_agent(model, root: Path | None = None, settings: dict | None = None) ->
                 elif not find_quote(doc.pages[r.page - 1], r.value):
                     problems.append(f"result {r.model}/{r.column}: the value {r.value!r} is not on page {r.page}")
         if terms is not None and terms.terms:
+            proposed = {norm(t.label) for t in out.new_terms} | {norm(a) for t in out.new_terms for a in t.alt_labels}
+
             def need(label, kinds, what):
-                if label and not terms.resolve(label, *kinds):
-                    problems.append(f"{what}: {label!r} is not a label of a {'/'.join(kinds)} term")
+                if label and not terms.resolve(label, *kinds) and norm(label) not in proposed:
+                    problems.append(f"{what}: {label!r} is not a label of a {'/'.join(kinds)} term; use a listed "
+                                    f"label, or add it to new_terms with a defining quote")
             for r in out.results:
                 need(r.task, ["tasks"], "task")
                 need(r.benchmark, ["benchmarks"], "benchmark")
@@ -183,6 +207,8 @@ def make_agent(model, root: Path | None = None, settings: dict | None = None) ->
                 need(r.embodiment, ["embodiments"], "embodiment")
                 need(r.perturbation, ["perturbations"], "perturbation")
             for d in out.datasets:
+                if not d.collection:
+                    problems.append(f"dataset {d.name}: give at least one collection label")
                 for c in d.collection:
                     need(c, ["collection"], f"dataset {d.name} collection")
             for t in out.trained_on:
@@ -223,7 +249,7 @@ def build_prompt(root: Path | None, memo: Facts, entities: list[str], page_promp
 
 
 def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: int, pages_per_chunk: int = 2,
-           origin: str | None = None, allow_last: bool = False) -> Ingested:
+           origin: str | None = None, allow_last: bool = False, progress: bool = False) -> Ingested:
     from . import rows as R
 
     if Path(pdf).stem == INGEST_LAST and not allow_last:
@@ -243,9 +269,53 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
             prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
             guard.check(prompt, context)
             print(f"  pages {group[0]}-{group[-1]} of {len(texts)}", file=sys.stderr, flush=True)
-            facts.add(agent.run_sync(prompt, deps=Chunk(paper.pdf, group)).output)
+            try:
+                run = agent.run_sync(prompt, deps=Chunk(paper.pdf, group), event_stream_handler=_progress if progress else None,
+                                     model_settings={"timeout": 240}, usage_limits=UsageLimits(request_limit=12))
+            except AgentRunError as e:  # gave up on this chunk: keep going with the rest of the paper
+                print(f"    skipped pages {group}: {e}", file=sys.stderr, flush=True)
+                continue
+            u = run.usage()
+            print(f"    {u.requests} requests, {u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
+            facts.add(run.output)
     written, dropped = R.write_rows(ctx, paper, facts)
+    save_proposals(ctx, paper, facts)
     return Ingested(paper, facts, written, check(ctx, written), dropped)
+
+
+def save_proposals(ctx: Context, paper: Paper, facts: Facts) -> Path | None:
+    """The terms this paper needs and the ontology lacks, in proposals/<arxiv-id>.yaml next to kdb/.
+
+    Nothing in kdb/ changes: scripts/make_spec.py turns the proposals into a seed spec, and okf-seed
+    writes the Term pages through a logged action."""
+    import yaml
+
+    terms = Terms.load(ctx.root)
+    kinds = {"collection": "collection", "roles": "roles"}
+    seen, out = set(), []
+    for t in facts.new_terms:
+        if norm(t.label) in seen or terms.resolve(t.label, kinds.get(t.kind, t.kind)):
+            continue
+        seen.add(norm(t.label))
+        out.append({"kind": t.kind, "label": t.label, "alt_labels": t.alt_labels, "broader": t.broader,
+                    "definition": t.definition, "arxiv": paper.arxiv_id, "page": t.page, "quote": t.quote})
+    path = ctx.root.parent / "proposals" / f"{paper.arxiv_id}.yaml"
+    if not out:
+        return None
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(yaml.safe_dump(out, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    print(f"  {len(out)} new terms proposed in {path.name}; run scripts/make_spec.py", file=sys.stderr)
+    return path
+
+
+async def _progress(ctx, events) -> None:
+    """Print each model request and tool call as it happens, so a slow run is visibly alive."""
+    async for event in events:
+        kind = type(event).__name__
+        if kind == "FunctionToolCallEvent":
+            print(f"    tool {event.part.tool_name}", file=sys.stderr, flush=True)
+        elif kind == "PartStartEvent" and getattr(event, "index", 1) == 0:
+            print("    model answering...", file=sys.stderr, flush=True)
 
 
 def check(ctx: Context, rows: list[str]) -> Checked:
