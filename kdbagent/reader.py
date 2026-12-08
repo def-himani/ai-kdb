@@ -37,7 +37,7 @@ def _render(line: list[dict]) -> str:
 
 
 def page_text(page) -> str:
-    words = page.extract_words(use_text_flow=False, keep_blank_chars=False)
+    words = page.extract_words(use_text_flow=False, keep_blank_chars=False, x_tolerance=1)  # tight: some PDFs have no space glyphs
     if not words:
         return ""
     mid = page.width / 2

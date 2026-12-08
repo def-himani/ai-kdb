@@ -47,6 +47,8 @@ def main() -> int:
         taken = {norm(t["pref_label"]) for t in spec["terms"]} | {norm(a) for t in spec["terms"] for a in t.get("alt_labels", [])}
         added = 0
         for p in proposals:
+            if norm(p["label"]) in {"na", "none", "unknown", "other", ""} or len(p["label"]) > 60:
+                continue
             if p["kind"] not in kinds or norm(p["label"]) in taken or terms.resolve(p["label"], p["kind"]):
                 continue
             key = "p" + p["arxiv"].replace(".", "")

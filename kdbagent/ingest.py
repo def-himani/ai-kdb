@@ -161,6 +161,11 @@ Rules:
   never guess them, and never pick the nearest listed term. A real-robot evaluation is not LIBERO or SIMPLER.
   Write the metric as the paper does, for example "success rate (%)".
 - Give trials only when the paper states the number, with the sentence that states it as trials_quote.
+- Conditions are general categories, not instances. task: the kind of skill (a specific task such as
+  "Put Carrot on Plate" is pick-and-place; put the specific task name in the result's row or column label).
+  embodiment: a physical robot (a language model such as Llama 2 is never an embodiment). perturbation: only a
+  deliberate change to the test conditions in a robustness study (camera, lighting, layout, language...);
+  model settings such as quantization are not perturbations. Never use "N/A" or "unknown" as a label.
 - If a condition (task, benchmark, suite, robot, perturbation), a dataset's collection or a role is not in the
   term list, use the paper's own name for it AND add it to new_terms once, with a sentence from the page that
   says what it is, and the label of the broader existing term if any (for example a real-robot evaluation
