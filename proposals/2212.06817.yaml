@@ -1,0 +1,215 @@
+- kind: embodiments
+  label: mobile manipulator
+  alt_labels: []
+  broader: null
+  definition: mobile manipulator used throughout the paper
+  arxiv: '2212.06817'
+  page: 5
+  quote: (d) mobile manipulator used throughout the paper;
+- kind: benchmarks
+  label: Kitchen1
+  alt_labels: []
+  broader: null
+  definition: a real office kitchen used for evaluation
+  arxiv: '2212.06817'
+  page: 5
+  quote: (b) a real office kitchen, one of the two realistic environments used for
+    evaluation (named Kitchen1 in the rest of the paper);
+- kind: benchmarks
+  label: Kitchen2
+  alt_labels: []
+  broader: null
+  definition: a different office kitchen used for evaluation
+  arxiv: '2212.06817'
+  page: 5
+  quote: (c) a different office kitchen used for evaluation (named Kitchen2 in the
+    rest of the paper);
+- kind: benchmarks
+  label: BC-Z
+  alt_labels: []
+  broader: null
+  definition: ResNet-based architecture used in SayCan.
+  arxiv: '2212.06817'
+  page: 8
+  quote: BC-Z is based on a ResNet architecture, and was used in SayCan (Ahn et al.,
+    2022).
+- kind: benchmarks
+  label: Gato
+  alt_labels: []
+  broader: null
+  definition: Transformer-based architecture.
+  arxiv: '2212.06817'
+  page: 8
+  quote: Gato is, similarly to RT-1, based on a Transformer architecture, but varies
+    from RT-1 in multiple aspects.
+- kind: benchmarks
+  label: BC-Z XL
+  alt_labels: []
+  broader: null
+  definition: A larger version of BC-Z with parameters similar to RT-1.
+  arxiv: '2212.06817'
+  page: 8
+  quote: In addition to the original BC-Z model size, we also compare our method to
+    a larger version of BC-Z that has a similar number of parameters to RT-1 and refer
+    to it as BC-Z XL.
+- kind: benchmarks
+  label: RT-1 evaluation
+  alt_labels: []
+  broader: null
+  definition: Evaluation of RT-1 on over 700 language instructions in realistic office
+    kitchen environments.
+  arxiv: '2212.06817'
+  page: 7
+  quote: RT-1 is able to perform over 700 language instructions in multiple realistic
+    office kitchen environments that we evaluate and describe in detail in the experiments.
+- kind: perturbations
+  label: background robustness
+  alt_labels: []
+  broader: null
+  definition: Evaluating in new kitchens with different lighting, background visuals,
+    and counter surfaces.
+  arxiv: '2212.06817'
+  page: 9
+  quote: The background robustness was tested by evaluating in new kitchens (which
+    have different lighting and background visuals) and with different counter surfaces
+    (e.g., a patterned table cloth).
+- kind: benchmarks
+  label: Various data ablations of RT-1
+  alt_labels: []
+  broader: null
+  definition: A set of evaluation tests used to measure the impact of dataset size
+    and diversity on RT-1 performance.
+  arxiv: '2212.06817'
+  page: 14
+  quote: 'Table 7: Various data ablations of RT-1 across seen tasks, generalization
+    to unseen tasks, and robustness to distractors and backgrounds.'
+- kind: perturbations
+  label: Distractors
+  alt_labels: []
+  broader: null
+  definition: The use of distractors to test robustness.
+  arxiv: '2212.06817'
+  page: 14
+  quote: 'Table 7: Various data ablations of RT-1 across seen tasks, generalization
+    to unseen tasks, and robustness to distractors and backgrounds.'
+- kind: perturbations
+  label: Backgrounds
+  alt_labels: []
+  broader: null
+  definition: The use of different backgrounds to test robustness.
+  arxiv: '2212.06817'
+  page: 14
+  quote: 'Table 7: Various data ablations of RT-1 across seen tasks, generalization
+    to unseen tasks, and robustness to distractors and backgrounds.'
+- kind: benchmarks
+  label: SayCan style long horizon tasks
+  alt_labels: []
+  broader: null
+  definition: Long horizon tasks executed in the style of SayCan.
+  arxiv: '2212.06817'
+  page: 14
+  quote: 'Table 6: SayCan style long horizon tasks in Kitchen1 and Kitchen2.'
+- kind: perturbations
+  label: Unseen Tasks
+  alt_labels: []
+  broader: null
+  definition: Evaluation on tasks not seen during training.
+  arxiv: '2212.06817'
+  page: 14
+  quote: 'Table 7: Various data ablations of RT-1 across seen tasks, generalization
+    to unseen tasks, and robustness to distractors and backgrounds.'
+- kind: collection
+  label: VR remote teleoperation
+  alt_labels: []
+  broader: null
+  definition: Data collection performed by an operator using virtual reality remotes
+    with direct line-of-sight to the robot.
+  arxiv: '2212.06817'
+  page: 20
+  quote: Demonstrations are collected with direct line-of-sight between operator and
+    robot using 2 virtual reality remotes.
+- kind: benchmarks
+  label: RT-1 real-world evaluation
+  alt_labels: []
+  broader: null
+  definition: Evaluated on real-world randomized scenes and over 3000 total rollouts
+    in the environment it was trained on as well as two new office kitchen environments.
+  arxiv: '2212.06817'
+  page: 21
+  quote: Trained on 130k tele-operation demonstrations over 13 robots and 744 tasks.
+- kind: benchmarks
+  label: RT-1 simulation data evaluation
+  alt_labels: []
+  broader: null
+  definition: evaluation of incorporating simulation data in RT-1
+  arxiv: '2212.06817'
+  page: 27
+  quote: Experimental results for incorporating simulation data in RT-1.
+- kind: benchmarks
+  label: RT-1 multi-robot evaluation
+  alt_labels: []
+  broader: null
+  definition: Experimental results for mixing data from two different robots
+  arxiv: '2212.06817'
+  page: 28
+  quote: Experimental results for mixing data from two different robots.
+- kind: benchmarks
+  label: Classroom eval
+  alt_labels: []
+  broader: null
+  definition: standard classroom evaluation performance on RT-1 tasks
+  arxiv: '2212.06817'
+  page: 27
+  quote: we refer to as the standard “Classroom eval”
+- kind: benchmarks
+  label: Bin-picking eval
+  alt_labels: []
+  broader: null
+  definition: evaluation on the newly constructed tasks that reflect the bin-picking
+    setup present in the Kuka data
+  arxiv: '2212.06817'
+  page: 27
+  quote: we refer to as the “Bin-picking eval”
+- kind: benchmarks
+  label: Real Objects suite
+  alt_labels: []
+  broader: RT-1 simulation data evaluation
+  definition: evaluation on real objects
+  arxiv: '2212.06817'
+  page: 27
+  quote: Real Objects Sim Objects (not seen in real)
+- kind: benchmarks
+  label: SayCan
+  alt_labels: []
+  broader: null
+  definition: SayCan style long horizon tasks in Kitchen1 and Kitchen2
+  arxiv: '2212.06817'
+  page: 29
+  quote: 'Table 11: SayCan style long horizon tasks in Kitchen1 and Kitchen2.'
+- kind: benchmarks
+  label: RT-1 ablation suite
+  alt_labels: []
+  broader: null
+  definition: Various model ablations of RT-1 across seen tasks, generalization to
+    unseen tasks, and robustness to distractors and backgrounds
+  arxiv: '2212.06817'
+  page: 30
+  quote: 'Table 13: Various model ablations of RT-1 across seen tasks, generalization
+    to unseen tasks, and robustness to distractors and backgrounds.'
+- kind: benchmarks
+  label: seen tasks
+  alt_labels: []
+  broader: null
+  definition: performance on seen tasks
+  arxiv: '2212.06817'
+  page: 30
+  quote: 'Table 13: Various model ablations of RT-1 across seen tasks, generalization
+    to unseen tasks, and robustness to distractors and backgrounds.'
+- kind: tasks
+  label: SayCan tasks
+  alt_labels: []
+  broader: null
+  definition: SayCan style long horizon tasks in Kitchen1 and Kitchen2
+  arxiv: '2212.06817'
+  page: 29
+  quote: 'Table 11: SayCan style long horizon tasks in Kitchen1 and Kitchen2.'
