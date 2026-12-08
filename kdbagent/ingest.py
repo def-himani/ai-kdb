@@ -286,7 +286,7 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
             try:
                 run = await agent.run(prompt, deps=Chunk(paper.pdf, group),
                                       event_stream_handler=_progress if progress and workers == 1 else None,
-                                      model_settings={"timeout": 180, **extra},
+                                      model_settings={"timeout": 180, "max_tokens": 8192, **extra},
                                       usage_limits=UsageLimits(request_limit=16))
             except AgentRunError as e:
                 if len(group) > 1:  # try its pages one at a time, a smaller task for the model
