@@ -1,6 +1,7 @@
-# Tue Dec  8 17:00:39 EST 2026  branch setup-architecture-and-starter  commit fc300d7
+# Tue Dec  8 17:14:22 EST 2026  branch setup-architecture-and-starter  commit f593491
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
-  pages 1-2 of 37: 1 requests, 6031 in / 571 out tokens
+  pages 1-2 of 37: from cache
+  pages 3-4 of 37: from cache
   pages 5-6 of 37: from cache
   pages 7-8 of 37: from cache
   pages 9-10 of 37: from cache
@@ -8,16 +9,15 @@ $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 22-23 of 37: from cache
   pages 24-25 of 37: from cache
   pages 26-27 of 37: from cache
+  pages 28-29 of 37: from cache
+  pages 30-31 of 37: from cache
+  pages 32-33 of 37: from cache
   pages 34-35 of 37: from cache
   pages 36-37 of 37: from cache
-  pages 3-4 of 37: 1 requests, 4358 in / 293 out tokens
-  pages 30-31 of 37: 1 requests, 6016 in / 1196 out tokens
-  pages 28-29 of 37: 1 requests, 3791 in / 312 out tokens
-  pages 32-33 of 37: 4 requests, 63067 in / 16997 out tokens
   read all pages: 87 facts; writing rows...
-  38 rows written; checking them with okf-validate and okf-ground...
+  30 rows written; checking them with okf-validate and okf-ground...
   6 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
-87 facts, 38 rows written, 0 dropped
+87 facts, 30 rows written, 0 dropped
 [exit 0]
 $ uv run okf-validate kdb
 okf-validate: 0 errors, 0 warnings
