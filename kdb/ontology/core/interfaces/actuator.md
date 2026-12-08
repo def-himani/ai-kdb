@@ -10,7 +10,7 @@ close_match:
 - http://www.w3.org/ns/sosa/Actuator
 generated:
   by: okf-seed/1
-  at: '2026-12-08T19:48:31Z'
+  at: '2026-12-08T20:38:30Z'
 ---
 
 A device that moves a joint or a tool when it is commanded.

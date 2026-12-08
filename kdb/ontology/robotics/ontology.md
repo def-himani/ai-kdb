@@ -6,7 +6,7 @@ description: Robot manipulation tasks, benchmarks and suites, robots, perturbati
 base_iri: https://kdb.aegean.ai/robotics/
 generated:
   by: okf-seed/1
-  at: '2026-12-08T19:48:54Z'
+  at: '2026-12-08T20:38:45Z'
 ---
 
 * Terms: [index](index.md)

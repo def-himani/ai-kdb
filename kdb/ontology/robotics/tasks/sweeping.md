@@ -9,7 +9,7 @@ broader:
 - /ontology/robotics/tasks/manipulation.md
 generated:
   by: okf-seed/1
-  at: '2026-12-08T19:48:54Z'
+  at: '2026-12-08T20:38:45Z'
 sources:
 - id: seed-sweeping-1
   resource: /papers/2308.12952.pdf
