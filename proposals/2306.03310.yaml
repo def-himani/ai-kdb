@@ -1,0 +1,481 @@
+- kind: embodiments
+  label: Robosuite
+  alt_labels: []
+  broader: null
+  definition: a modular manipulation simulator that offers seamless integration
+  arxiv: '2306.03310'
+  page: 4
+  quote: Our generation pipeline is built on top of Robosuite [76], a modular manipulation
+    simulator that offers seamless integration.
+- kind: benchmarks
+  label: LIBERO-100
+  alt_labels: []
+  broader: null
+  definition: LIBERO-100 contains 100 tasks that entail diverse object interactions
+    and versatile motor skills.
+  arxiv: '2306.03310'
+  page: 5
+  quote: LIBERO-100 contains 100 tasks that entail diverse object interactions and
+    versatile motor skills.
+- kind: embodiments
+  label: RESNET-RNN
+  alt_labels: []
+  broader: null
+  definition: The RESNET-RNN [42] uses a ResNet as the visual backbone that encodes
+    per-step visual observations and an LSTM as the temporal backbone to process a
+    sequence of encoded visual information.
+  arxiv: '2306.03310'
+  page: 5
+  quote: The RESNET-RNN [42] uses a ResNet as the visual backbone that encodes per-step
+    visual observations and an LSTM as the temporal backbone to process a sequence
+    of encoded visual information.
+- kind: embodiments
+  label: VIT-T
+  alt_labels: []
+  broader: null
+  definition: The VIT-T architecture [31], which is widely used in visual-language
+    tasks, uses a Vision Transformer (ViT) as the visual backbone and a transformer
+    decoder as the temporal backbone.
+  arxiv: '2306.03310'
+  page: 6
+  quote: The VIT-T architecture [31], which is widely used in visual-language tasks,
+    uses a Vision Transformer (ViT) as the visual backbone and a transformer decoder
+    as the temporal backbone.
+- kind: benchmarks
+  label: LLDM
+  alt_labels: []
+  broader: null
+  definition: Lifelong Learning for Decision Making, a problem setting for evaluating
+    lifelong learning algorithms in robot manipulation tasks.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
+    algorithms, together with the SEQL and MTL baselines.
+- kind: embodiments
+  label: RESNET-T
+  alt_labels: []
+  broader: null
+  definition: A policy architecture used as a baseline for lifelong learning experiments.
+  arxiv: '2306.03310'
+  page: 8
+  quote: All experiments use the same RESNET-T architecture as it performs the best
+    across all policy architectures.
+- kind: roles
+  label: Task-ID embedding
+  alt_labels: []
+  broader: null
+  definition: A method of producing task identifiers by feeding task strings into
+    a pretrained BERT model.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Task-ID embeddings are produced by feeding a string such as “Task 5” into
+    a pretrained BERT model.
+- kind: roles
+  label: MTL
+  alt_labels: []
+  broader: null
+  definition: Multi-Task Learning, used as a baseline for lifelong learning performance.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
+    algorithms, together with the SEQL and MTL baselines.
+- kind: roles
+  label: SEQL
+  alt_labels: []
+  broader: null
+  definition: A lifelong learning algorithm used as a baseline.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
+    algorithms, together with the SEQL and MTL baselines.
+- kind: roles
+  label: ER
+  alt_labels: []
+  broader: null
+  definition: Experience Replay, a lifelong learning rehearsal method.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
+    algorithms, together with the SEQL and MTL baselines.
+- kind: roles
+  label: EWC
+  alt_labels: []
+  broader: null
+  definition: Elastic Weight Consolidation, a lifelong learning algorithm.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
+    algorithms, together with the SEQL and MTL baselines.
+- kind: roles
+  label: PACKNET
+  alt_labels: []
+  broader: null
+  definition: A dynamic architecture approach for lifelong learning that splits the
+    network into sub-networks.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
+    algorithms, together with the SEQL and MTL baselines.
+- kind: roles
+  label: FWT
+  alt_labels: []
+  broader: null
+  definition: Forward Transfer, a metric measuring the influence of previously learned
+    tasks on the learning of a new task.
+  arxiv: '2306.03310'
+  page: 8
+  quote: FWT(↑)
+- kind: roles
+  label: NBT
+  alt_labels: []
+  broader: null
+  definition: Negative Backward Transfer, a metric measuring the degradation of performance
+    on previous tasks after learning new ones.
+  arxiv: '2306.03310'
+  page: 8
+  quote: NBT(↓)
+- kind: roles
+  label: AUC
+  alt_labels: []
+  broader: null
+  definition: Area Under the Curve, a metric for overall lifelong learning performance.
+  arxiv: '2306.03310'
+  page: 8
+  quote: AUC(↑)
+- kind: tasks
+  label: MTL results
+  alt_labels: []
+  broader: null
+  definition: Results from Multi-Task Learning used as supporting evidence for architecture
+    comparisons.
+  arxiv: '2306.03310'
+  page: 8
+  quote: In contrast, if ER is used, we observe that RESNET-T performs better than
+    VIT-T on all task suites except LIBERO-OBJECT.
+- kind: roles
+  label: Forward Transfer
+  alt_labels: []
+  broader: null
+  definition: The performance improvement on new tasks due to previous learning.
+  arxiv: '2306.03310'
+  page: 8
+  quote: 'We observed a series of interesting findings that could potentially benefit
+    future research on algorithm design for LLDM: 1) SEQL shows the best FWT over
+    all task suites.'
+- kind: roles
+  label: Backward Transfer
+  alt_labels: []
+  broader: null
+  definition: The change in performance on previous tasks after learning new ones
+    (forgetting).
+  arxiv: '2306.03310'
+  page: 8
+  quote: 2) PACKNET outperforms other lifelong learning algorithms on LIBERO-X but
+    is outperformed by ER significantly on LIBERO-LONG, mainly because of low forward
+    transfer.
+- kind: roles
+  label: forgetting
+  alt_labels: []
+  broader: null
+  definition: The loss of performance on previously learned tasks.
+  arxiv: '2306.03310'
+  page: 8
+  quote: This confirms that the dynamic architecture approach is good at preventing
+    forgetting.
+- kind: roles
+  label: language embeddings
+  alt_labels: []
+  broader: null
+  definition: Vector representations of task instructions used to differentiate tasks
+    in LLDM.
+  arxiv: '2306.03310'
+  page: 8
+  quote: From Table 3, we observe no statistically significant difference among various
+    language embeddings, including the Task-ID embedding.
+- kind: roles
+  label: language encoding
+  alt_labels: []
+  broader: null
+  definition: The process of converting task descriptions into embeddings to capture
+    semantic information.
+  arxiv: '2306.03310'
+  page: 8
+  quote: This insight calls for better language encoding to harness the semantic information
+    in task descriptions.
+- kind: roles
+  label: BERT embeddings
+  alt_labels: []
+  broader: null
+  definition: Embeddings generated by a pretrained BERT model used for task identification.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Despite the similar performance, we opt for BERT embeddings as our default
+    task embedding.
+- kind: roles
+  label: CLIP embeddings
+  alt_labels: []
+  broader: null
+  definition: Embeddings generated by a pretrained CLIP model.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Namely, we choose BERT [19], CLIP [52], GPT-2 [53] and the Task-ID embedding.
+- kind: roles
+  label: GPT-2 embeddings
+  alt_labels: []
+  broader: null
+  definition: Embeddings generated by a pretrained GPT-2 model.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Namely, we choose BERT [19], CLIP [52], GPT-2 [53] and the Task-ID embedding.
+- kind: roles
+  label: seeds
+  alt_labels: []
+  broader: null
+  definition: Random initialization seeds used to average results across multiple
+    runs.
+  arxiv: '2306.03310'
+  page: 8
+  quote: Results are averaged over three seeds and we report the mean and standard
+    error.
+- kind: roles
+  label: statistically significant
+  alt_labels: []
+  broader: null
+  definition: A result that is unlikely to have occurred by chance, determined by
+    a t-test with p < 0.05.
+  arxiv: '2306.03310'
+  page: 8
+  quote: The best performance is bolded, and colored in purple if the improvement
+    is statistically significant over other algorithms, when a two-tailed, Student’s
+    t-test under equal sample sizes and unequal variance is applied with a p-value
+    of 0.05.
+- kind: roles
+  label: network capacity
+  alt_labels: []
+  broader: null
+  definition: The ability of a neural network to learn and store complex patterns,
+    related to model size.
+  arxiv: '2306.03310'
+  page: 8
+  quote: This potentially indicates that the ViT architecture is better at processing
+    visual information with more object varieties than the ResNet architecture when
+    the network capacity is sufficiently large (See the MTL results in Table 8 on
+    LIBERO-OBJECT as the supporting evidence).
+- kind: roles
+  label: spatial and temporal information
+  alt_labels: []
+  broader: null
+  definition: The visual and sequence-based data the model must process for robot
+    manipulation.
+  arxiv: '2306.03310'
+  page: 8
+  quote: The above findings shed light on how one can improve architecture design
+    for better processing of spatial and temporal information in LLDM.
+- kind: roles
+  label: rehearsal method
+  alt_labels: []
+  broader: null
+  definition: A lifelong learning approach that involves re-training on a small set
+    of old data (e.g., ER).
+  arxiv: '2306.03310'
+  page: 8
+  quote: In contrast, if ER is used, we observe that RESNET-T performs better than
+    VIT-T on all task suites except LIBERO-OBJECT.
+- kind: benchmarks
+  label: ContinualWorld
+  alt_labels: []
+  broader: null
+  definition: modifies the 50 manipulation tasks in MetaWorld for LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: We refer the reader to Appendix B.1 for a detailed review of lifelong learning
+    algorithms.
+- kind: benchmarks
+  label: CORA
+  alt_labels: []
+  broader: null
+  definition: four lifelong RL benchmarks based on Atari, Procgen, MiniHack, and ALFRED
+  arxiv: '2306.03310'
+  page: 10
+  quote: CORA [51] builds four lifelong RL benchmarks based on Atari, Procgen [15],
+    MiniHack [58], and ALFRED [62].
+- kind: benchmarks
+  label: F-SIOL-310
+  alt_labels: []
+  broader: null
+  definition: real-world lifelong object learning datasets that are captured from
+    robotic vision systems
+  arxiv: '2306.03310'
+  page: 10
+  quote: F-SIOL-310 [3] and OpenLORIS [61] are challenging real-world lifelong object
+    learning datasets that are captured from robotic vision systems.
+- kind: benchmarks
+  label: OpenLORIS
+  alt_labels: []
+  broader: null
+  definition: real-world lifelong object learning datasets that are captured from
+    robotic vision systems
+  arxiv: '2306.03310'
+  page: 10
+  quote: F-SIOL-310 [3] and OpenLORIS [61] are challenging real-world lifelong object
+    learning datasets that are captured from robotic vision systems.
+- kind: benchmarks
+  label: MNIST
+  alt_labels: []
+  broader: null
+  definition: image classification datasets for studying LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Pioneering work has adapted standard vision or language datasets for studying
+    LL.
+- kind: benchmarks
+  label: CIFAR
+  alt_labels: []
+  broader: null
+  definition: image classification datasets for studying LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Pioneering work has adapted standard vision or language datasets for studying
+    LL.
+- kind: benchmarks
+  label: ImageNet
+  alt_labels: []
+  broader: null
+  definition: image classification datasets for studying LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Pioneering work has adapted standard vision or language datasets for studying
+    LL.
+- kind: benchmarks
+  label: Core50
+  alt_labels: []
+  broader: null
+  definition: segmentation datasets for studying LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Pioneering work has adapted standard vision or language datasets for studying
+    LL.
+- kind: benchmarks
+  label: GLUE
+  alt_labels: []
+  broader: null
+  definition: natural language understanding datasets for studying LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Pioneering work has adapted standard vision or language datasets for studying
+    LL.
+- kind: benchmarks
+  label: SuperGLUE
+  alt_labels: []
+  broader: null
+  definition: natural language understanding datasets for studying LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Pioneering work has adapted standard vision or language datasets for studying
+    LL.
+- kind: benchmarks
+  label: Atari
+  alt_labels: []
+  broader: null
+  definition: video game benchmarks in reinforcement learning (RL) used for studying
+    LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Besides supervised learning datasets, video game benchmarks (e.g., Atari
+    [46], XLand [64], and VisDoom [30]) in reinforcement learning (RL) have also been
+    used for studying LL.
+- kind: benchmarks
+  label: XLand
+  alt_labels: []
+  broader: null
+  definition: video game benchmarks in reinforcement learning (RL) used for studying
+    LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Besides supervised learning datasets, video game benchmarks (e.g., Atari
+    [46], XLand [64], and VisDoom [30]) in reinforcement learning (RL) have also been
+    used for studying LL.
+- kind: benchmarks
+  label: VisDoom
+  alt_labels: []
+  broader: null
+  definition: video game benchmarks in reinforcement learning (RL) used for studying
+    LL
+  arxiv: '2306.03310'
+  page: 10
+  quote: Besides supervised learning datasets, video game benchmarks (e.g., Atari
+    [46], XLand [64], and VisDoom [30]) in reinforcement learning (RL) have also been
+    used for studying LL.
+- kind: benchmarks
+  label: MetaWorld
+  alt_labels: []
+  broader: null
+  definition: robot learning benchmark to address challenges in meta learning
+  arxiv: '2306.03310'
+  page: 10
+  quote: A variety of robot learning benchmarks have been proposed to address challenges
+    in meta learning (MetaWorld [73]), causality learning (CausalWorld [1]), multi-task
+    learning [27, 35], policy generalization to unseen objects [47, 24], and compositional
+    learning [44].
+- kind: benchmarks
+  label: CausalWorld
+  alt_labels: []
+  broader: null
+  definition: robot learning benchmark for causality learning
+  arxiv: '2306.03310'
+  page: 10
+  quote: A variety of robot learning benchmarks have been proposed to address challenges
+    in meta learning (MetaWorld [73]), causality learning (CausalWorld [1]), multi-task
+    learning [27, 35], policy generalization to unseen objects [47, 24], and compositional
+    learning [44].
+- kind: roles
+  label: lifelong learning
+  alt_labels: []
+  broader: null
+  definition: A learning paradigm where models are trained on tasks sequentially.
+  arxiv: '2306.03310'
+  page: 30
+  quote: Figure 18, 13 and 14 plots the training loss and success rates of three lifelong
+    learning methods (ER, EWC, and PACKNET) for comparison.
+- kind: roles
+  label: lifelong learning algorithms
+  alt_labels: []
+  broader: null
+  definition: algorithms used for lifelong learning to mitigate catastrophic forgetting.
+  arxiv: '2306.03310'
+  page: 40
+  quote: Different Lifelong Learning Algorithms
+- kind: embodiments
+  label: ViT
+  alt_labels: []
+  broader: null
+  definition: neural architecture used in the encoder.
+  arxiv: '2306.03310'
+  page: 41
+  quote: ViT has more concentrated attention than policies using ResNet.
+- kind: embodiments
+  label: ResNet
+  alt_labels: []
+  broader: null
+  definition: neural architecture used in the policy.
+  arxiv: '2306.03310'
+  page: 41
+  quote: ResNet forgets, the attention is changing smoothly (more diluted).
+- kind: embodiments
+  label: LSTM
+  alt_labels: []
+  broader: null
+  definition: neural architecture component.
+  arxiv: '2306.03310'
+  page: 41
+  quote: When ResNet is combined with LSTM or a temporal transformer, the attention
+    hints at the "course of future trajectory".
+- kind: embodiments
+  label: temporal transformer
+  alt_labels: []
+  broader: null
+  definition: neural architecture component.
+  arxiv: '2306.03310'
+  page: 41
+  quote: When ResNet is combined with LSTM or a temporal transformer, the attention
+    hints at the "course of future trajectory".
