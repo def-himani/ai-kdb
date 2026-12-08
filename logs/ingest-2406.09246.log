@@ -1,0 +1,3 @@
+# Tue Dec  8 14:57:06 EST 2026  branch setup-architecture-and-starter  commit bff33dc
+$ uv run kdb ingest kdb/papers/2406.09246.pdf
+  pages 1-2 of 37
