@@ -42,6 +42,14 @@ def _clean_name(name: str, method: str | None) -> str:
     return stripped or name
 
 
+SIZE = re.compile(r"\s*\(\s*\d+(?:\.\d+)?\s*[BM]\s*\)", re.I)  # "(7B)", "(55B)": a size note, not a variant
+
+
+def canon(name: str) -> str:
+    """The key two names of one entity share: π0 = pi0 = pi_0 = pi-zero, RT-2-X (55B) = RT-2-X."""
+    return norm(SIZE.sub("", name).replace("zero", "0").replace("Zero", "0"))
+
+
 class Registry:
     """Existing papers, models and datasets, by every normalized title and alias."""
 
@@ -61,15 +69,16 @@ class Registry:
     def _index(self, iri, table, title, aliases, new):
         self.rows[iri] = {"table": table, "title": title, "aliases": aliases, "new": new, "added": []}
         for n in [title, *aliases]:
-            self.by_name.setdefault(norm(n), iri)
+            self.by_name.setdefault(canon(n), iri)
 
     def find(self, name: str) -> str | None:
-        return self.by_name.get(norm(name))
+        return self.by_name.get(canon(name))
 
     def entity(self, table: str, name: str, aliases: list[str]) -> str:
         """The IRI of the one row for this entity, made if new; new names become aliases."""
-        iri = next((self.find(n) for n in [name, *aliases]
-                    if self.find(n) and self.rows[self.find(n)]["table"] == table), None)
+        # Look up by the name only: an alias the model offers (such as "OpenVLA" for OpenVLA-OFT) could merge two
+        # different models. Aliases are added to the row below, unless another row already has them.
+        iri = self.find(name) if self.find(name) and self.rows[self.find(name)]["table"] == table else None
         if iri is None:
             iri = f"{self.ctx.iri_base}{table}/{slug(name)}"
             if iri in self.rows:  # the slug is taken by another entity
@@ -77,8 +86,8 @@ class Registry:
             self._index(iri, table, name, [], new=True)
         row = self.rows[iri]
         for n in [name, *aliases]:
-            key = norm(n)
-            if key and self.by_name.get(key) in (None, iri) and key not in {norm(row["title"]), *map(norm, row["aliases"])}:
+            key = canon(n)
+            if key and self.by_name.get(key) in (None, iri) and key not in {canon(row["title"]), *map(canon, row["aliases"])}:
                 row["aliases"].append(n)
                 row["added"].append(n)
                 self.by_name[key] = iri
