@@ -1,0 +1,62 @@
+- kind: tasks
+  label: dexterous tasks
+  alt_labels: []
+  broader: null
+  definition: dexterous tasks on a real bimanual ALOHA robot
+  arxiv: '2502.19645'
+  page: 1
+  quote: We conduct experiments on both the standardized LIBERO simulation benchmark
+    and dexterous tasks on a real bimanual ALOHA robot.
+- kind: embodiments
+  label: ALOHA robot
+  alt_labels: []
+  broader: ALOHA
+  definition: the robot used for evaluations in the ALOHA tasks
+  arxiv: '2502.19645'
+  page: 9
+  quote: Sample successful OpenVLA-OFT+ rollouts on the ALOHA robot.
+- kind: tasks
+  label: fold shorts
+  alt_labels: []
+  broader: null
+  definition: A task involving folding shorts, for which 20 training demonstrations
+    were used.
+  arxiv: '2502.19645'
+  page: 19
+  quote: We use the smallest variance in initial positions for this task due to the
+    small number of training demonstrations (20) compared to other tasks.
+- kind: tasks
+  label: fold shirt
+  alt_labels: []
+  broader: null
+  definition: A task involving folding a shirt.
+  arxiv: '2502.19645'
+  page: 19
+  quote: The bottom edge of the shirt varies by 15 cm along the tabletop’s vertical
+    axis across different trials.
+- kind: tasks
+  label: scoop X into bowl
+  alt_labels: []
+  broader: null
+  definition: A manipulation task where an object is scooped into a bowl.
+  arxiv: '2502.19645'
+  page: 18
+  quote: EfficientNet-B0 (w/ FiLM) for “scoop X into bowl” and “put X into pot” tasks
+- kind: tasks
+  label: put X into pot
+  alt_labels: []
+  broader: null
+  definition: A manipulation task where an object is put into a pot.
+  arxiv: '2502.19645'
+  page: 18
+  quote: EfficientNet-B0 (w/ FiLM) for “scoop X into bowl” and “put X into pot” tasks
+- kind: benchmarks
+  label: BridgeData V2 WidowX robot evaluations
+  alt_labels: []
+  broader: null
+  definition: A subset of tasks from the original OpenVLA BridgeData V2 evaluation
+    suite evaluated on a WidowX robot, with scoring based on average performance over
+    10 trials per task.
+  arxiv: '2502.19645'
+  page: 24
+  quote: Each score is the average over 10 trials per task.
