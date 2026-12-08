@@ -17,8 +17,15 @@ for p in $PAPERS; do
   out="kdb/papers/${id}.pdf"
   if [ -s "$out" ]; then echo "have  $out"; continue; fi
   echo "fetch $p"
-  curl -fsSL --retry 3 -o "$out" "https://arxiv.org/pdf/${p}"
-  head -c 4 "$out" | grep -q '%PDF' || { echo "NOT A PDF: $out"; rm -f "$out"; exit 1; }
+  ok=0
+  for try in 1 2 3 4 5; do
+    if curl -fsSL --http1.1 --retry 3 --retry-all-errors -o "$out.part" "https://arxiv.org/pdf/${p}" \
+       && head -c 4 "$out.part" | grep -q '%PDF'; then
+      mv "$out.part" "$out"; ok=1; break
+    fi
+    echo "  retry $try for $p"; rm -f "$out.part"; sleep 5
+  done
+  [ "$ok" = 1 ] || { echo "FAILED: $p (run the script again to resume)"; exit 1; }
   sleep 3   # be polite to arXiv
 done
 echo "done: $(ls kdb/papers/*.pdf | wc -l) PDFs (expect 31)"
