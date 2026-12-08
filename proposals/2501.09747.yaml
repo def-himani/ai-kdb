@@ -1,0 +1,136 @@
+- kind: collection
+  label: 1M real robot action trajectories
+  alt_labels: []
+  broader: null
+  definition: a collection of 1 million real robot action trajectories
+  arxiv: '2501.09747'
+  page: 1
+  quote: Based on FAST, we release FAST+, a universal robot action tokenizer, trained
+    on 1M real robot action trajectories.
+- kind: benchmarks
+  label: FAST evaluation suite
+  alt_labels: []
+  broader: null
+  definition: A collection of 6 real-robot tasks and 1 simulation environment used
+    to test FAST.
+  arxiv: '2501.09747'
+  page: 6
+  quote: 'We test FAST across 7 evaluation environments: 6 real-robot tasks and 1
+    simulation environment.'
+- kind: tasks
+  label: Laundry Folding
+  alt_labels: []
+  broader: null
+  definition: A highly dexterous task involving folding cloths from a laundry basket.
+  arxiv: '2501.09747'
+  page: 6
+  quote: The tasks are designed to test VLA performance on highly dexterous tasks,
+    like folding cloths from a laundry basket (“Laundry Folding”), and generalization,
+    e.g., zero-shot table-top manipulation in unseen environments (“DROID”).
+- kind: tasks
+  label: table-top manipulation
+  alt_labels: []
+  broader: null
+  definition: Generalization tasks performing manipulations on a table in unseen environments.
+  arxiv: '2501.09747'
+  page: 6
+  quote: The tasks are designed to test VLA performance on highly dexterous tasks,
+    like folding cloths from a laundry basket (“Laundry Folding”), and generalization,
+    e.g., zero-shot table-top manipulation in unseen environments (“DROID”).
+- kind: tasks
+  label: Table bussing
+  alt_labels: []
+  broader: null
+  definition: A task where a robot cleans a table by sorting objects into a trash
+    bin.
+  arxiv: '2501.09747'
+  page: 6
+  quote: 'Table bussing [7] (20 Hz): a UR5 single-arm robot needs to clean a table,
+    sorting 12 objects into a trash bin (for'
+- kind: embodiments
+  label: UR5
+  alt_labels: []
+  broader: null
+  definition: A single-arm robot used for table bussing.
+  arxiv: '2501.09747'
+  page: 6
+  quote: 'Table bussing [7] (20 Hz): a UR5 single-arm robot needs to clean a table,
+    sorting 12 objects into a trash bin (for'
+- kind: embodiments
+  label: Trossen Viper-X
+  alt_labels: []
+  broader: null
+  definition: A bimanual robot used for the toaster task.
+  arxiv: '2501.09747'
+  page: 7
+  quote: a bimanual Trossen Viper-X robot needs to remove two slices of bread from
+    a toaster and place them on a plate.
+- kind: tasks
+  label: T-Shirt Folding
+  alt_labels: []
+  broader: null
+  definition: A robot manipulation task of folding a t-shirt.
+  arxiv: '2501.09747'
+  page: 9
+  quote: On small datasets (Libero, T-Shirt Folding), both perform comparably.
+- kind: tasks
+  label: High-frequency robotic control
+  alt_labels: []
+  broader: null
+  definition: A category of robot control tasks requiring fast response.
+  arxiv: '2501.09747'
+  page: 10
+  quote: In this paper, we introduced FAST, an efficient action tokenizer for high-frequency
+    robotic control data.
+- kind: embodiments
+  label: static robot manipulators
+  alt_labels: []
+  broader: embodiments
+  definition: static robot manipulators
+  arxiv: '2501.09747'
+  page: 11
+  quote: In this work, we tested FAST on static robot manipulators.
+- kind: embodiments
+  label: mobile robots
+  alt_labels: []
+  broader: embodiments
+  definition: mobile robots
+  arxiv: '2501.09747'
+  page: 11
+  quote: Our offline experiments demonstrated promising compression capabilities of
+    FAST+ on other robot morphologies like mobile robots, dexterous hands, and humanoids.
+- kind: embodiments
+  label: dexterous hands
+  alt_labels: []
+  broader: embodiments
+  definition: dexterous hands
+  arxiv: '2501.09747'
+  page: 11
+  quote: Our offline experiments demonstrated promising compression capabilities of
+    FAST+ on other robot morphologies like mobile robots, dexterous hands, and humanoids.
+- kind: embodiments
+  label: humanoids
+  alt_labels: []
+  broader: embodiments
+  definition: humanoids
+  arxiv: '2501.09747'
+  page: 11
+  quote: Our offline experiments demonstrated promising compression capabilities of
+    FAST+ on other robot morphologies like mobile robots, dexterous hands, and humanoids.
+- kind: embodiments
+  label: ARX
+  alt_labels: []
+  broader: null
+  definition: A bimanual robot used for folding tasks.
+  arxiv: '2501.09747'
+  page: 17
+  quote: This task requires a bimanual ARX robot to fold a t-shirt.
+- kind: embodiments
+  label: UR5e
+  alt_labels: []
+  broader: null
+  definition: A single-arm robot used for table bussing.
+  arxiv: '2501.09747'
+  page: 17
+  quote: This task requires a single UR5e robot arm to clean a table by bussing objects
+    (a mixture of trash, plates, and dishes) into a trash can or bussing bin.
