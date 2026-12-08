@@ -1,0 +1,4 @@
+# Tue Dec  8 17:15:21 EST 2026  branch setup-architecture-and-starter  commit e1e90bb
+$ uv run kdb ask What success rate does OpenVLA reach on LIBERO-Long? --show
+kdb ask: the model run failed: Model token limit (4096) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.
+[exit 1]
