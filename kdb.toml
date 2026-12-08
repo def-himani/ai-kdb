@@ -11,7 +11,7 @@ reasoning_effort = "none"          # Gemma 4: skip hidden reasoning, much faster
 
 # OpenRouter, with a free model or with a credit limit set on the key:
 base_url = "https://openrouter.ai/api/v1"
-model = "google/gemma-4-31b-it:free"   # free; rate limited
+model = "google/gemma-4-31b-it"   # paid, no free-tier rate limits; set a credit limit on the key
 context = 65536                          # cap we use per prompt; the model allows 262144
 api_key_env = "OPENROUTER_API_KEY"
 
