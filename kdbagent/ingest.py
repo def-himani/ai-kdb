@@ -15,6 +15,8 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import json
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -260,7 +262,7 @@ def build_prompt(root: Path | None, memo: Facts, entities: list[str], page_promp
 
 def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: int, pages_per_chunk: int = 2,
            origin: str | None = None, allow_last: bool = False, progress: bool = False,
-           workers: int = 4, openrouter: bool = False) -> Ingested:
+           workers: int = 4, openrouter: bool = False, model_name: str = "") -> Ingested:
     from . import rows as R
 
     if Path(pdf).stem == INGEST_LAST and not allow_last:
@@ -278,16 +280,27 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
             groups += [[p] for p in pages]  # one page at a time instead
     extra = {"extra_body": {"provider": {"sort": "throughput"}}} if openrouter else {}
 
+    cache = ctx.root.parent / ".cache" / "chunks" / paper.arxiv_id
+    menu = Terms.load(ctx.root).menu()
+
     async def one(group: list[int], gate: asyncio.Semaphore) -> ChunkFacts | None:
         prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
         guard.check(prompt, context)
+        # The cache key leaves out the entity list and memo, which change from run to run; the pages, the
+        # instructions, the output schema, the term list and the model decide the answer.
+        key = hashlib.sha256("\x00".join([model_name, INSTRUCTIONS, json.dumps(ChunkFacts.model_json_schema()), menu,
+                                           reader.prompt_for(texts, group)]).encode()).hexdigest()[:20]
+        hit = cache / f"p{group[0]}-{group[-1]}-{key}.json"
+        if hit.exists():
+            print(f"  pages {group[0]}-{group[-1]} of {len(texts)}: from cache", file=sys.stderr, flush=True)
+            return ChunkFacts.model_validate_json(hit.read_text())
         split = False
         async with gate:
             try:
                 run = await agent.run(prompt, deps=Chunk(paper.pdf, group),
                                       event_stream_handler=_progress if progress and workers == 1 else None,
                                       model_settings={"timeout": 180, "max_tokens": 8192, **extra},
-                                      usage_limits=UsageLimits(request_limit=16))
+                                      usage_limits=UsageLimits(request_limit=16, output_tokens_limit=24000))
             except AgentRunError as e:
                 if len(group) > 1:  # try its pages one at a time, a smaller task for the model
                     print(f"  pages {group[0]}-{group[-1]}: retrying page by page ({e})", file=sys.stderr, flush=True)
@@ -308,6 +321,8 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
         u = run.usage() if callable(run.usage) else run.usage
         print(f"  pages {group[0]}-{group[-1]} of {len(texts)}: {u.requests} requests, "
               f"{u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
+        cache.mkdir(parents=True, exist_ok=True)
+        hit.write_text(run.output.model_dump_json())
         return run.output
 
     async def all_chunks() -> None:

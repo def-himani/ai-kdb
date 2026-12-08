@@ -89,7 +89,7 @@ def _ingest(toml: Path, root: Path, args) -> int:
     ctx = KL.open_context(toml, root, model=cfg.model)
     try:
         done = ingest.ingest(ctx, args.pdf, agent, cfg.context, origin=args.origin, allow_last=args.final, progress=True,
-                             openrouter="openrouter.ai" in str(cfg.base_url))
+                             openrouter="openrouter.ai" in str(cfg.base_url), model_name=cfg.model)
     finally:
         ctx.lake.close()
     print(f"{len(done.facts)} facts, {len(done.rows)} rows written, {len(done.dropped)} dropped")

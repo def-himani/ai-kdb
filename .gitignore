@@ -7,3 +7,4 @@ __pycache__/
 lake/
 # Images written by `ask --show`
 show/
+.cache/
