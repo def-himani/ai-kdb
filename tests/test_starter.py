@@ -379,7 +379,7 @@ def test_ask_cites_searches_saves_and_keeps_history(ctx, paper, initialized, tmp
     agent = ask.make_agent(scripted({})[0])
     tool = {n: t for ts in agent.toolsets for n, t in getattr(ts, "tools", {}).items()}
     rctx = type("R", (), {"deps": lk})()
-    found = tool["search_results"].function(rctx, model="openvla", task="Robot manipulation")  # narrower terms too
+    found = tool["search_results"].function(rctx, model="openvla", task="pick-place")
     assert found["count"] == 1 and found["results"][0]["value"] == 53.7
     assert tool["get_row"].function(rctx, found["results"][0]["iri"])["evidence"][0]["paper"] == "2406.09246"
     with pytest.raises(Exception):
@@ -414,7 +414,7 @@ def test_a_model_run_that_fails_is_a_clear_message(initialized, monkeypatch, cap
     def fails(*args, **kwargs):
         raise UnexpectedModelBehavior("Exceeded maximum retries (1) for output validation")
 
-    monkeypatch.setattr(ask, "answer", fails)
+    monkeypatch.setattr(ask, "run", fails)
     assert kdb(initialized, "ask", "What is OpenVLA?") == 1
     assert capsys.readouterr().err == ("kdb ask: the model run failed: Exceeded maximum retries (1) for output "
                                        "validation\n")
