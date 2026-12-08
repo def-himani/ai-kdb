@@ -40,6 +40,8 @@ def _clean_name(name: str, method: str | None) -> str:
         return name.strip()
     stripped = OURS.sub("", name).strip(" -,")
     stripped = re.sub(r"\(\s*\)", "", stripped).strip()
+    if re.fullmatch(r"\(.*\)", stripped):  # "Ours (best)": only a note is left
+        stripped = ""
     return stripped or method or name
 
 
