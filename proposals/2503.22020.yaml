@@ -1,0 +1,210 @@
+- kind: embodiments
+  label: Robot arm
+  alt_labels: []
+  broader: null
+  definition: We outline the robot arm for better visualization.
+  arxiv: '2503.22020'
+  page: 1
+  quote: We outline the robot arm for better visualization.
+- kind: perturbations
+  label: Hybrid attention mechanism
+  alt_labels: []
+  broader: null
+  definition: we use causal attention with next-token prediction for text and image
+    generation, and leverage full attention to predict all action dimensions at once.
+  arxiv: '2503.22020'
+  page: 2
+  quote: 'We design a hybrid attention mechanism for CoT-VLA: we use causal attention
+    with next-token prediction for text and image generation, and leverage full attention
+    to predict all action dimensions at once.'
+- kind: perturbations
+  label: Action chunking
+  alt_labels: []
+  broader: null
+  definition: we predict sequences of actions (action chunking) rather than a single
+    action at each timestep.
+  arxiv: '2503.22020'
+  page: 2
+  quote: Additionally, inspired by recent advances in robot learning [10, 17, 77],
+    we predict sequences of actions (action chunking) rather than a single action
+    at each timestep.
+- kind: tasks
+  label: Visual chain-of-thought reasoning
+  alt_labels: []
+  broader: null
+  definition: predicting future image frames autoregressively as visual goals before
+    generating a short action sequence to achieve these goals.
+  arxiv: '2503.22020'
+  page: 1
+  quote: In this paper, we introduce a method that incorporates explicit visual chain-of-thought
+    (CoT) reasoning into vision-language-action models (VLAs) by predicting future
+    image frames autoregressively as visual goals before generating a short action
+    sequence to achieve these goals.
+- kind: tasks
+  label: Subgoal image generation
+  alt_labels: []
+  broader: null
+  definition: generates a subgoal image as an intermediate reasoning step, and then
+    generate a short action sequence to achieve the subgoal.
+  arxiv: '2503.22020'
+  page: 1
+  quote: CoT-VLA first generates a subgoal image as an intermediate reasoning step,
+    and then generate a short action sequence to achieve the subgoal.
+- kind: roles
+  label: Task demonstration fine-tuning
+  alt_labels: []
+  broader: null
+  definition: fine-tune the model on task demonstrations collected on downstream robot
+    setups used for deployment and evaluation.
+  arxiv: '2503.22020'
+  page: 2
+  quote: We train our base model [67] on both the Open X-Embodiment dataset [48] and
+    action-less video datasets [20, 27], and then fine-tune the model on task demonstrations
+    collected on downstream robot setups used for deployment and evaluation.
+- kind: roles
+  label: Action-less dataset training
+  alt_labels: []
+  broader: null
+  definition: leverage action-less datasets like EPIC-KITCHEN-100 [27] to enhance
+    subgoal image generation ability
+  arxiv: '2503.22020'
+  page: 1
+  quote: Unlike vanilla VLAs, CoT-VLA (bottom) can also leverage action-less datasets
+    like EPIC-KITCHEN-100 [27] to enhance subgoal image generation ability, unlocking
+    the potential of using abundant unlabeled video data to improve VLA’s visual reasoning
+    capability.
+- kind: roles
+  label: Base model training
+  alt_labels: []
+  broader: null
+  definition: train our base model [67] on both the Open X-Embodiment dataset [48]
+    and action-less video datasets [20, 27]
+  arxiv: '2503.22020'
+  page: 2
+  quote: We train our base model [67] on both the Open X-Embodiment dataset [48] and
+    action-less video datasets [20, 27], and then fine-tune the model on task demonstrations
+    collected on downstream robot setups used for deployment and evaluation.
+- kind: roles
+  label: Unified multimodal foundation model leveraging
+  alt_labels: []
+  broader: null
+  definition: leverages visual chain-of-thought reasoning upon recent advances in
+    unified multimodal foundation models that can understand and generate text and
+    images
+  arxiv: '2503.22020'
+  page: 2
+  quote: We build our CoT-VLA system that leverages visual chain-of-thought reasoning
+    upon recent advances in unified multimodal foundation models that can understand
+    and generate text and images [39, 58, 61, 67, 69].
+- kind: tasks
+  label: Chain-of-thought (CoT) prompting
+  alt_labels: []
+  broader: null
+  definition: technique for improving the reasoning capabilities of large language
+    models (LLMs) by encouraging step-by-step thinking
+  arxiv: '2503.22020'
+  page: 2
+  quote: In the language domain, chain-of-thought (CoT) prompting has emerged as a
+    powerful technique for improving the reasoning capabilities of large language
+    models (LLMs) by encouraging step-by-step thinking [62, 75].
+- kind: tasks
+  label: Intermediate reasoning steps
+  alt_labels: []
+  broader: null
+  definition: incorporating intermediate reasoning steps like language descriptions,
+    keypoints, or bounding boxes
+  arxiv: '2503.22020'
+  page: 2
+  quote: Recent works have made progress in this direction by incorporating intermediate
+    reasoning steps like language descriptions, keypoints, or bounding boxes [15,
+    44, 45, 63].
+- kind: tasks
+  label: Goal-conditioned imitation learning
+  alt_labels: []
+  broader: null
+  definition: explored subgoal generation and goal-conditioned imitation learning
+  arxiv: '2503.22020'
+  page: 2
+  quote: While prior work has explored subgoal generation and goal-conditioned imitation
+    learning [2, 11, 46, 55], to the best of our knowledge, our approach is the first
+    to integrate these concepts with VLAs as intermediate chain-of-thought reasoning
+    steps.
+- kind: tasks
+  label: Visual-CoT reasoning for robotic manipulation
+  alt_labels: []
+  broader: null
+  definition: predicted subgoal images serve as intermediate reasoning steps for closed-loop
+    action generation.
+  arxiv: '2503.22020'
+  page: 2
+  quote: In this work, we introduce Visual-CoT reasoning for robotic manipulation,
+    where predicted subgoal images serve as intermediate reasoning steps for closed-loop
+    action generation.
+- kind: perturbations
+  label: action-less videos
+  alt_labels: []
+  broader: null
+  definition: videos without associated action labels used for visual reasoning pretraining
+  arxiv: '2503.22020'
+  page: 4
+  quote: For action-less videos Dv, we incorporate the EPIC-KITCHENS [27] and Something-Something
+    V2 [20] datasets.
+- kind: embodiments
+  label: VILA-U
+  alt_labels: []
+  broader: null
+  definition: unified multimodal foundation model capable of both understanding and
+    generating image and text tokens
+  arxiv: '2503.22020'
+  page: 4
+  quote: To enable the visual reasoning capabilities described in Equation (2), we
+    build upon VILA-U [67], an unified multimodal foundation model capable of both
+    understanding and generating image and text tokens.
+- kind: perturbations
+  label: visual generalization
+  alt_labels: []
+  broader: null
+  definition: Evaluating robot performance in cluttered environments.
+  arxiv: '2503.22020'
+  page: 6
+  quote: 'We evaluate CoT-VLA and baselines on the Bridge-V2 benchmark across four
+    generalization categories identified in [29]: visual generalization (“put eggplant
+    into pot” with cluttered environments), motion generalization (“put carrot on
+    plate” with height variations), semantic generalization (“take purple grapes out
+    of pot”), and language grounding (“put eggplant or red bottle into pot”).'
+- kind: perturbations
+  label: motion generalization
+  alt_labels: []
+  broader: null
+  definition: Evaluating robot performance with height variations.
+  arxiv: '2503.22020'
+  page: 6
+  quote: 'We evaluate CoT-VLA and baselines on the Bridge-V2 benchmark across four
+    generalization categories identified in [29]: visual generalization (“put eggplant
+    into pot” with cluttered environments), motion generalization (“put carrot on
+    plate” with height variations), semantic generalization (“take purple grapes out
+    of pot”), and language grounding (“put eggplant or red bottle into pot”).'
+- kind: perturbations
+  label: semantic generalization
+  alt_labels: []
+  broader: null
+  definition: Evaluating robot performance with novel objects.
+  arxiv: '2503.22020'
+  page: 6
+  quote: 'We evaluate CoT-VLA and baselines on the Bridge-V2 benchmark across four
+    generalization categories identified in [29]: visual generalization (“put eggplant
+    into pot” with cluttered environments), motion generalization (“put carrot on
+    plate” with height variations), semantic generalization (“take purple grapes out
+    of pot”), and language grounding (“put eggplant or red bottle into pot”).'
+- kind: perturbations
+  label: language grounding
+  alt_labels: []
+  broader: null
+  definition: Evaluating robot performance based on complex language instructions.
+  arxiv: '2503.22020'
+  page: 6
+  quote: 'We evaluate CoT-VLA and baselines on the Bridge-V2 benchmark across four
+    generalization categories identified in [29]: visual generalization (“put eggplant
+    into pot” with cluttered environments), motion generalization (“put carrot on
+    plate” with height variations), semantic generalization (“take purple grapes out
+    of pot”), and language grounding (“put eggplant or red bottle into pot”).'
