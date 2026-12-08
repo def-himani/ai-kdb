@@ -8,7 +8,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/datasets/roles/co-training
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:41:21Z'
+  at: '2026-12-08T21:54:07Z'
 sources:
 - id: seed-co-training-1
   resource: /papers/2410.24164.pdf

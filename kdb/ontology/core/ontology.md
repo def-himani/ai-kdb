@@ -6,7 +6,7 @@ description: 'The core ontology: shared properties, interfaces and joint classes
 base_iri: https://kdb.aegean.ai/core/
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:41:17Z'
+  at: '2026-12-08T21:54:04Z'
 ---
 
 * Terms: [index](index.md)

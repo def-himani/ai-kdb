@@ -8,7 +8,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/datasets/roles/pretraining
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:41:21Z'
+  at: '2026-12-08T21:54:07Z'
 sources:
 - id: seed-pretraining-1
   resource: /papers/2502.19645.pdf

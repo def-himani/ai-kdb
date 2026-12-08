@@ -6,7 +6,7 @@ datatype: string
 required: false
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:41:17Z'
+  at: '2026-12-08T21:54:04Z'
 ---
 
 The statement that is contested, as <row IRI>#evidence/<index>, an entry of that row's evidence counted from 0.

@@ -6,7 +6,7 @@ datatype: string
 required: true
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:41:17Z'
+  at: '2026-12-08T21:54:04Z'
 ---
 
 The SHA-256 digest of the PDF of a paper, as registered in the media table.

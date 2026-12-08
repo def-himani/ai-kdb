@@ -7,7 +7,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/robotics/benchmarks/calvin
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:41:32Z'
+  at: '2026-12-08T21:54:13Z'
 sources:
 - id: seed-calvin-1
   resource: /papers/2112.03227.pdf

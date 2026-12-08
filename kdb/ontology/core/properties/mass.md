@@ -9,7 +9,7 @@ close_match:
 - http://qudt.org/vocab/quantitykind/Mass
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:41:17Z'
+  at: '2026-12-08T21:54:04Z'
 ---
 
 The mass of a body, in kilograms.
