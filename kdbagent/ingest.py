@@ -28,6 +28,8 @@ from kdb_tools.media import sha256_of
 from kdb_tools.tools import Checked, KdbTools
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry, RunContext
+from pydantic_ai.exceptions import AgentRunError
+from pydantic_ai.usage import UsageLimits
 
 from . import reader
 from .terms import Terms
@@ -223,7 +225,7 @@ def build_prompt(root: Path | None, memo: Facts, entities: list[str], page_promp
 
 
 def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: int, pages_per_chunk: int = 2,
-           origin: str | None = None, allow_last: bool = False) -> Ingested:
+           origin: str | None = None, allow_last: bool = False, progress: bool = False) -> Ingested:
     from . import rows as R
 
     if Path(pdf).stem == INGEST_LAST and not allow_last:
@@ -243,9 +245,27 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
             prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
             guard.check(prompt, context)
             print(f"  pages {group[0]}-{group[-1]} of {len(texts)}", file=sys.stderr, flush=True)
-            facts.add(agent.run_sync(prompt, deps=Chunk(paper.pdf, group)).output)
+            try:
+                run = agent.run_sync(prompt, deps=Chunk(paper.pdf, group), event_stream_handler=_progress if progress else None,
+                                     model_settings={"timeout": 240}, usage_limits=UsageLimits(request_limit=12))
+            except AgentRunError as e:  # gave up on this chunk: keep going with the rest of the paper
+                print(f"    skipped pages {group}: {e}", file=sys.stderr, flush=True)
+                continue
+            u = run.usage()
+            print(f"    {u.requests} requests, {u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
+            facts.add(run.output)
     written, dropped = R.write_rows(ctx, paper, facts)
     return Ingested(paper, facts, written, check(ctx, written), dropped)
+
+
+async def _progress(ctx, events) -> None:
+    """Print each model request and tool call as it happens, so a slow run is visibly alive."""
+    async for event in events:
+        kind = type(event).__name__
+        if kind == "FunctionToolCallEvent":
+            print(f"    tool {event.part.tool_name}", file=sys.stderr, flush=True)
+        elif kind == "PartStartEvent" and getattr(event, "index", 1) == 0:
+            print("    model answering...", file=sys.stderr, flush=True)
 
 
 def check(ctx: Context, rows: list[str]) -> Checked:
