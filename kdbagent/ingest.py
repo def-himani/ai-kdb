@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -277,30 +278,35 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
             groups += [[p] for p in pages]  # one page at a time instead
     extra = {"extra_body": {"provider": {"sort": "throughput"}}} if openrouter else {}
 
-    def one(group: list[int]) -> ChunkFacts | None:
+    async def one(group: list[int], gate: asyncio.Semaphore) -> ChunkFacts | None:
         prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
         guard.check(prompt, context)
-        try:
-            run = agent.run_sync(prompt, deps=Chunk(paper.pdf, group),
-                                 event_stream_handler=_progress if progress and workers == 1 else None,
-                                 model_settings={"timeout": 240, **extra}, usage_limits=UsageLimits(request_limit=12))
-        except AgentRunError as e:  # gave up on this chunk: keep going with the rest of the paper
-            print(f"  pages {group[0]}-{group[-1]}: skipped: {e}", file=sys.stderr, flush=True)
-            return None
+        async with gate:
+            try:
+                run = await agent.run(prompt, deps=Chunk(paper.pdf, group),
+                                      event_stream_handler=_progress if progress and workers == 1 else None,
+                                      model_settings={"timeout": 240, **extra},
+                                      usage_limits=UsageLimits(request_limit=12))
+            except AgentRunError as e:  # gave up on this chunk: keep going with the rest of the paper
+                print(f"  pages {group[0]}-{group[-1]}: skipped: {e}", file=sys.stderr, flush=True)
+                return None
         u = run.usage() if callable(run.usage) else run.usage
         print(f"  pages {group[0]}-{group[-1]} of {len(texts)}: {u.requests} requests, "
               f"{u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
         return run.output
 
-    # The first chunk alone, so the others know the paper's own method name ("Ours"); then the rest in parallel.
-    first = one(groups[0]) if groups else None
-    if first:
-        facts.add(first)
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        for out in pool.map(one, groups[1:]):
+    async def all_chunks() -> None:
+        # The first chunk alone, so the others know the paper's own method name ("Ours"); then the rest in parallel,
+        # all in one event loop (the HTTP client cannot be shared across threads).
+        gate = asyncio.Semaphore(max(1, workers))
+        first = await one(groups[0], gate) if groups else None
+        if first:
+            facts.add(first)
+        for out in await asyncio.gather(*(one(g, gate) for g in groups[1:])):
             if out:
                 facts.add(out)
+
+    asyncio.run(all_chunks())
     written, dropped = R.write_rows(ctx, paper, facts)
     save_proposals(ctx, paper, facts)
     return Ingested(paper, facts, written, check(ctx, written), dropped)
