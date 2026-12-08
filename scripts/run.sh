@@ -30,4 +30,4 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
   esac
 } 2>&1 | tee "$log"
 for p in kdb kdb.toml logs proposals ontology-specs; do [ -e "$p" ] && git add -A "$p"; done
-git commit -qm "Run $step${2:+ $2}" && git push -q && echo "pushed $log"
+git commit -qm "Run $step${2:+ $2}"; git pull -q --no-rebase --no-edit && git push -q && echo "pushed $log"
