@@ -1,0 +1,7 @@
+# Tue Dec  8 16:52:39 EST 2026  branch setup-architecture-and-starter  commit 7a258bb
+$ uv run kdb ingest kdb/papers/2112.03227.pdf
+  pages 1-2 of 10: 2 requests, 10117 in / 447 out tokens
+  pages 10-10 of 10: 1 requests, 2723 in / 161 out tokens
+  pages 7-9 of 10: 1 requests, 5174 in / 862 out tokens
+  pages 5-6 of 10: 2 requests, 12077 in / 1225 out tokens
+  pages 3-4: retrying page by page (Exceeded maximum output retries (4))
