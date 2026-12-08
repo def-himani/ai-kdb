@@ -3,7 +3,7 @@
 # so Claude can read the result from GitHub instead of you pasting it.
 # Usage: bash scripts/run.sh setup | ingest <arxiv-id> | check | test
 set -uo pipefail
-step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|check|test}"
+step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|peek|check|test}"
 mkdir -p logs
 log="logs/${step}${2:+-$2}.log"
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
@@ -19,6 +19,7 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
     ingest) run uv run kdb ingest "kdb/papers/${2:?arxiv id}.pdf"
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
+    peek)   run uv run python scripts/peek.py ;;
     check)  run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
     *) echo "unknown step $step"; exit 2 ;;

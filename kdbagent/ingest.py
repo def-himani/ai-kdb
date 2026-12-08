@@ -61,7 +61,7 @@ class DatasetFact(Quote):
     name: str = Field(description="the dataset's name as the paper writes it")
     aliases: list[str] = Field(default_factory=list)
     description: str = Field(description="one sentence in your own words that the quote supports")
-    collection: list[str] = Field(description="how the data was collected, as labels from the 'collection' terms")
+    collection: list[str] = Field(min_length=1, description="how the data was collected, at least one label from the 'collection' terms")
     embodiments: list[str] = Field(default_factory=list, description="robots, as labels from the 'embodiments' terms")
     tasks: list[str] = Field(default_factory=list, description="tasks, as labels from the 'tasks' terms")
 
@@ -128,6 +128,8 @@ Rules:
 - models: each model the pages describe or evaluate, with a quote that says what it is. If the paper calls
   its own method "Ours", "Our model" or "Ours (best)", use the method's real name, and set method_name.
 - datasets: each training dataset with how it was collected (collection labels from the term list).
+- A trained_on dataset must also be listed under datasets (once per paper is enough). A pretrained
+  vision-language model or backbone, such as Prismatic or Llama 2, is not a dataset: leave it out.
 - trained_on: each sentence saying a model was trained, pretrained or fine-tuned on a dataset.
 - results: one entry per numeric cell of a results table. Copy the value exactly as printed. Give its table,
   row label and column header as printed, and the conditions (task, benchmark, suite, embodiment,
@@ -185,6 +187,8 @@ def make_agent(model, root: Path | None = None, settings: dict | None = None) ->
                 need(r.embodiment, ["embodiments"], "embodiment")
                 need(r.perturbation, ["perturbations"], "perturbation")
             for d in out.datasets:
+                if not d.collection:
+                    problems.append(f"dataset {d.name}: give at least one collection label")
                 for c in d.collection:
                     need(c, ["collection"], f"dataset {d.name} collection")
             for t in out.trained_on:
