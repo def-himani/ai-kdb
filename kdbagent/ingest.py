@@ -301,14 +301,13 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
     extra = {"extra_body": {"provider": {"sort": "throughput"}}} if openrouter else {}
 
     cache = ctx.root.parent / ".cache" / "chunks" / paper.arxiv_id
-    menu = Terms.load(ctx.root).menu()
 
     async def one(group: list[int], gate: asyncio.Semaphore) -> ChunkFacts | None:
         prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
         guard.check(prompt, context)
-        # The cache key leaves out the entity list and memo, which change from run to run; the pages, the
-        # instructions, the output schema, the term list and the model decide the answer.
-        key = hashlib.sha256("\x00".join([model_name, INSTRUCTIONS, json.dumps(ChunkFacts.model_json_schema()), menu,
+        # The cache key leaves out the entity list, the memo and the term list, which change from run to run, so
+        # that after new terms are seeded a re-run reuses every answer and only the row writing changes.
+        key = hashlib.sha256("\x00".join([model_name, INSTRUCTIONS, json.dumps(ChunkFacts.model_json_schema()),
                                            reader.prompt_for(texts, group)]).encode()).hexdigest()[:20]
         hit = cache / f"p{group[0]}-{group[-1]}-{key}.json"
         if hit.exists():

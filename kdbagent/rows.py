@@ -36,10 +36,11 @@ def slug(text: str) -> str:
 
 
 def _clean_name(name: str, method: str | None) -> str:
-    stripped = OURS.sub("", name).strip(" -()")
-    if not stripped and method:
-        return method
-    return stripped or name
+    if not OURS.search(name):
+        return name.strip()
+    stripped = OURS.sub("", name).strip(" -,")
+    stripped = re.sub(r"\(\s*\)", "", stripped).strip()
+    return stripped or method or name
 
 
 SIZE = re.compile(r"\s*\(\s*\d+(?:\.\d+)?\s*[BM]\s*\)", re.I)  # "(7B)", "(55B)": a size note, not a variant
@@ -47,7 +48,9 @@ SIZE = re.compile(r"\s*\(\s*\d+(?:\.\d+)?\s*[BM]\s*\)", re.I)  # "(7B)", "(55B)"
 
 def canon(name: str) -> str:
     """The key two names of one entity share: π0 = pi0 = pi_0 = pi-zero, RT-2-X (55B) = RT-2-X."""
-    return norm(SIZE.sub("", name).replace("zero", "0").replace("Zero", "0"))
+    s = SIZE.sub("", name).replace("zero", "0").replace("Zero", "0")
+    s = re.sub(r"\s+(dataset|data)\s*$", "", s.strip(), flags=re.I)  # "Open X-Embodiment dataset" = "Open X-Embodiment"
+    return norm(s)
 
 
 class Registry:
