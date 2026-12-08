@@ -238,7 +238,9 @@ def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[L
 
 def run(agent: Agent[Lookup, Answer], ctx: Context, question: str, settings: dict | None = None):
     """The whole agent run, so the caller can keep its usage and messages for the history."""
-    return agent.run_sync(question, deps=Lookup(ctx), model_settings={"max_tokens": 4096, **(settings or {})})
+    from pydantic_ai.usage import UsageLimits
+    return agent.run_sync(question, deps=Lookup(ctx), model_settings={"max_tokens": 8192, "timeout": 180, **(settings or {})},
+                          usage_limits=UsageLimits(request_limit=25, output_tokens_limit=40000))
 
 
 def answer(agent: Agent[Lookup, Answer], ctx: Context, question: str) -> Answer:
