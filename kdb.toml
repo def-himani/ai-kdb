@@ -35,3 +35,10 @@ api_key_env = "OPENROUTER_API_KEY"
 # s3_endpoint = "http://localhost:9000"
 # key_env = "RUSTFS_ACCESS_KEY"
 # secret_env = "RUSTFS_SECRET_KEY"
+
+[lake]
+# Written by `kdb lake init`. Paths are relative to this file. See kdb.toml.example for RustFS.
+catalog = "lake/catalog.ducklake"
+data_path = "lake/data/"
+team = "def-himani"
+iri_base = "https://data.aegean.ai/vla/def-himani/"
