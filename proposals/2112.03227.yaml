@@ -1,0 +1,136 @@
+- kind: tasks
+  label: operating switches
+  alt_labels: []
+  broader: null
+  definition: Interacting with switches to perform actions like turning lights on
+    or off.
+  arxiv: '2112.03227'
+  page: 4
+  quote: This includes picking up and placing objects, opening, and closing drawers,
+    sliding doors, pushing buttons, operating switches and undirected actions.
+- kind: benchmarks
+  label: Multi-Task Language Control (MTLC)
+  alt_labels: []
+  broader: null
+  definition: evaluation aims to verify how well the learned multi-task language-conditioned
+    policy generalizes to 34 manipulation tasks
+  arxiv: '2112.03227'
+  page: 5
+  quote: The simplest evaluation aims to verify how well the learned multi-task language-conditioned
+    policy generalizes to 34 manipulation tasks, which we visualize in Fig. 6.
+- kind: benchmarks
+  label: Long-Horizon MTLC (LH-MTLC)
+  alt_labels: []
+  broader: null
+  definition: evaluation aims to verify how well the learned multi-task language-conditioned
+    policy can accomplish several language instructions in a row
+  arxiv: '2112.03227'
+  page: 5
+  quote: This evaluation aims to verify how well the learned multi-task language-conditioned
+    policy can accomplish several language instructions in a row.
+- kind: embodiments
+  label: CALVIN robot
+  alt_labels: []
+  broader: null
+  definition: agent trained for CALVIN that produces a sequence of low-level motor
+    commands to interact with the environment
+  arxiv: '2112.03227'
+  page: 6
+  quote: An agent trained for CALVIN needs to jointly reason over perceptual and language
+    input and produce a sequence of low-level motor commands to interact with the
+    environment.
+- kind: roles
+  label: evaluation
+  alt_labels: []
+  broader: null
+  definition: evaluating a conditional sequence-to-sequence variational autoencoder
+    on CALVIN
+  arxiv: '2112.03227'
+  page: 7
+  quote: We use CALVIN to evaluate a conditional sequence-to-sequence variational
+    autoencoder, shown to be effective in other long horizon language-conditioned
+    manipulation tasks [6].
+- kind: tasks
+  label: Rotate block
+  alt_labels: []
+  broader: null
+  definition: Rotate red/blue/pink block right or left
+  arxiv: '2112.03227'
+  page: 9
+  quote: The object has to be rotated clockwise more than 60° around the z-axis while
+    not being rotated for more than 30° around the x or y-axis.
+- kind: tasks
+  label: Push block
+  alt_labels: []
+  broader: null
+  definition: Push red/blue/pink block right or left
+  arxiv: '2112.03227'
+  page: 9
+  quote: The object has to move more than 10 cm to the right while having surface
+    contact in both frames
+- kind: tasks
+  label: Move slider
+  alt_labels: []
+  broader: null
+  definition: Move slider left or right
+  arxiv: '2112.03227'
+  page: 9
+  quote: The sliding door has to be pushed at least 12 cm to the left.
+- kind: tasks
+  label: Lift block
+  alt_labels: []
+  broader: null
+  definition: Lift red/blue/pink block from table, slider, or drawer
+  arxiv: '2112.03227'
+  page: 9
+  quote: The object has to be grasped from the table surface and lifted at least 5
+    cm high.
+- kind: tasks
+  label: Place in slider
+  alt_labels: []
+  broader: null
+  definition: Place object in the sliding cabinet
+  arxiv: '2112.03227'
+  page: 9
+  quote: The object has to be placed in the sliding cabinet.
+- kind: tasks
+  label: Place in drawer
+  alt_labels: []
+  broader: null
+  definition: Place object in the drawer
+  arxiv: '2112.03227'
+  page: 9
+  quote: The object has to be placed in the drawer.
+- kind: tasks
+  label: Push into drawer
+  alt_labels: []
+  broader: null
+  definition: Push object into the drawer
+  arxiv: '2112.03227'
+  page: 9
+  quote: The object has to be pushed into the drawer.
+- kind: tasks
+  label: Stack blocks
+  alt_labels: []
+  broader: null
+  definition: Stack blocks
+  arxiv: '2112.03227'
+  page: 9
+  quote: A block has to be placed on top of another block.
+- kind: tasks
+  label: Unstack blocks
+  alt_labels: []
+  broader: null
+  definition: Unstack blocks
+  arxiv: '2112.03227'
+  page: 9
+  quote: A block that is stacked on another block has to be removed from the top,
+    either by grasping it or by pushing it down.
+- kind: tasks
+  label: Toggle light
+  alt_labels: []
+  broader: null
+  definition: Turn on/off light bulb or LED
+  arxiv: '2112.03227'
+  page: 9
+  quote: The switch has to be pushed down to turn on the yellow light bulb.
