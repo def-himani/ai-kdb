@@ -31,7 +31,8 @@ class Term:
     ontology: str  # robotics, datasets, vla-datasets, or one of ours
     kind: str  # tasks, benchmarks, embodiments, perturbations, models, collection, roles, ...
     alt: list[str] = field(default_factory=list)
-    broader: list[str] = field(default_factory=list)
+    broader: list[str] = field(default_factory=list)  # page paths, such as /ontology/robotics/tasks/manipulation.md
+    path: str = ""
 
 
 @dataclass
@@ -53,7 +54,8 @@ class Terms:
                 continue
             rel = page.relative_to(root / "ontology").parts
             out.append(Term(fm["iri"], fm.get("pref_label") or page.stem, rel[0], rel[1] if len(rel) > 2 else "",
-                            list(fm.get("alt_labels") or []), list(fm.get("broader") or [])))
+                            list(fm.get("alt_labels") or []), [str(b) for b in fm.get("broader") or []],
+                            "/ontology/" + "/".join(rel)))
         return cls(out)
 
     def of_kind(self, *kinds: str) -> list[Term]:
@@ -70,6 +72,37 @@ class Terms:
             if key in {norm(t.label), *map(norm, t.alt)} or key == norm(t.iri.rsplit("/", 1)[-1]):
                 return t.iri
         return None
+
+    def narrower(self, iri: str) -> set[str]:
+        """The term and every term below it, following broader links down."""
+        by_path = {t.path: t.iri for t in self.terms}
+        children: dict[str, set[str]] = {}
+        for t in self.terms:
+            for b in t.broader:
+                parent = by_path.get(b if b.startswith("/") else f"/ontology/{b}.md")
+                if parent:
+                    children.setdefault(parent, set()).add(t.iri)
+        out, todo = set(), [iri]
+        while todo:
+            x = todo.pop()
+            if x not in out:
+                out.add(x)
+                todo += children.get(x, ())
+        return out
+
+    def label(self, iri: str | None) -> str | None:
+        return next((t.label for t in self.terms if t.iri == iri), None) if iri else None
+
+    def suite_in(self, text: str, benchmark: str) -> str | None:
+        """The suite of this benchmark that a column or row label names, such as LIBERO-Long in 'LIBERO-Long SR'."""
+        key = norm(text)
+        found = [(len(norm(n)), t.iri) for t in self.terms if t.kind == "benchmarks" and t.iri != benchmark
+                 and benchmark in self.broader_iris(t) for n in [t.label, *t.alt] if norm(n) and norm(n) in key]
+        return max(found)[1] if found else None
+
+    def broader_iris(self, t: Term) -> set[str]:
+        by_path = {x.path: x.iri for x in self.terms}
+        return {by_path.get(b if b.startswith("/") else f"/ontology/{b}.md") for b in t.broader} - {None}
 
     def menu(self) -> str:
         """The labels the model may use, grouped by kind, for the prompt."""

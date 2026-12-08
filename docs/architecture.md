@@ -93,54 +93,35 @@ ai-kdb/
   history.sqlite         question history (committed so graders can see it)
 ```
 
-## 5. Ingestion and chunking pipeline (`kdb ingest <pdf>`)
+## 5. Ingestion and chunking pipeline (`kdb ingest <pdf>`), as built
 
-One paper per call. Runs on our machine; on a local 12-31B model expect ~20 min per paper.
-
-1. **Register.** `RegisterMedia` the original PDF (idempotent; gives the paper's sha256).
-2. **Read the PDF (ours, `reader.py`).** pdfplumber gives every word with its bbox.
-   - **Column split:** find the vertical gutter of two-column pages from the x-histogram of words
-     and read each column separately. This fixes the known trap of two side-by-side tables whose
-     rows share a printed line.
-   - **Tables:** extract cells per column region, keeping each cell's bbox, row label and
-     column header. Emit tables as compact rows: `T1 | row="OpenVLA-OFT (ours)" | col="LIBERO-Long" | 94.5 @ p6 [bbox]`.
-   - Note captions and footnotes such as "averaged over 500 trials", needed for `trials`.
-3. **Chunk.** 2-3 pages per chunk (starter default 3), sized so that
-   `instructions + ontology hints + known entities + chunk text` fits in about 60% of `context`,
-   checked with `guard.check`. Large tables become their own chunk.
-4. **Carry state between chunks (paper memo).** A small structured memo, not raw text:
-   the paper's own method name (to resolve "Ours"/"Our best model"), entities seen so far with
-   aliases, benchmark/suite context, trial counts found. It is passed to each next chunk. This is
-   also the stretch write-up "reading a paper longer than the context window".
-5. **Extract (ingest agent).** Pydantic AI agent with typed output: `ModelFact`, `DatasetFact`,
-   `TrainedOnFact`, `ResultFact` (model, task/benchmark/suite/embodiment/perturbation labels,
-   value, metric, trials, table cell ref). Each fact has a verbatim quote or table value.
-   Tools: `find_quote`, `find_value`, `find_cell`, `check_pages` from `kdb_tools.agent.toolset`,
-   plus `lookup_term(label)` (ontology alt_labels) and `known_entities()`.
-   **Output validator:** looks up every quote/value with `kdb_tools.locate.find_quote` on the named
-   page; misses go back to the model with the reason; after 2-3 retries we drop what is still wrong.
-6. **Merge into rows (ours, deterministic, no model).** `write_rows`:
-   - Entity resolution: normalize names (π0 / pi-zero / pi_0), match against existing
-     `models`/`datasets` titles and aliases; one entity = one row, new names go into `aliases`
-     (full list, since list columns are replaced).
-   - IRIs derived from content: `papers/<arxiv>`, `models/<slug>`, `datasets/<slug>`,
-     `trained-on/<model>/<dataset>`, `results/<arxiv>/table-<n>/<row>/<col>`. Re-ingesting
-     finds the same rows.
-   - Conditions mapped to Term IRIs from the seed ontology (robotics, datasets, vla-datasets);
-     a missing term goes into our own ontology spec (`team-x-robotics`, extends robotics) run via
-     `okf-seed kdb --spec`.
-   - Every model seen only in a results table still gets a `models` row.
-   - `trials` only when the paper states it; else `trials_reported: false`.
-   - **Contested detection:** for each new result, query existing results with the same
-     model + task + benchmark + suite + embodiment + perturbation + metric. A different value from
-     another paper means a `contested` row (`claim` = older `<row>#evidence/<i>`,
-     `disputed_by` = new). Never overwrite.
-   - Highlight every quote/value with `kdb_tools.annotate.highlight` into
-     `kdb/annotated/<id>.pdf`, then `RegisterMedia` the annotated copy with `annotates=<sha256>`.
-   - `UpsertObjects().dry_run(...)` then `.submit(...)`, per class (papers, models, datasets,
-     trained_on, results, contested). Only rows this paper affects are sent (patches).
-7. **Check.** `check_pages` (okf-validate + okf-ground) on the rows just written; feed findings
-   back for a fix pass. Then commit `kdb/` to git.
+1. **Register** the PDF with `RegisterMedia` (idempotent).
+2. **Read** each page with `kdbagent/reader.py`: words with positions, cut into full-width bands and
+   two-column bands so side-by-side tables stay apart; wide gaps become ` | ` table-cell separators;
+   **bibliography pages are skipped**.
+3. **Chunk** 2 pages at a time (one page if a prompt is too large for 60% of `context`). Every prompt
+   passes `kdb_tools.guard.check`. The first chunk runs alone (it names the paper's own method, which
+   resolves "Ours"); the rest run 4 at a time. Each answer is capped (8,192 tokens, 24,000 per chunk,
+   16 requests, 3-minute timeout); a failing chunk is retried page by page, then skipped with a note.
+4. **Cache**: each chunk's answer is saved in `.cache/chunks/<arxiv>/`, keyed on the pages, the
+   instructions, the output schema and the model. Re-runs reuse it for free.
+5. **Extract** (`kdbagent/ingest.py`, Pydantic AI): typed `ModelFact`, `DatasetFact`, `TrainedOnFact`,
+   `ResultFact` (with the table caption as a quote) and `NewTerm`. Validators send back: a quote not on
+   its page, a table value not on its page, a label that is neither a term nor a proposed new term,
+   and a result whose benchmark is not named on its page or caption.
+6. **Write rows** (`kdbagent/rows.py`, plain code): entity resolution (one row per model/dataset;
+   π0 = pi0 = pi-zero, size notes ignored, "X dataset" = "X", matched by name only so aliases never merge
+   two models); IRIs derived from content; suites read from column labels (LIBERO-Long SR); trials only
+   when stated; highlights in `kdb/annotated/<id>.pdf`, registered with `annotates`; `UpsertObjects`
+   dry run then submit per class, falling back to row by row so one bad row is dropped with a reason;
+   `contested` rows when another paper reports a different number under the same conditions. Existing rows
+   are only patched when this paper adds an alias, so an incremental ingest touches only affected rows.
+7. **Check** `okf-validate` + `okf-ground` on the rows written.
+8. **New terms**: proposals go to `proposals/<arxiv>.yaml`; `scripts/make_spec.py` filters them
+   (no models, datasets, training methods or model settings as terms; near-duplicates merged) into
+   `ontology-specs/<team>-robotics.yaml` / `<team>-vla-datasets.yaml`, which extend the seed
+   ontologies; `okf-seed kdb --spec` writes the Term pages through a logged action. A second ingest
+   pass (from the cache) then writes the results that were waiting for those terms.
 
 ## 6. Storage
 
@@ -153,22 +134,23 @@ One paper per call. Runs on our machine; on a local 12-31B model expect ~20 min 
 
 We use the **local lake** (no Docker). Decide before the first `lake init`.
 
-## 7. Ask pipeline (`kdb ask "<q>" [--show] [--save]`, `kdb history [--paper id]`)
+## 7. Ask pipeline (`kdb ask "<q>" [--show] [--save]`, `kdb history [--paper id]`), as built
 
-- Ask agent (Pydantic AI) has **read-only** tools, each capped (about 30 rows, with a "N more"
-  note) to protect the context:
-  `search_results(term, benchmark, suite, model)` with narrower ontology terms included,
-  `find_entity(name)` alias-aware, `trained_on(model|dataset)`, `get_object(iri, with_evidence)`,
-  `list_contested(iri)`, and a read-only `sql(query)` over the tables.
-- Output type: list of claims, each `{sentence, row_iri, evidence_indexes}`; or
-  `{refusal: "the kDB does not contain ..."}`. The validator rejects claims whose row or evidence
-  index does not exist.
-- Results are only compared within the same conditions (never clean vs perturbed).
-- Printing: for every citation, the paper, page and quote/value. `--show` crops the bbox region of
-  the annotated page to a PNG (inline image in capable terminals).
-- `--save`: writes an `analyses` row (question, answer, `drew_on`, copied evidence) via
-  `UpsertObjects`, only if `check_pages` passes.
-- Every ask writes to `history.sqlite` with the git commit of `kdb/` and the lake snapshot.
+- Ask agent (`kdbagent/ask.py`) with read-only tools, every result capped with a "N more" note:
+  `find_entities` (alias-aware), `search_results` (model, benchmark, suite, task, embodiment,
+  perturbation, paper; terms include narrower terms), `trained_on` (role includes narrower roles),
+  `contested`, `get_row` (evidence entries numbered, with paper, page, quote or value), `list_terms`,
+  and a read-only `sql` (SELECT only, 50 rows).
+- Output: claims, each naming a row and its evidence indexes, or `answerable: false` with a note (a
+  refusal). The validator rejects claims whose row or evidence entry does not exist.
+- Printed: each claim, then for each citation the paper, page and quote or table value. A refusal prints
+  "The kDB does not contain the answer."
+- `--show`: crops the cited box from the highlighted page to `show/cite-N-<paper>-p<page>.png`
+  (inline in iTerm2/WezTerm).
+- `--save`: an `analyses` row (question, answer, `drew_on`, copied evidence) via `UpsertObjects`;
+  checked with `check_pages`; reverted with `RevertAction` if it fails, so nothing bad is saved.
+- `history.sqlite` (next to `kdb/`, committed): question, answer, citations, model, tokens, git commit
+  of the kDB, lake snapshot, full conversation.
 
 ## 8. Build and submission flow
 

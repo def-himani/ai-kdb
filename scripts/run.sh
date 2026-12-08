@@ -3,9 +3,9 @@
 # so Claude can read the result from GitHub instead of you pasting it.
 # Usage: bash scripts/run.sh setup | ingest <arxiv-id> | check | test
 set -uo pipefail
-step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|peek|reset|check|test}"
+step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|peek|reset|ask "<q>" [--show|--save]|history|final|diff <a> <b>|export <folder>|check|test}"
 mkdir -p logs
-log="logs/${step}${2:+-$2}.log"
+case "$step" in ingest) log="logs/ingest-$2.log" ;; *) log="logs/${step}.log" ;; esac
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
 {
   echo "# $(date)  branch $(git rev-parse --abbrev-ref HEAD)  commit $(git rev-parse --short HEAD)"
@@ -19,6 +19,16 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
     ingest) run uv run kdb ingest "kdb/papers/${2:?arxiv id}.pdf"
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
+    final)  # Submission 2 only: the paper to ingest last, with the lake snapshots before and after for the report
+            run uv run python -c "from kdb_tools.lake import Lake, load_config; l=Lake.open(load_config()); print('snapshot before:', l.snapshot()); l.close()"
+            run uv run kdb ingest kdb/papers/2510.13626.pdf --final
+            run uv run python -c "from kdb_tools.lake import Lake, load_config; l=Lake.open(load_config()); print('snapshot after:', l.snapshot()); l.close()"
+            run uv run okf-validate kdb
+            run uv run okf-ground kdb ;;
+    diff)   run uv run okf-diff kdb --lake-config kdb.toml --snapshots "${2:?first snapshot}" "${3:?second snapshot}" ;;
+    export) run uv run kdb export "${2:?the shared Google Drive folder}" ;;
+    ask)    run uv run kdb ask "${2:?question}" ${3:-} ;;
+    history) run uv run kdb history ;;
     all)    # every library paper except the one to ingest last, committing the kDB after each
             for pdf in kdb/papers/*.pdf; do
               id="$(basename "$pdf" .pdf)"
@@ -46,5 +56,5 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
     *) echo "unknown step $step"; exit 2 ;;
   esac
 } 2>&1 | tee "$log"
-for p in kdb kdb.toml logs proposals ontology-specs; do [ -e "$p" ] && git add -A "$p"; done
+for p in kdb kdb.toml logs proposals ontology-specs history.sqlite; do [ -e "$p" ] && git add -A "$p"; done
 git commit -qm "Run $step${2:+ $2}"; git pull -q --no-rebase --no-edit && git push -q && echo "pushed $log"

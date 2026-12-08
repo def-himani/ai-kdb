@@ -264,7 +264,10 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
         for r in facts.results:
             conds = {"task": terms.resolve(r.task, "tasks"), "benchmark": terms.resolve(r.benchmark, "benchmarks"),
                      "embodiment": terms.resolve(r.embodiment, "embodiments")}
-            conds["suite"] = terms.resolve(r.suite, "benchmarks") or conds["benchmark"]
+            suite = terms.resolve(r.suite, "benchmarks")
+            if (not suite or suite == conds["benchmark"]) and conds["benchmark"]:
+                suite = terms.suite_in(f"{r.column} {r.row}", conds["benchmark"])  # "LIBERO-Long SR" names the suite
+            conds["suite"] = suite or conds["benchmark"]
             pert = terms.resolve(r.perturbation, "perturbations")
             value = _number(r.value)
             m_iri = reg.find(_clean_name(r.model, method))

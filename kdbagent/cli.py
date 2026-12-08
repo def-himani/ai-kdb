@@ -16,7 +16,7 @@ from kdb_tools.actions import Failed
 from kdb_tools.export import ExportError, export
 from pydantic_ai.exceptions import AgentRunError
 
-from . import ask, ingest
+from . import ask, history, ingest
 from . import lake as KL
 
 
@@ -38,15 +38,16 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--save", action="store_true", help="file the answer back into the lake as an Analysis row")
     e = sub.add_parser("export", help="write the lake into a folder to submit, such as your shared Drive folder")
     e.add_argument("out", type=Path)
-    sub.add_parser("history", help="list earlier questions, answers and citations")
+    h = sub.add_parser("history", help="list earlier questions, answers and citations")
+    h.add_argument("--paper", help="only answers that cite this arXiv id")
     args = p.parse_args(argv)
     toml = args.config or KL.find_config()
     root = args.kdb or toml.absolute().parent / "kdb"
     name = "lake init" if args.cmd == "lake" else args.cmd
     try:
-        if args.cmd == "history" or (args.cmd == "ask" and (args.show or args.save)):
-            raise NotImplementedError("the SQLite history, --show and --save")
-        if args.cmd == "lake":
+        if args.cmd == "history":
+            print(history.show_history(root, args.paper))
+        elif args.cmd == "lake":
             for line in KL.init(toml, root, args.team):
                 print(line)
             print(f"the lake of {args.team} is ready")
@@ -59,10 +60,17 @@ def main(argv: list[str] | None = None) -> int:
             guard.check(args.question, cfg.context)
             ctx = KL.open_context(toml, root, model=cfg.model)
             try:
-                out = ask.answer(ask.make_agent(config.model_from(cfg), config.settings_from(cfg)), ctx, args.question)
+                run = ask.run(ask.make_agent(config.model_from(cfg), config.settings_from(cfg)), ctx, args.question)
+                out = run.output
+                cites = ask.citations(ctx, out)
+                text = ask.render(out, cites)
+                print(text)
+                if args.show:
+                    history.show(ctx, cites, root.parent / "show")
+                saved = history.save(ctx, args.question, out, cites) if args.save else None
+                history.record(ctx, args.question, text, out, cites, cfg.model, run, saved)
             finally:
                 ctx.lake.close()
-            print(out.model_dump_json(indent=1))  # yours: print each claim with its paper, page and quote
     except NotImplementedError as e:
         print(f"kdb {name}: not written yet: {e}", file=sys.stderr)
         return 2

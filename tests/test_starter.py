@@ -347,7 +347,8 @@ def test_the_paper_to_ingest_last_is_refused_without_final(ctx, tmp_path):
 def test_the_ask_agent_reads_rows_not_pages():
     agent = ask.make_agent(scripted({"answerable": False})[0])
     names = {name for ts in agent.toolsets for name in getattr(ts, "tools", {})}
-    assert {"query_objects", "get_object"} <= names and not {"list_pages", "read_page"} & names
+    assert {"find_entities", "search_results", "trained_on", "get_row", "sql"} <= names
+    assert not {"list_pages", "read_page", "submit", "dry_run"} & names  # it cannot change the lake
 
 
 def test_the_ask_agent_sends_back_evidence_that_is_not_on_the_row(ctx, paper):
@@ -365,9 +366,39 @@ def test_the_ask_agent_sends_back_evidence_that_is_not_on_the_row(ctx, paper):
     assert any("evidence[3]" in str(s) for s in seen) and any("made-up" in str(s) for s in seen)
 
 
-def test_commands_still_to_write_say_so(initialized, capsys):
-    assert kdb(initialized, "history") == 2
-    assert "not written yet" in capsys.readouterr().err
+def test_history_starts_empty(initialized, capsys):
+    assert kdb(initialized, "history") == 0
+    assert "no questions yet" in capsys.readouterr().out
+
+
+def test_ask_cites_searches_saves_and_keeps_history(ctx, paper, initialized, tmp_path):
+    from kdbagent import history
+    seed_robotics_terms(ctx)
+    ingest.ingest(ctx, paper, ingest.make_agent(scripted(CHUNK)[0], root=ctx.root), context=32768)
+    lk = ask.Lookup(ctx)
+    agent = ask.make_agent(scripted({})[0])
+    tool = {n: t for ts in agent.toolsets for n, t in getattr(ts, "tools", {}).items()}
+    rctx = type("R", (), {"deps": lk})()
+    found = tool["search_results"].function(rctx, model="openvla", task="Robot manipulation")  # narrower terms too
+    assert found["count"] == 1 and found["results"][0]["value"] == 53.7
+    assert tool["get_row"].function(rctx, found["results"][0]["iri"])["evidence"][0]["paper"] == "2406.09246"
+    with pytest.raises(Exception):
+        tool["sql"].function(rctx, "DELETE FROM results")
+    iri = found["results"][0]["iri"]
+    claim = {"text": "OpenVLA reaches 53.7% on LIBERO-Long.", "object": iri, "evidence": [0]}
+    run = ask.run(ask.make_agent(scripted({"answerable": True, "claims": [claim]})[0]), ctx, "How good is OpenVLA?")
+    cites = ask.citations(ctx, run.output)
+    assert cites[0]["paper"] == "2406.09246" and cites[0]["value"] == "53.7"
+    assert "2406.09246 p.1" in ask.render(run.output, cites)
+    saved = history.save(ctx, "How good is OpenVLA?", run.output, cites)
+    assert saved and V.validate(initialized / "kdb", lake=ctx.lake).findings == []
+    assert G.ground(initialized / "kdb", lake=ctx.lake, store=ctx.store).findings == []
+    history.record(ctx, "How good is OpenVLA?", "text", run.output, cites, "scripted", run, saved)
+    assert "How good is OpenVLA?" in history.show_history(initialized / "kdb", "2406.09246")
+    assert "no questions" in history.show_history(initialized / "kdb", "9999.99999")
+    assert history.show(ctx, cites, tmp_path / "show")[0].exists()
+    refused = ask.render(ask.Answer(answerable=False, note="no CALVIN rows"), [])
+    assert refused.startswith("The kDB does not contain the answer")
 
 
 def test_a_missing_kdb_toml_says_to_copy_the_example(tmp_path, capsys):

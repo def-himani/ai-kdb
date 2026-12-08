@@ -14,5 +14,6 @@ try:
     for row in con.execute("SELECT model, benchmark, suite, task, embodiment, perturbation, value, metric, trials, iri FROM results ORDER BY iri LIMIT 40").fetchall():
         m, b, s, t, e, p, v, met, n, iri = row
         print(f"  {short(m)} | {short(b)}/{short(s)} | {short(t)} | {short(e)} | {short(p) or '-'} | {v} {met} | trials={n} | {iri.split('/results/')[-1]}")
+    print(f"\nlake snapshot: {lake.snapshot()}")
 finally:
     lake.close()
