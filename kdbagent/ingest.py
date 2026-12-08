@@ -258,7 +258,8 @@ def build_prompt(root: Path | None, memo: Facts, entities: list[str], page_promp
 
 
 def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: int, pages_per_chunk: int = 2,
-           origin: str | None = None, allow_last: bool = False, progress: bool = False) -> Ingested:
+           origin: str | None = None, allow_last: bool = False, progress: bool = False,
+           workers: int = 4, openrouter: bool = False) -> Ingested:
     from . import rows as R
 
     if Path(pdf).stem == INGEST_LAST and not allow_last:
@@ -267,26 +268,39 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
     texts = reader.page_texts(paper.pdf)
     entities = known_entities(ctx)
     facts = Facts()
+    groups: list[list[int]] = []
     for pages in reader.chunks(texts, pages_per_chunk):
-        prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, pages))
         try:
-            guard.check(prompt, int(context * 0.6))  # room for the instructions, tool calls and the answer
-            groups = [pages]
+            guard.check(build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, pages)), int(context * 0.6))
+            groups.append(pages)
         except guard.PromptTooLong:
-            groups = [[p] for p in pages]  # one page at a time instead
-        for group in groups:
-            prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
-            guard.check(prompt, context)
-            print(f"  pages {group[0]}-{group[-1]} of {len(texts)}", file=sys.stderr, flush=True)
-            try:
-                run = agent.run_sync(prompt, deps=Chunk(paper.pdf, group), event_stream_handler=_progress if progress else None,
-                                     model_settings={"timeout": 240}, usage_limits=UsageLimits(request_limit=12))
-            except AgentRunError as e:  # gave up on this chunk: keep going with the rest of the paper
-                print(f"    skipped pages {group}: {e}", file=sys.stderr, flush=True)
-                continue
-            u = run.usage() if callable(run.usage) else run.usage
-            print(f"    {u.requests} requests, {u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
-            facts.add(run.output)
+            groups += [[p] for p in pages]  # one page at a time instead
+    extra = {"extra_body": {"provider": {"sort": "throughput"}}} if openrouter else {}
+
+    def one(group: list[int]) -> ChunkFacts | None:
+        prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
+        guard.check(prompt, context)
+        try:
+            run = agent.run_sync(prompt, deps=Chunk(paper.pdf, group),
+                                 event_stream_handler=_progress if progress and workers == 1 else None,
+                                 model_settings={"timeout": 240, **extra}, usage_limits=UsageLimits(request_limit=12))
+        except AgentRunError as e:  # gave up on this chunk: keep going with the rest of the paper
+            print(f"  pages {group[0]}-{group[-1]}: skipped: {e}", file=sys.stderr, flush=True)
+            return None
+        u = run.usage() if callable(run.usage) else run.usage
+        print(f"  pages {group[0]}-{group[-1]} of {len(texts)}: {u.requests} requests, "
+              f"{u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
+        return run.output
+
+    # The first chunk alone, so the others know the paper's own method name ("Ours"); then the rest in parallel.
+    first = one(groups[0]) if groups else None
+    if first:
+        facts.add(first)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for out in pool.map(one, groups[1:]):
+            if out:
+                facts.add(out)
     written, dropped = R.write_rows(ctx, paper, facts)
     save_proposals(ctx, paper, facts)
     return Ingested(paper, facts, written, check(ctx, written), dropped)
