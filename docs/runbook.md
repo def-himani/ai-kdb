@@ -19,7 +19,7 @@ You work alone, so the team id is your own id: `def-himani`. It goes into every 
 
 ```bash
 git fetch origin
-git checkout claude/project-thread-4gz5y3
+git checkout setup-architecture-and-starter
 uv sync
 uv run pytest
 ```
