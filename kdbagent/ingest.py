@@ -17,6 +17,7 @@ from __future__ import annotations
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 
 import pdfplumber
 from kdb_tools import guard
@@ -32,7 +33,7 @@ from pydantic_ai.exceptions import AgentRunError
 from pydantic_ai.usage import UsageLimits
 
 from . import reader
-from .terms import Terms
+from .terms import Terms, norm
 
 INGEST_LAST = "2510.13626"  # LIBERO-Plus: no row may cite it before Submission 2
 
@@ -89,6 +90,15 @@ class ResultFact(BaseModel):
     trials_quote: Quote | None = Field(default=None, description="the sentence that states the number of trials")
 
 
+class NewTerm(Quote):
+    """A condition the term list lacks, defined by a sentence of the paper (the quote)."""
+    kind: Literal["tasks", "benchmarks", "embodiments", "perturbations", "collection", "roles"]
+    label: str = Field(description="the name, as the paper writes it")
+    alt_labels: list[str] = Field(default_factory=list, description="other ways the paper writes it")
+    broader: str | None = Field(default=None, description="label of the existing, more general term, if any")
+    definition: str = Field(description="one sentence in your own words that the quote supports")
+
+
 class ChunkFacts(BaseModel):
     paper_title: str | None = Field(default=None, description="the paper's full title, if it is on these pages")
     method_name: str | None = Field(default=None, description="the name of the model this paper presents, if seen")
@@ -96,6 +106,7 @@ class ChunkFacts(BaseModel):
     datasets: list[DatasetFact] = Field(default_factory=list)
     trained_on: list[TrainedOnFact] = Field(default_factory=list)
     results: list[ResultFact] = Field(default_factory=list)
+    new_terms: list[NewTerm] = Field(default_factory=list)
 
 
 @dataclass
@@ -107,6 +118,7 @@ class Facts:
     datasets: list[DatasetFact] = field(default_factory=list)
     trained_on: list[TrainedOnFact] = field(default_factory=list)
     results: list[ResultFact] = field(default_factory=list)
+    new_terms: list[NewTerm] = field(default_factory=list)
 
     def add(self, c: ChunkFacts) -> None:
         self.paper_title = self.paper_title or c.paper_title
@@ -115,6 +127,7 @@ class Facts:
         self.datasets += c.datasets
         self.trained_on += c.trained_on
         self.results += c.results
+        self.new_terms += c.new_terms
 
     def __len__(self) -> int:
         return len(self.models) + len(self.datasets) + len(self.trained_on) + len(self.results)
@@ -134,10 +147,14 @@ Rules:
 - results: one entry per numeric cell of a results table. Copy the value exactly as printed. Give its table,
   row label and column header as printed, and the conditions (task, benchmark, suite, embodiment,
   perturbation) as labels from the term list. Give trials only when the paper states the number, with the
-  sentence that states it as trials_quote. Skip results whose benchmark or embodiment is not in the term list.
+  sentence that states it as trials_quote.
+- If a result's task, benchmark, suite, robot or perturbation (or a dataset's collection, or a role) is not in
+  the term list, still return the result with the paper's own name for it, AND add that name to new_terms
+  with a sentence from the page that says what it is, and the label of the broader existing term if any
+  (for example a real-robot evaluation suite, or a robot such as "UR5"). Add each new term once.
 - Text between "--- right column ---" and the next full-width line is the right column of the page.
   Tables that sit side by side are separate tables.
-- Use only labels from the term list for task, benchmark, suite, embodiment, perturbation, collection, role.
+- Otherwise use only labels from the term list for task, benchmark, suite, embodiment, perturbation, collection, role.
 - Return empty lists when the pages hold nothing of a kind. Never invent a fact.
 """
 
@@ -177,9 +194,12 @@ def make_agent(model, root: Path | None = None, settings: dict | None = None) ->
                 elif not find_quote(doc.pages[r.page - 1], r.value):
                     problems.append(f"result {r.model}/{r.column}: the value {r.value!r} is not on page {r.page}")
         if terms is not None and terms.terms:
+            proposed = {norm(t.label) for t in out.new_terms} | {norm(a) for t in out.new_terms for a in t.alt_labels}
+
             def need(label, kinds, what):
-                if label and not terms.resolve(label, *kinds):
-                    problems.append(f"{what}: {label!r} is not a label of a {'/'.join(kinds)} term")
+                if label and not terms.resolve(label, *kinds) and norm(label) not in proposed:
+                    problems.append(f"{what}: {label!r} is not a label of a {'/'.join(kinds)} term; use a listed "
+                                    f"label, or add it to new_terms with a defining quote")
             for r in out.results:
                 need(r.task, ["tasks"], "task")
                 need(r.benchmark, ["benchmarks"], "benchmark")
@@ -259,7 +279,33 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
             print(f"    {u.requests} requests, {u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
             facts.add(run.output)
     written, dropped = R.write_rows(ctx, paper, facts)
+    save_proposals(ctx, paper, facts)
     return Ingested(paper, facts, written, check(ctx, written), dropped)
+
+
+def save_proposals(ctx: Context, paper: Paper, facts: Facts) -> Path | None:
+    """The terms this paper needs and the ontology lacks, in proposals/<arxiv-id>.yaml next to kdb/.
+
+    Nothing in kdb/ changes: scripts/make_spec.py turns the proposals into a seed spec, and okf-seed
+    writes the Term pages through a logged action."""
+    import yaml
+
+    terms = Terms.load(ctx.root)
+    kinds = {"collection": "collection", "roles": "roles"}
+    seen, out = set(), []
+    for t in facts.new_terms:
+        if norm(t.label) in seen or terms.resolve(t.label, kinds.get(t.kind, t.kind)):
+            continue
+        seen.add(norm(t.label))
+        out.append({"kind": t.kind, "label": t.label, "alt_labels": t.alt_labels, "broader": t.broader,
+                    "definition": t.definition, "arxiv": paper.arxiv_id, "page": t.page, "quote": t.quote})
+    path = ctx.root.parent / "proposals" / f"{paper.arxiv_id}.yaml"
+    if not out:
+        return None
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(yaml.safe_dump(out, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    print(f"  {len(out)} new terms proposed in {path.name}; run scripts/make_spec.py", file=sys.stderr)
+    return path
 
 
 async def _progress(ctx, events) -> None:
