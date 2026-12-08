@@ -2,218 +2,83 @@
   label: Open X-Embodiment dataset
   alt_labels: []
   broader: null
-  definition: dataset consisting of robot demonstrations
-  arxiv: '2406.09246'
-  page: 4
-  quote: We introduce the OpenVLA model, a 7B-parameter vision-language-action model
-    (VLA) trained on 970k robot demonstrations from the Open X-Embodiment dataset
-    [1].
-- kind: embodiments
-  label: RT-2-X
-  alt_labels: []
-  broader: null
-  definition: 55B-parameter VLA policy
+  definition: a large diverse robot dataset spanning many different robot embodiments
   arxiv: '2406.09246'
   page: 3
   quote: RT-2-X [1] trains a 55B-parameter VLA policy on the Open X-Embodiment dataset
     and demonstrates state-of-the-art generalist manipulation policy performance.
-- kind: benchmarks
-  label: BridgeData V2 evaluation
+- kind: embodiments
+  label: Franka-Tabletop
   alt_labels: []
   broader: null
-  definition: evaluations on the WidowX robot from BridgeData V2
+  definition: stationary, table-mounted Franka Emika Panda 7-DoF robot arm
+  arxiv: '2406.09246'
+  page: 8
+  quote: stationary, table-mounted Franka Emika Panda 7-DoF robot arm
+- kind: embodiments
+  label: Franka-DROID
+  alt_labels: []
+  broader: null
+  definition: the Franka robot arm setup from the recently released DROID dataset
+    [11]
+  arxiv: '2406.09246'
+  page: 8
+  quote: the Franka robot arm setup from the recently released DROID dataset [11]
+- kind: benchmarks
+  label: BridgeData V2 WidowX robot evaluation
+  alt_labels: []
+  broader: null
+  definition: C-VLA evaluation suite for WidowX robot
   arxiv: '2406.09246'
   page: 7
-  quote: the WidowX robot from the BridgeData V2 evaluations [6] (see Fig. 1, left)
+  quote: BridgeData V2 WidowX robot evaluation
 - kind: benchmarks
   label: Google robot evaluation
   alt_labels: []
   broader: null
-  definition: evaluations on the mobile manipulation robot from RT-1 and RT-2
-  arxiv: '2406.09246'
-  page: 7
-  quote: the mobile manipulation robot from the RT-1 and RT-2 evaluations [2, 7] (“Google
-    robot”; see Fig. 1, middle).
-- kind: benchmarks
-  label: Franka-Tabletop
-  alt_labels: []
-  broader: null
-  definition: a stationary, table-mounted Franka Emika Panda 7-DoF robot arm setup
+  definition: C-VLA evaluation suite for Google robot
   arxiv: '2406.09246'
   page: 8
-  quote: Franka-Tabletop, a stationary, table-mounted Franka Emika Panda 7-DoF robot
-    arm;
-- kind: benchmarks
-  label: Franka-DROID
+  quote: Google robot evaluation
+- kind: roles
+  label: fine-tuning experiments
   alt_labels: []
   broader: null
-  definition: the Franka robot arm setup from the DROID dataset
-  arxiv: '2406.09246'
-  page: 8
-  quote: Franka-DROID, the Franka robot arm setup from the recently released DROID
-    dataset [11],
-- kind: collection
-  label: DROID dataset
-  alt_labels: []
-  broader: null
-  definition: a robot dataset for the Franka robot arm setup
-  arxiv: '2406.09246'
-  page: 8
-  quote: the recently released DROID dataset [11],
-- kind: collection
-  label: semantic generalization
-  alt_labels: []
-  broader: null
-  definition: tasks involving unseen target objects, instructions, and concepts from
-    the Internet
-  arxiv: '2406.09246'
-  page: 7
-  quote: OpenVLA achieves highest overall performance and even outperforms closed-source
-    model RT-2-X in all categories except for semantic generalization.
-- kind: tasks
-  label: Narrow Single-Instruction Tasks
-  alt_labels: []
-  broader: null
-  definition: Tasks with a single, specific instruction
+  definition: fine-tuning experiments conducted on Franka robot arms with different
+    control frequencies.
   arxiv: '2406.09246'
   page: 9
-  quote: Diffusion Policy exhibits strong performance on narrow single-instruction
-    tasks, while Octo and OpenVLA perform better on diverse fine-tuning tasks involving
-    multiple instructions and distractor objects.
-- kind: tasks
-  label: Diverse Multi-Instruction Tasks
-  alt_labels: []
-  broader: null
-  definition: Tasks involving multiple instructions and distractor objects
-  arxiv: '2406.09246'
-  page: 9
-  quote: Diffusion Policy exhibits strong performance on narrow single-instruction
-    tasks, while Octo and OpenVLA perform better on diverse fine-tuning tasks involving
-    multiple instructions and distractor objects.
-- kind: perturbations
-  label: Robot setup adaptation
-  alt_labels: []
-  broader: null
-  definition: Adapting to new robot setups (e.g., different control frequencies)
-  arxiv: '2406.09246'
-  page: 9
-  quote: 'Figure 5: Adapting to new robot setups. We evaluate the state-of-the-art
-    Diffusion Policy trained from scratch on seven Franka Emika Panda tasks (10–150
-    demonstrations each), as well as generalist robot policies Octo and OpenVLA fine-tuned
-    on the same data.'
-- kind: roles
-  label: sandwich fine-tuning
-  alt_labels: []
-  broader: null
-  definition: fine-tuning that unfreezes the vision encoder, token embedding matrix,
-    and last layer
-  arxiv: '2406.09246'
-  page: 10
-  quote: sandwich fine-tuning unfreezes the vision encoder, token embedding matrix,
-    and last layer;
-- kind: roles
-  label: last layer only fine-tuning
-  alt_labels: []
-  broader: null
-  definition: fine-tuning only the last layer and token embedding matrix
-  arxiv: '2406.09246'
-  page: 10
-  quote: last layer only fine-tunes only the last layer of OpenVLA’s transformer backbone
-    and the token embedding matrix;
-- kind: roles
-  label: frozen vision fine-tuning
-  alt_labels: []
-  broader: null
-  definition: fine-tuning that freezes the vision encoder
-  arxiv: '2406.09246'
-  page: 10
-  quote: frozen vision freezes the vision encoder but fine-tunes all other weights;
-- kind: perturbations
-  label: Quantization precision
-  alt_labels: []
-  broader: null
-  definition: The precision used for model inference (e.g., bfloat16, int8, int4)
-  arxiv: '2406.09246'
-  page: 10
-  quote: We follow best-practices from LLM serving by saving and loading OpenVLA in
-    bfloat16 precision for inference (our default approach), which cuts the memory
-    footprint in half, allowing us to serve OpenVLA on GPUs with only 16GB
-- kind: roles
-  label: training from scratch
-  alt_labels: []
-  broader: null
-  definition: training a model from scratch on a target dataset
-  arxiv: '2406.09246'
-  page: 9
-  quote: We evaluate the state-of-the-art Diffusion Policy trained from scratch on
-    seven Franka Emika Panda tasks (10–150 demonstrations each), as well as generalist
-    robot policies Octo and OpenVLA fine-tuned on the same data.
-- kind: benchmarks
-  label: BridgeData V2
-  alt_labels: []
-  broader: null
-  definition: the 5Hz non-blocking controller used in the BridgeData V2 tasks.
-  arxiv: '2406.09246'
-  page: 11
-  quote: the 5Hz non-blocking controller used in the BridgeData V2 tasks.
+  quote: We test on setups with different control frequencies to test OpenVLA’s applicability
+    to a range of use cases.
 - kind: benchmarks
   label: BridgeData V2 WidowX evaluation
   alt_labels: []
   broader: null
-  definition: BridgeData V2 WidowX robot evaluation tasks.
+  definition: A set of 17 evaluation tasks for generalist robot policies using a WidowX
+    robot.
   arxiv: '2406.09246'
   page: 22
-  quote: BridgeData V2 WidowX robot evaluation tasks.
-- kind: perturbations
-  label: unseen object
+  quote: 'Figure 7: BridgeData V2 WidowX robot evaluation tasks.'
+- kind: benchmarks
+  label: BridgeData V2 evaluation suite
   alt_labels: []
   broader: null
-  definition: replacing a known object with an unseen one in a task
+  definition: An evaluation suite conducted in a sink environment based on the original
+    BridgeData V2 dataset.
   arxiv: '2406.09246'
-  page: 31
-  quote: An eggplant (unseen object) replaces the carrot.
-- kind: perturbations
-  label: unseen tablecloth
+  page: 24
+  quote: We conduct our evaluations in a sink environment used in the original BridgeData
+    V2 dataset [6].
+- kind: benchmarks
+  label: BridgeData V2 Evaluations
   alt_labels: []
   broader: null
-  definition: covering the tabletop with an unseen tablecloth
+  definition: Evaluations conducted using the BridgeData V2 dataset to compare VLA
+    models.
   arxiv: '2406.09246'
-  page: 31
-  quote: An unseen brown tablecloth covers the tabletop.
-- kind: perturbations
-  label: unseen objects set
-  alt_labels: []
-  broader: null
-  definition: using a set of unseen objects instead of seen ones
-  arxiv: '2406.09246'
-  page: 31
-  quote: A set of three unseen objects are placed on the table.
-- kind: perturbations
-  label: unseen distractor objects
-  alt_labels: []
-  broader: null
-  definition: adding unseen distractor objects to the scene
-  arxiv: '2406.09246'
-  page: 31
-  quote: Two unseen distractor objects (red plastic cup and brown box) are positioned
-    behind the set of three seen objects.
-- kind: perturbations
-  label: unseen positions and orientation
-  alt_labels: []
-  broader: null
-  definition: placing objects upside-down and at unseen positions
-  arxiv: '2406.09246'
-  page: 31
-  quote: The three objects on the table are placed upside-down and at unseen positions.
-- kind: perturbations
-  label: distractor objects
-  alt_labels: []
-  broader: null
-  definition: adding distractor objects to the scene in Franka-DROID
-  arxiv: '2406.09246'
-  page: 31
-  quote: out-of-distribution (OOD) conditions in which distractor objects are also
-    present in the scene on the table (Fig. 11, right).
+  page: 32
+  quote: OpenVLA is pretrained on a larger subset of OpenX data than RT-2-X and uses
+    a fused SigLIP-DinoV2 vision backbone rather than a single visual encoder.
 - kind: benchmarks
   label: BridgeData V2 WidowX evaluation suite
   alt_labels: []

@@ -1,64 +1,128 @@
-# Tue Dec  8 16:42:54 EST 2026  branch setup-architecture-and-starter  commit d929672
+# Tue Dec  8 16:54:34 EST 2026  branch setup-architecture-and-starter  commit 9e31f02
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
-  pages 1-2 of 37: 1 requests, 3925 in / 244 out tokens
-  pages 3-4 of 37: 2 requests, 10398 in / 409 out tokens
-  pages 11-21 of 37: 4 requests, 21413 in / 3388 out tokens
-  pages 22-23 of 37: 1 requests, 3371 in / 118 out tokens
-  pages 24-25 of 37: 2 requests, 9622 in / 233 out tokens
-  pages 26-27 of 37: 1 requests, 5846 in / 479 out tokens
-  pages 28-29 of 37: 1 requests, 5602 in / 309 out tokens
-  pages 7-8 of 37: 1 requests, 4382 in / 8192 out tokens
-  pages 32-33 of 37: 1 requests, 4960 in / 2104 out tokens
-  pages 9-10 of 37: 3 requests, 31442 in / 10051 out tokens
-  pages 34-35 of 37: 1 requests, 6270 in / 6122 out tokens
-  pages 5-6 of 37: 5 requests, 57113 in / 10329 out tokens
-  pages 30-31 of 37: 13 requests, 75591 in / 3253 out tokens
-  pages 36-37: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  page 36: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  pages 37-37 of 37: 1 requests, 3254 in / 2227 out tokens
-  read all pages: 111 facts; writing rows...
-  67 rows written; checking them with okf-validate and okf-ground...
-  25 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
-111 facts, 67 rows written, 39 dropped
-dropped result OpenVLA (8-bit)/8-bit quantization/rollout performance: missing condition term, value or model
-dropped result OpenVLA/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
-dropped result OpenVLA/Put Eggplant into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
-dropped result OpenVLA/Lift Eggplant/# Successes: missing condition term, value or model
-dropped result OpenVLA/Put Carrot on Plate/# Successes: missing condition term, value or model
-dropped result OpenVLA/Lift AAA Battery/# Successes: missing condition term, value or model
-dropped result OpenVLA/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA/Mean Success Rate/OpenVLA: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put Eggplant into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Lift Eggplant/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put Carrot on Plate/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Lift AAA Battery/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Mean Success Rate/OpenVLA-Bridge: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put Eggplant into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Lift Eggplant/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put Carrot on Plate/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Lift AAA Battery/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Mean Success Rate/OpenVLA-Bridge-SigLIP: missing condition term, value or model
-dropped result SigLIP ViT-SO 224px (Fine-Tuned)/Put Eggplant into Pot/Fine-Tuned: missing condition term, value or model
-dropped result SigLIP ViT-SO 224px (Frozen Vision)/Put Eggplant into Pot/Frozen Vision: missing condition term, value or model
-dropped result SigLIP ViT-SO 224px (Fine-Tuned)/Put Corn on Plate/Fine-Tuned: missing condition term, value or model
-dropped result SigLIP ViT-SO 224px (Frozen Vision)/Put Corn on Plate/Frozen Vision: missing condition term, value or model
-dropped result LLaVa v1.5 7B (Reproduction) (Fine-Tuned)/Put Eggplant into Pot/Fine-Tuned: missing condition term, value or model
-dropped result LLaVa v1.5 7B (Reproduction) (Frozen Vision)/Put Eggplant into Pot/Frozen Vision: missing condition term, value or model
-dropped result LLaVa v1.5 7B (Reproduction) (Fine-Tuned)/Put Corn on Plate/Fine-Tuned: missing condition term, value or model
-dropped result LLaVa v1.5 7B (Reproduction) (Frozen Vision)/Put Corn on Plate/Frozen Vision: missing condition term, value or model
-dropped result OpenVLA (bfloat16)/Put Eggplant into Pot (Easy Version)/bfloat16: missing condition term, value or model
-dropped result OpenVLA (int8)/Put Eggplant into Pot (Easy Version)/int8: missing condition term, value or model
-dropped result OpenVLA (int4)/Put Eggplant into Pot (Easy Version)/int4: missing condition term, value or model
+  pages 1-2: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 1-1 of 37: 1 requests, 4811 in / 413 out tokens
+  page 2: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 9-10 of 37: 1 requests, 4553 in / 135 out tokens
+  pages 11-21 of 37: 1 requests, 5791 in / 145 out tokens
+  pages 22-23 of 37: 1 requests, 5338 in / 97 out tokens
+  pages 24-25 of 37: 1 requests, 5781 in / 318 out tokens
+  pages 26-27 of 37: 1 requests, 5846 in / 475 out tokens
+  pages 5-6 of 37: 4 requests, 20855 in / 1793 out tokens
+  pages 3-4: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 28-29: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 7-8 of 37: 3 requests, 16420 in / 6428 out tokens
+  pages 30-31: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 34-35 of 37: 2 requests, 11109 in / 709 out tokens
+  pages 32-33: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 30-30 of 37: 1 requests, 5018 in / 135 out tokens
+  pages 28-28 of 37: 1 requests, 5158 in / 7765 out tokens
+  pages 32-32 of 37: 1 requests, 5961 in / 3088 out tokens
+  pages 29-29 of 37: 1 requests, 4458 in / 282 out tokens
+  pages 33-33 of 37: 1 requests, 3013 in / 703 out tokens
+  page 31: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 3-3 of 37: 2 requests, 14755 in / 8477 out tokens
+  pages 36-37 of 37: 2 requests, 10096 in / 8229 out tokens
+  page 4: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  read all pages: 152 facts; writing rows...
+  45 rows written; checking them with okf-validate and okf-ground...
+  10 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
+152 facts, 45 rows written, 95 dropped
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: missing condition term, value or model
+dropped result RT-1-X/In-distribution Pick Coke Can/# Successes: missing condition term, value or model
+dropped result Octo/In-distribution Pick Coke Can/# Successes: missing condition term, value or model
+dropped result RT-2-X/In-distribution Pick Coke Can/# Successes: missing condition term, value or model
+dropped result OpenVLA/In-distribution Pick Coke Can/# Successes: missing condition term, value or model
+dropped result RT-1-X/In-distribution Move Apple near Green Can/# Successes: missing condition term, value or model
+dropped result Octo/In-distribution Move Apple near Green Can/# Successes: missing condition term, value or model
+dropped result RT-2-X/In-distribution Move Apple near Green Can/# Successes: missing condition term, value or model
+dropped result OpenVLA/In-distribution Move Apple near Green Can/# Successes: missing condition term, value or model
+dropped result RT-1-X/In-distribution Move Blue Chip Bag near Apple/# Successes: missing condition term, value or model
+dropped result Octo/In-distribution Move Blue Chip Bag near Apple/# Successes: missing condition term, value or model
+dropped result RT-2-X/In-distribution Move Blue Chip Bag near Apple/# Successes: missing condition term, value or model
+dropped result OpenVLA/In-distribution Move Blue Chip Bag near Apple/# Successes: missing condition term, value or model
+dropped result RT-1-X/In-distribution Place Coke Can Upright/# Successes: missing condition term, value or model
+dropped result Octo/In-distribution Place Coke Can Upright/# Successes: missing condition term, value or model
+dropped result RT-2-X/In-distribution Place Coke Can Upright/# Successes: missing condition term, value or model
+dropped result OpenVLA/In-distribution Place Coke Can Upright/# Successes: missing condition term, value or model
+dropped result RT-1-X/In-distribution Open Middle Drawer/# Successes: missing condition term, value or model
+dropped result Octo/In-distribution Open Middle Drawer/# Successes: missing condition term, value or model
+dropped result RT-2-X/In-distribution Open Middle Drawer/# Successes: missing condition term, value or model
+dropped result OpenVLA/In-distribution Open Middle Drawer/# Successes: missing condition term, value or model
+dropped result RT-1-X/OOD | Move Orange near Brown Chip Bag/# Successes: missing condition term, value or model
+dropped result Octo/OOD | Move Orange near Brown Chip Bag/# Successes: missing condition term, value or model
+dropped result RT-2-X/OOD | Move Orange near Brown Chip Bag/# Successes: missing condition term, value or model
+dropped result OpenVLA/OOD | Move Orange near Brown Chip Bag/# Successes: missing condition term, value or model
+dropped result RT-1-X/OOD | Pick Pepsi Can/# Successes: missing condition term, value or model
+dropped result Octo/OOD | Pick Pepsi Can/# Successes: missing condition term, value or model
+dropped result RT-2-X/OOD | Pick Pepsi Can/# Successes: missing condition term, value or model
+dropped result OpenVLA/OOD | Pick Pepsi Can/# Successes: missing condition term, value or model
+dropped result RT-1-X/OOD | Pick Banana/# Successes: missing condition term, value or model
+dropped result Octo/OOD | Pick Banana/# Successes: missing condition term, value or model
+dropped result RT-2-X/OOD | Pick Banana/# Successes: missing condition term, value or model
+dropped result OpenVLA/OOD | Pick Banana/# Successes: missing condition term, value or model
+dropped result RT-1-X/OOD | Pick Green Cup/# Successes: missing condition term, value or model
+dropped result Octo/OOD | Pick Green Cup/# Successes: missing condition term, value or model
+dropped result RT-2-X/OOD | Pick Green Cup/# Successes: missing condition term, value or model
+dropped result OpenVLA/OOD | Pick Green Cup/# Successes: missing condition term, value or model
+dropped result RT-1-X/OOD | Place Apple on Plate/# Successes: missing condition term, value or model
+dropped result Octo/OOD | Place Apple on Plate/# Successes: missing condition term, value or model
+dropped result RT-2-X/OOD | Place Apple on Plate/# Successes: missing condition term, value or model
+dropped result OpenVLA/OOD | Place Apple on Plate/# Successes: missing condition term, value or model
+dropped result RT-1-X/OOD | Place Banana in Pan/# Successes: missing condition term, value or model
+dropped result Octo/OOD | Place Banana in Pan/# Successes: missing condition term, value or model
+dropped result RT-2-X/OOD | Place Banana in Pan/# Successes: missing condition term, value or model
+dropped result OpenVLA/OOD | Place Banana in Pan/# Successes: missing condition term, value or model
+dropped result RT-1-X/OOD | Move Coke Can near Taylor Swift/# Successes: missing condition term, value or model
+dropped result Octo/OOD | Move Coke Can near Taylor Swift/# Successes: missing condition term, value or model
+dropped result RT-2-X/OOD | Move Coke Can near Taylor Swift/# Successes: missing condition term, value or model
+dropped result OpenVLA/OOD | Move Coke Can near Taylor Swift/# Successes: missing condition term, value or model
+dropped result RT-1-X/Mean Success Rate/RT-1-X: missing condition term, value or model
+dropped result Octo/Mean Success Rate/Octo: missing condition term, value or model
+dropped result RT-2-X/Mean Success Rate/RT-2-X: missing condition term, value or model
+dropped result OpenVLA/Mean Success Rate/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Put Carrot in Bowl” (in-distribution)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Put Carrot in Bowl” (OOD)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Pour Corn into Pot” (in-distribution)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Pour Corn into Pot” (OOD)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Flip Pot Upright” (in-distribution)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Flip Pot Upright” (OOD)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Move <object> onto Plate” (in-distribution)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Move <object> onto Plate” (OOD)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Knock <object> Over” (in-distribution)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Knock <object> Over” (OOD)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Cover <object> with Towel” (in-distribution)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Cover <object> with Towel” (OOD)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Wipe Table” (in-distribution)/OpenVLA (ours): missing condition term, value or model
+dropped result OpenVLA (ours)/“Wipe Table” + Distractors (OOD)/OpenVLA (ours): missing condition term, value or model
 [exit 0]
 $ uv run okf-validate kdb
 okf-validate: 0 errors, 0 warnings
