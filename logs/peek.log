@@ -1,57 +1,57 @@
-# Tue Dec  8 15:36:33 EST 2026  branch setup-architecture-and-starter  commit 4c7e12b
+# Tue Dec  8 16:39:37 EST 2026  branch setup-architecture-and-starter  commit cf9dd92
 $ uv run python scripts/peek.py
 papers: 1 rows
-models: 7 rows
-datasets: 15 rows
-trained_on: 1 rows
-results: 147 rows
+models: 9 rows
+datasets: 35 rows
+trained_on: 6 rows
+results: 48 rows
 contested: 0 rows
 
-models: Diffusion Policy, Octo, OpenVLA, OpenVLA-Bridge, OpenVLA-Bridge-SigLIP, RT-1-X, RT-2-X
+models: Diffusion Policy, Diffusion Policy (matched, Octo, OpenVLA, OpenVLA (scratch, OpenVLA-Bridge, OpenVLA-Bridge-SigLIP, RT-1-X, RT-2-X
 
-datasets: Franka-Tabletop/DROID dataset, BridgeDataV2, OpenVLA Training Dataset Mixture, Put Carrot in Bowl, Pour Corn into Pot, Flip Pot Upright, Move <object> onto Plate, Knock <object> Over, Cover <object> with Towel, Wipe Table dataset, LIBERO, LIBERO-Spatial, LIBERO-Object, LIBERO-Goal, LIBERO-Long
+datasets: Open-X Embodiment, OBELICS, Conceptual Captions, LAION-400M, TextCaps, Fractal, Kuka, Bridge, TacoPlay, JacoPlay, BerkeleyCableRouting, Roboturk, Viola, BerkeleyAutolabUR5, Toto, LanguageTable, StanfordHydraDataset, AustinBudsDataset, NYUFrankaPlayDataset, FurnitureBenchDataset, UCSDKitchenDataset, AustinSailorDataset, AustinSiriusDataset, DLREDANSharedControl, IAMLabCMUPickupInsert, UTAustinMutex, BerkeleyFanucManipulation, CMUStretch, BC-Z, FMBDataset, DobbE, DROID, BridgeData V2, Wipe Table dataset, LIBERO
 
-trained_on: openvla->openvla-training-dataset-mixture (pretraining)
+trained_on: openvla->open-x-embodiment (pretraining), openvla-bridge->bridgedata-v2 (fine-tuning), openvla-bridge-siglip->bridgedata-v2 (fine-tuning), rt-2-x->open-x-embodiment (pretraining), openvla->droid (fine-tuning), openvla->bridgedata-v2 (fine-tuning)
 
 results (first 40):
-  openvla | simpler/simpler | pick-and-place | franka-panda | - | 10.0 rollouts | trials=None | 2406.09246/figure-10/in-distribution/cover-object-with-towel
-  openvla | simpler/simpler | manipulation | franka-panda | - | 10.0 rollouts | trials=None | 2406.09246/figure-10/in-distribution/flip-pot-upright
-  openvla | simpler/simpler | pushing | franka-panda | - | 10.0 rollouts | trials=None | 2406.09246/figure-10/in-distribution/knock-object-over
-  openvla | simpler/simpler | pick-and-place | franka-panda | - | 10.0 rollouts | trials=None | 2406.09246/figure-10/in-distribution/move-object-onto-plate
-  openvla | simpler/simpler | pick-and-place | franka-panda | - | 10.0 rollouts | trials=None | 2406.09246/figure-10/in-distribution/pour-corn-into-pot
-  openvla | simpler/simpler | pick-and-place | franka-panda | - | 10.0 rollouts | trials=None | 2406.09246/figure-10/in-distribution/put-carrot-in-bowl
-  openvla | simpler/simpler | pick-and-place | franka-panda | - | 5.0 rollouts | trials=None | 2406.09246/figure-10/ood/cover-object-with-towel
-  openvla | simpler/simpler | manipulation | franka-panda | - | 5.0 rollouts | trials=None | 2406.09246/figure-10/ood/flip-pot-upright
-  openvla | simpler/simpler | pick-and-place | franka-panda | - | 5.0 rollouts | trials=None | 2406.09246/figure-10/ood/pour-corn-into-pot
-  openvla | simpler/simpler | pick-and-place | franka-panda | - | 5.0 rollouts | trials=None | 2406.09246/figure-10/ood/put-carrot-in-bowl
-  openvla | libero/libero | manipulation | franka-panda | - | 47.0 success rate | trials=None | 2406.09246/table-1/frozenvision/successrate
-  openvla | libero/libero | manipulation | franka-panda | - | 69.7 success rate | trials=None | 2406.09246/table-1/fullft/successrate
-  openvla | libero/libero | manipulation | franka-panda | - | 30.3 success rate | trials=None | 2406.09246/table-1/lastlayeronly/successrate
-  openvla | libero/libero | manipulation | franka-panda | - | 68.2 success rate | trials=None | 2406.09246/table-1/lora-rank-32/successrate
-  openvla | libero/libero | manipulation | franka-panda | - | 68.2 success rate | trials=None | 2406.09246/table-1/rank-64/successrate
-  openvla | libero/libero | manipulation | franka-panda | - | 62.1 success rate | trials=None | 2406.09246/table-1/sandwich/successrate
-  openvla | libero/libero | manipulation | widowx-250 | - | 95.0 MeanSuccessRate | trials=None | 2406.09246/table-10/meansuccessrate/fine-tuned
-  openvla | libero/libero | manipulation | widowx-250 | - | 85.0 MeanSuccessRate | trials=None | 2406.09246/table-10/meansuccessrate/frozenvision
-  openvla | libero/libero | manipulation | widowx-250 | - | 9.0 Successes | trials=None | 2406.09246/table-10/putcornonplate/fine-tuned
-  openvla | libero/libero | manipulation | widowx-250 | - | 10.0 Successes | trials=None | 2406.09246/table-10/putcornonplate/frozenvision
-  openvla | libero/libero | manipulation | widowx-250 | - | 10.0 Successes | trials=None | 2406.09246/table-10/puteggplantintopot/fine-tuned
-  openvla | libero/libero | manipulation | widowx-250 | - | 7.0 Successes | trials=None | 2406.09246/table-10/puteggplantintopot/frozenvision
-  openvla | libero/libero | manipulation | widowx-250 | - | 70.0 MeanSuccessRate | trials=None | 2406.09246/table-11/meansuccessrate/bfloat16
-  openvla | libero/libero | manipulation | widowx-250 | - | 68.8 MeanSuccessRate | trials=None | 2406.09246/table-11/meansuccessrate/int4
-  openvla | libero/libero | manipulation | widowx-250 | - | 74.4 MeanSuccessRate | trials=None | 2406.09246/table-11/meansuccessrate/int8
-  openvla | libero/libero | manipulation | widowx-250 | - | 10.0 Successes | trials=None | 2406.09246/table-11/puteggplantintopot-easyversion/bfloat16
-  openvla | libero/libero | manipulation | widowx-250 | - | 10.0 Successes | trials=None | 2406.09246/table-11/puteggplantintopot-easyversion/int4
-  openvla | libero/libero | manipulation | widowx-250 | - | 10.0 Successes | trials=None | 2406.09246/table-11/puteggplantintopot-easyversion/int8
-  diffusion-policy | libero-spatial/libero-spatial | manipulation | franka-panda | - | 3.0 rank | trials=500 | 2406.09246/table-12/diffusionpolicyfromscratch/rank
-  diffusion-policy | libero-spatial/libero-spatial | manipulation | franka-panda | - | 78.3 success rate (SR) | trials=500 | 2406.09246/table-12/diffusionpolicyfromscratch/sr
-  octo | libero-spatial/libero-spatial | manipulation | franka-panda | - | 2.0 rank | trials=500 | 2406.09246/table-12/octofine-tuned/rank
-  octo | libero-spatial/libero-spatial | manipulation | franka-panda | - | 78.9 success rate (SR) | trials=500 | 2406.09246/table-12/octofine-tuned/sr
-  openvla | libero-spatial/libero-spatial | manipulation | franka-panda | - | 1.0 rank | trials=500 | 2406.09246/table-12/openvlafine-tuned-ours/rank
-  openvla | libero-spatial/libero-spatial | manipulation | franka-panda | - | 84.7 success rate (SR) | trials=500 | 2406.09246/table-12/openvlafine-tuned-ours/sr
-  openvla | libero/libero | manipulation | franka-panda | - | 71.3 success rate | trials=None | 2406.09246/table-2/bfloat16/bridgesuccess
-  openvla | libero/libero | manipulation | franka-panda | - | 71.9 success rate | trials=None | 2406.09246/table-2/int4/bridgesuccess
-  openvla | libero/libero | manipulation | franka-panda | - | 58.1 success rate | trials=None | 2406.09246/table-2/int8/bridgesuccess
-  rt-1-x | libero/libero | manipulation | widowx-250 | - | 2.0 success rate | trials=None | 2406.09246/table-4/flippotupright/successes
-  rt-1-x | libero/libero | manipulation | widowx-250 | - | 1.5 success rate | trials=None | 2406.09246/table-4/lift-cheese-redchilipepper/successes
-  rt-1-x | libero/libero | manipulation | widowx-250 | - | 0.0 success rate | trials=None | 2406.09246/table-4/liftaaabattery/successes
+  diffusion-policy | simpler/simpler | manipulation | franka-panda | - | 20.8 success rate | trials=None | 2406.09246/table-7/cover-object-withtowel-in-distribution/diffusionpolicy-scratch
+  octo | simpler/simpler | manipulation | franka-panda | - | 91.7 success rate | trials=None | 2406.09246/table-7/cover-object-withtowel-in-distribution/octo
+  openvla | simpler/simpler | manipulation | franka-panda | - | 50.0 success rate | trials=None | 2406.09246/table-7/cover-object-withtowel-in-distribution/openvla-ours
+  diffusion-policy | simpler/simpler | manipulation | franka-panda | - | 33.3 success rate | trials=None | 2406.09246/table-7/cover-object-withtowel-ood/diffusionpolicy-scratch
+  octo | simpler/simpler | manipulation | franka-panda | - | 50.0 success rate | trials=None | 2406.09246/table-7/cover-object-withtowel-ood/octo
+  openvla | simpler/simpler | manipulation | franka-panda | - | 50.0 success rate | trials=None | 2406.09246/table-7/cover-object-withtowel-ood/openvla-ours
+  diffusion-policy | simpler/simpler | manipulation | franka-panda | - | 85.0 success rate | trials=None | 2406.09246/table-7/flippotupright-in-distribution/diffusionpolicy-scratch
+  octo | simpler/simpler | manipulation | franka-panda | - | 40.0 success rate | trials=None | 2406.09246/table-7/flippotupright-in-distribution/octo
+  openvla | simpler/simpler | manipulation | franka-panda | - | 100.0 success rate | trials=None | 2406.09246/table-7/flippotupright-in-distribution/openvla-ours
+  diffusion-policy | simpler/simpler | manipulation | franka-panda | - | 20.0 success rate | trials=None | 2406.09246/table-7/flippotupright-ood/diffusionpolicy-scratch
+  octo | simpler/simpler | manipulation | franka-panda | - | 0.0 success rate | trials=None | 2406.09246/table-7/flippotupright-ood/octo
+  openvla | simpler/simpler | manipulation | franka-panda | - | 80.0 success rate | trials=None | 2406.09246/table-7/flippotupright-ood/openvla-ours
+  diffusion-policy | simpler/simpler | manipulation | franka-panda | - | 25.0 success rate | trials=None | 2406.09246/table-7/knock-object-over-in-distribution/diffusionpolicy-scratch
+  octo | simpler/simpler | manipulation | franka-panda | - | 83.3 success rate | trials=None | 2406.09246/table-7/knock-object-over-in-distribution/octo
+  openvla | simpler/simpler | manipulation | franka-panda | - | 75.0 success rate | trials=None | 2406.09246/table-7/knock-object-over-in-distribution/openvla-ours
+  diffusion-policy | simpler/simpler | manipulation | franka-panda | - | 16.7 success rate | trials=None | 2406.09246/table-7/knock-object-over-ood/diffusionpolicy-scratch
+  octo | simpler/simpler | manipulation | franka-panda | - | 33.3 success rate | trials=None | 2406.09246/table-7/knock-object-over-ood/octo
+  openvla | simpler/simpler | manipulation | franka-panda | - | 83.3 success rate | trials=None | 2406.09246/table-7/knock-object-over-ood/openvla-ours
+  diffusion-policy | simpler/simpler | pick-and-place | franka-panda | - | 25.0 success rate | trials=None | 2406.09246/table-7/move-object-ontoplate-in-distribution/diffusionpolicy-scratch
+  octo | simpler/simpler | pick-and-place | franka-panda | - | 41.7 success rate | trials=None | 2406.09246/table-7/move-object-ontoplate-in-distribution/octo
+  openvla | simpler/simpler | pick-and-place | franka-panda | - | 75.0 success rate | trials=None | 2406.09246/table-7/move-object-ontoplate-in-distribution/openvla-ours
+  diffusion-policy | simpler/simpler | pick-and-place | franka-panda | - | 33.3 success rate | trials=None | 2406.09246/table-7/move-object-ontoplate-ood/diffusionpolicy-scratch
+  octo | simpler/simpler | pick-and-place | franka-panda | - | 8.3 success rate | trials=None | 2406.09246/table-7/move-object-ontoplate-ood/octo
+  openvla | simpler/simpler | pick-and-place | franka-panda | - | 58.3 success rate | trials=None | 2406.09246/table-7/move-object-ontoplate-ood/openvla-ours
+  diffusion-policy | simpler/simpler | manipulation | franka-panda | - | 90.0 success rate | trials=None | 2406.09246/table-7/pourcornintopot-in-distribution/diffusionpolicy-scratch
+  octo | simpler/simpler | manipulation | franka-panda | - | 0.0 success rate | trials=None | 2406.09246/table-7/pourcornintopot-in-distribution/octo
+  openvla | simpler/simpler | manipulation | franka-panda | - | 50.0 success rate | trials=None | 2406.09246/table-7/pourcornintopot-in-distribution/openvla-ours
+  diffusion-policy | simpler/simpler | manipulation | franka-panda | - | 60.0 success rate | trials=None | 2406.09246/table-7/pourcornintopot-ood/diffusionpolicy-scratch
+  octo | simpler/simpler | manipulation | franka-panda | - | 20.0 success rate | trials=None | 2406.09246/table-7/pourcornintopot-ood/octo
+  openvla | simpler/simpler | manipulation | franka-panda | - | 60.0 success rate | trials=None | 2406.09246/table-7/pourcornintopot-ood/openvla-ours
+  diffusion-policy | simpler/simpler | pick-and-place | franka-panda | - | 80.0 success rate | trials=None | 2406.09246/table-7/putcarrotinbowl-in-distribution/diffusionpolicy-scratch
+  octo | simpler/simpler | pick-and-place | franka-panda | - | 40.0 success rate | trials=None | 2406.09246/table-7/putcarrotinbowl-in-distribution/octo
+  openvla | simpler/simpler | pick-and-place | franka-panda | - | 70.0 success rate | trials=None | 2406.09246/table-7/putcarrotinbowl-in-distribution/openvla-ours
+  diffusion-policy | simpler/simpler | pick-and-place | franka-panda | - | 0.0 success rate | trials=None | 2406.09246/table-7/putcarrotinbowl-ood/diffusionpolicy-scratch
+  octo | simpler/simpler | pick-and-place | franka-panda | - | 20.0 success rate | trials=None | 2406.09246/table-7/putcarrotinbowl-ood/octo
+  openvla | simpler/simpler | pick-and-place | franka-panda | - | 40.0 success rate | trials=None | 2406.09246/table-7/putcarrotinbowl-ood/openvla-ours
+  diffusion-policy | simpler/simpler | sweeping | franka-panda | - | 25.0 success rate | trials=None | 2406.09246/table-7/wipetable-distractors-ood/diffusionpolicy-scratch
+  octo | simpler/simpler | sweeping | franka-panda | - | 16.7 success rate | trials=None | 2406.09246/table-7/wipetable-distractors-ood/octo
+  openvla | simpler/simpler | sweeping | franka-panda | - | 62.5 success rate | trials=None | 2406.09246/table-7/wipetable-distractors-ood/openvla-ours
+  diffusion-policy | simpler/simpler | sweeping | franka-panda | - | 27.8 success rate | trials=None | 2406.09246/table-7/wipetable-in-distribution/diffusionpolicy-scratch
 [exit 0]
