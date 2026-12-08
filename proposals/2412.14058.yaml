@@ -1,0 +1,101 @@
+- kind: benchmarks
+  label: Real Robot Benchmark
+  alt_labels: []
+  broader: null
+  definition: benchmark consisting of over 70K teleoperated human trajectories covering
+    105 manipulation tasks
+  arxiv: '2412.14058'
+  page: 4
+  quote: Real Robot Benchmark [8] consists of over 70K teleoperated human trajectories
+    used to fine-tune robot policies, covering 105 manipulation tasks.
+- kind: embodiments
+  label: Kinova Gen 3
+  alt_labels: []
+  broader: null
+  definition: The platform is equipped with a side camera and a wrist camera.
+  arxiv: '2412.14058'
+  page: 5
+  quote: The platform is equipped with a side camera and a wrist camera.
+- kind: perturbations
+  label: novel skill description
+  alt_labels: []
+  broader: null
+  definition: A perturbation involving a new way of describing the skill in the task
+    instruction.
+  arxiv: '2412.14058'
+  page: 7
+  quote: For each task, we evaluate five settings, with the basic setting, novel skill
+    description, unseen distractors, unseen target object, and unseen background.
+- kind: perturbations
+  label: unseen distractors
+  alt_labels: []
+  broader: null
+  definition: A perturbation where the environment contains objects not seen during
+    training.
+  arxiv: '2412.14058'
+  page: 7
+  quote: For each task, we evaluate five settings, with the basic setting, novel skill
+    description, unseen distractors, unseen target object, and unseen background.
+- kind: perturbations
+  label: unseen target object
+  alt_labels: []
+  broader: null
+  definition: A perturbation where the object to be manipulated was not seen during
+    training.
+  arxiv: '2412.14058'
+  page: 7
+  quote: For each task, we evaluate five settings, with the basic setting, novel skill
+    description, unseen distractors, unseen target object, and unseen background.
+- kind: roles
+  label: Vision-Language-Action Model
+  alt_labels: []
+  broader: null
+  definition: Vision-language-action models (VLAs) are predominantly applied to robotic
+    tasks, where they serve as a generalist robot policy π capable of handling complicated
+    tasks.
+  arxiv: '2412.14058'
+  page: 13
+  quote: Vision-language-action models (VLAs) are predominantly applied to robotic
+    tasks, where they serve as a generalist robot policy π capable of handling complicated
+    tasks.
+- kind: perturbations
+  label: Unseen Backgrounds
+  alt_labels: []
+  broader: null
+  definition: Changing the background by adding tablecloths not present in the training
+    data.
+  arxiv: '2412.14058'
+  page: 15
+  quote: The Unseen Backgrounds setting changes the background by adding two new tablecloths
+    that were not present in the training data.
+- kind: perturbations
+  label: Unseen Objects
+  alt_labels: []
+  broader: null
+  definition: Tasking the robot to manipulate objects not included in the training
+    dataset.
+  arxiv: '2412.14058'
+  page: 15
+  quote: In the Unseen Objects setting, the robot is tasked with manipulating objects
+    that were not included in the training dataset.
+- kind: perturbations
+  label: Mix-of-Expert structure
+  alt_labels: []
+  broader: null
+  definition: a structural change to the VLA model utilizing separate layers for VL
+    and action tokens
+  arxiv: '2412.14058'
+  page: 18
+  quote: For the Mix-of-Expert structure, vision-Language tokens and action tokens
+    have separate query, key and value projection layers for self-attention, and have
+    separate feed-forward networks.
+- kind: roles
+  label: maximally trained
+  alt_labels: []
+  broader: null
+  definition: Training a model for a fixed maximum number of epochs.
+  arxiv: '2412.14058'
+  page: 20
+  quote: KosMos P.H. represents the VLA utilizing KosMos-2 as backbone and policy
+    head as architecture, built with the RoboVLMs framework, and is maximally trained
+    for 5 epochs.
