@@ -10,6 +10,7 @@ so table cells stay apart.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pdfplumber
@@ -73,15 +74,28 @@ def page_text(page) -> str:
     return "\n".join(out)
 
 
+CITATION = re.compile(r"^\s*\[\d+\]|arXiv preprint|In Proceedings|Conference on|\bet al\.|pp\. \d|\b(19|20)\d\d\.\s*$")
+
+
+def is_references(text: str) -> bool:
+    """A page that is mostly bibliography: its entries name papers, not facts, so the agent skips it."""
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if lines and lines[0].strip().lower() in {"references", "bibliography"}:
+        return True
+    return len(lines) > 8 and sum(bool(CITATION.search(ln)) for ln in lines) / len(lines) > 0.35
+
+
 def page_texts(pdf: Path) -> list[str]:
+    """Each page's text; a bibliography page becomes an empty string."""
     with pdfplumber.open(pdf) as doc:
-        return [page_text(p) for p in doc.pages]
+        texts = [page_text(p) for p in doc.pages]
+    return ["" if is_references(t) else t for t in texts]
 
 
 def chunks(texts: list[str], pages_per_chunk: int = 2) -> list[list[int]]:
-    """Runs of page numbers, counted from 1."""
-    n = len(texts)
-    return [list(range(s + 1, min(s + pages_per_chunk, n) + 1)) for s in range(0, n, pages_per_chunk)]
+    """Runs of page numbers, counted from 1, leaving out empty and bibliography pages."""
+    pages = [n + 1 for n, t in enumerate(texts) if t.strip()]
+    return [pages[i:i + pages_per_chunk] for i in range(0, len(pages), pages_per_chunk)]
 
 
 def prompt_for(texts: list[str], pages: list[int]) -> str:
