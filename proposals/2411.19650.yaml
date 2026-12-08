@@ -1,0 +1,238 @@
+- kind: embodiments
+  label: Realman Robot
+  alt_labels: []
+  broader: null
+  definition: a physical robot
+  arxiv: '2411.19650'
+  page: 1
+  quote: 'using various robots: Google robot, WidowX robot, Realman robot, and Franka
+    robot.'
+- kind: embodiments
+  label: Franka Robot
+  alt_labels: []
+  broader: null
+  definition: a physical robot
+  arxiv: '2411.19650'
+  page: 1
+  quote: 'using various robots: Google robot, WidowX robot, Realman robot, and Franka
+    robot.'
+- kind: benchmarks
+  label: Realman Robot Real-World Evaluations
+  alt_labels: []
+  broader: null
+  definition: a real-robot evaluation suite
+  arxiv: '2411.19650'
+  page: 1
+  quote: Real-World Evaluations
+- kind: benchmarks
+  label: Robot manipulation
+  alt_labels: []
+  broader: null
+  definition: a VLA model that enables different robots to physically execute diverse
+    tasks while receiving visual observations and language instructions
+  arxiv: '2411.19650'
+  page: 3
+  quote: Our goal is to develop a VLA model that enables different robots to physically
+    execute diverse tasks while receiving visual observations and language instructions.
+- kind: benchmarks
+  label: Visual Matching
+  alt_labels: []
+  broader: null
+  definition: an evaluation setting in SIMPLER that closely replicates real-world
+    tasks by minimizing discrepancies between the simulated and real environments
+  arxiv: '2411.19650'
+  page: 5
+  quote: 'SIMPLER offers two evaluation settings: Visual Matching, which closely replicates
+    real-world tasks by minimizing discrepancies between the simulated and real environments,
+    and Variant Aggregations, which introduces variations to Visual Matching by modifying
+    elements such as background, lighting, distractors, and table texture.'
+- kind: benchmarks
+  label: Variant Aggregations
+  alt_labels: []
+  broader: null
+  definition: an evaluation setting in SIMPLER that introduces variations to Visual
+    Matching by modifying elements such as background, lighting, distractors, and
+    table texture
+  arxiv: '2411.19650'
+  page: 5
+  quote: 'SIMPLER offers two evaluation settings: Visual Matching, which closely replicates
+    real-world tasks by minimizing discrepancies between the simulated and real environments,
+    and Variant Aggregations, which introduces variations to Visual Matching by modifying
+    elements such as background, lighting, distractors, and table texture.'
+- kind: embodiments
+  label: Realman Arm4
+  alt_labels: []
+  broader: null
+  definition: a physical robot with 7 DoFs and a 1-DoF gripper
+  arxiv: '2411.19650'
+  page: 5
+  quote: We perform real-world experiments using the Realman Arm4, which has 7 DoFs
+    and is equipped with a 1-DoF gripper.
+- kind: embodiments
+  label: WidowX Robot
+  alt_labels: []
+  broader: null
+  definition: a robot evaluated in SIMPLER's Visual Matching setting
+  arxiv: '2411.19650'
+  page: 5
+  quote: 'For the WidowX robot, SIMPLER provides only the Visual Matching setting,
+    with four tasks: 1) Put spoon on towel; 2) Put carrot on plate; 3) Stack green
+    block on yellow block; and 4) Put eggplant in yellow basket.'
+- kind: tasks
+  label: Place
+  alt_labels: []
+  broader: null
+  definition: a real-world task involving placing a block onto another block
+  arxiv: '2411.19650'
+  page: 6
+  quote: Place the Color block onto the Color block, where Color ∈ {Red, Orange, Blue,
+    Green, Yellow}.
+- kind: embodiments
+  label: Franka Arm5
+  alt_labels:
+  - Franka Arm5
+  broader: embodiments
+  definition: a robot featuring 7 DoFs and a 1-DoF gripper
+  arxiv: '2411.19650'
+  page: 7
+  quote: To further demonstrate the generalization capability of our approach, we
+    employ an additional robot, the Franka Arm5, which features 7 DoFs and a 1-DoF
+    gripper, for real-world evaluation.
+- kind: embodiments
+  label: Realman
+  alt_labels: []
+  broader: null
+  definition: A robot equipped with two 7-DoF arms on its shoulders.
+  arxiv: '2411.19650'
+  page: 13
+  quote: We built a robot with two Realman arms on its shoulders, each having 7 degrees
+    of freedom (DoF).
+- kind: tasks
+  label: pick Coke can
+  alt_labels: []
+  broader: null
+  definition: A manipulation task on the Google robot to pick a Coke can.
+  arxiv: '2411.19650'
+  page: 14
+  quote: 'The Google robot setup includes the following tasks: 1) “pick Coke can”,
+    2) “move {obj1} near {obj2}”, 3) “(open / close) (top / middle / bottom) drawer”,
+    and 4) “open top drawer; place apple into top drawer”.'
+- kind: tasks
+  label: move {obj1} near {obj2}
+  alt_labels: []
+  broader: null
+  definition: A manipulation task on the Google robot to move one object near another.
+  arxiv: '2411.19650'
+  page: 14
+  quote: 'The Google robot setup includes the following tasks: 1) “pick Coke can”,
+    2) “move {obj1} near {obj2}”, 3) “(open / close) (top / middle / bottom) drawer”,
+    and 4) “open top drawer; place apple into top drawer”.'
+- kind: tasks
+  label: open/close drawer
+  alt_labels: []
+  broader: null
+  definition: A manipulation task on the Google robot to open or close drawers.
+  arxiv: '2411.19650'
+  page: 14
+  quote: 'The Google robot setup includes the following tasks: 1) “pick Coke can”,
+    2) “move {obj1} near {obj2}”, 3) “(open / close) (top / middle / bottom) drawer”,
+    and 4) “open top drawer; place apple into top drawer”.'
+- kind: tasks
+  label: open top drawer and place apple
+  alt_labels: []
+  broader: null
+  definition: A multi-step manipulation task on the Google robot.
+  arxiv: '2411.19650'
+  page: 14
+  quote: 'The Google robot setup includes the following tasks: 1) “pick Coke can”,
+    2) “move {obj1} near {obj2}”, 3) “(open / close) (top / middle / bottom) drawer”,
+    and 4) “open top drawer; place apple into top drawer”.'
+- kind: tasks
+  label: put the spoon on the towel
+  alt_labels: []
+  broader: null
+  definition: A pick-and-place task on the WidowX robot.
+  arxiv: '2411.19650'
+  page: 14
+  quote: 'The WidowX robot setup includes: 1) “put the spoon on the towel”, 2) “put
+    carrot on plate”, 3) “stack the green block on the yellow block”, and 4) “put
+    eggplant into yellow basket”.'
+- kind: tasks
+  label: put carrot on plate
+  alt_labels: []
+  broader: null
+  definition: A pick-and-place task on the WidowX robot.
+  arxiv: '2411.19650'
+  page: 14
+  quote: 'The WidowX robot setup includes: 1) “put the spoon on the towel”, 2) “put
+    carrot on plate”, 3) “stack the green block on the yellow block”, and 4) “put
+    eggplant into yellow basket”.'
+- kind: tasks
+  label: stack the green block on the yellow block
+  alt_labels: []
+  broader: null
+  definition: A stacking task on the WidowX robot.
+  arxiv: '2411.19650'
+  page: 14
+  quote: 'The WidowX robot setup includes: 1) “put the spoon on the towel”, 2) “put
+    carrot on plate”, 3) “stack the green block on the yellow block”, and 4) “put
+    eggplant into yellow basket”.'
+- kind: tasks
+  label: put eggplant into yellow basket
+  alt_labels: []
+  broader: null
+  definition: A pick-and-place task on the WidowX robot.
+  arxiv: '2411.19650'
+  page: 14
+  quote: 'The WidowX robot setup includes: 1) “put the spoon on the towel”, 2) “put
+    carrot on plate”, 3) “stack the green block on the yellow block”, and 4) “put
+    eggplant into yellow basket”.'
+- kind: tasks
+  label: Pick
+  alt_labels: []
+  broader: null
+  definition: A manipulation task on the Realman robot.
+  arxiv: '2411.19650'
+  page: 15
+  quote: Section 4.2 in the main paper defines three tasks “Pick”, “Stack” and “Place”
+    on the Realman robot.
+- kind: tasks
+  label: Close the oven door
+  alt_labels: []
+  broader: null
+  definition: A manipulation task on the Franka robot.
+  arxiv: '2411.19650'
+  page: 15
+  quote: 'Section 4.3 in the main paper defines four tasks: “Close the oven door”,
+    “Open the oven door”, “Pick up the green brush” and “Pick up a bowl containing
+    food”.'
+- kind: tasks
+  label: Open the oven door
+  alt_labels: []
+  broader: null
+  definition: A manipulation task on the Franka robot.
+  arxiv: '2411.19650'
+  page: 15
+  quote: 'Section 4.3 in the main paper defines four tasks: “Close the oven door”,
+    “Open the oven door”, “Pick up the green brush” and “Pick up a bowl containing
+    food”.'
+- kind: tasks
+  label: Pick up the green brush
+  alt_labels: []
+  broader: null
+  definition: A manipulation task on the Franka robot.
+  arxiv: '2411.19650'
+  page: 15
+  quote: 'Section 4.3 in the main paper defines four tasks: “Close the oven door”,
+    “Open the oven door”, “Pick up the green brush” and “Pick up a bowl containing
+    food”.'
+- kind: tasks
+  label: Pick up a bowl containing food
+  alt_labels: []
+  broader: null
+  definition: A manipulation task on the Franka robot.
+  arxiv: '2411.19650'
+  page: 15
+  quote: 'Section 4.3 in the main paper defines four tasks: “Close the oven door”,
+    “Open the oven door”, “Pick up the green brush” and “Pick up a bowl containing
+    food”.'
