@@ -286,7 +286,7 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
             try:
                 run = await agent.run(prompt, deps=Chunk(paper.pdf, group),
                                       event_stream_handler=_progress if progress and workers == 1 else None,
-                                      model_settings={"timeout": 240, **extra},
+                                      model_settings={"timeout": 180, **extra},
                                       usage_limits=UsageLimits(request_limit=16))
             except AgentRunError as e:
                 if len(group) > 1:  # try its pages one at a time, a smaller task for the model
@@ -322,7 +322,9 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
                 facts.add(out)
 
     asyncio.run(all_chunks())
+    print(f"  read all pages: {len(facts)} facts; writing rows...", file=sys.stderr, flush=True)
     written, dropped = R.write_rows(ctx, paper, facts)
+    print(f"  {len(written)} rows written; checking them with okf-validate and okf-ground...", file=sys.stderr, flush=True)
     save_proposals(ctx, paper, facts)
     return Ingested(paper, facts, written, check(ctx, written), dropped)
 
