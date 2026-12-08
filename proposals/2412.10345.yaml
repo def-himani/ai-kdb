@@ -1,0 +1,104 @@
+- kind: tasks
+  label: Move Near
+  alt_labels: []
+  broader: null
+  definition: three SimplerEnv Google robot tasks
+  arxiv: '2412.10345'
+  page: 6
+  quote: 'Table 1: Performance results on three SimplerEnv Google robot tasks under
+    two evaluation metrics: visual matching and variant aggregation.'
+- kind: tasks
+  label: Pick Coke Can
+  alt_labels: []
+  broader: null
+  definition: three SimplerEnv Google robot tasks
+  arxiv: '2412.10345'
+  page: 6
+  quote: 'Table 1: Performance results on three SimplerEnv Google robot tasks under
+    two evaluation metrics: visual matching and variant aggregation.'
+- kind: tasks
+  label: Open/Close Drawer
+  alt_labels: []
+  broader: null
+  definition: three SimplerEnv Google robot tasks
+  arxiv: '2412.10345'
+  page: 6
+  quote: 'Table 1: Performance results on three SimplerEnv Google robot tasks under
+    two evaluation metrics: visual matching and variant aggregation.'
+- kind: benchmarks
+  label: WidowX-250 real-robot tasks
+  alt_labels: []
+  broader: null
+  definition: A set of 8 real-world manipulation tasks performed by a WidowX-250 robot
+    using a third-person view camera.
+  arxiv: '2412.10345'
+  page: 7
+  quote: We evaluate TraceVLA on physical WidowX-250 robot manipulation tasks using
+    a fixed-mounted third-person view camera capturing 256 × 256 RGB images.
+- kind: tasks
+  label: fold cloth
+  alt_labels: []
+  broader: null
+  definition: folding a cloth from right to left
+  arxiv: '2412.10345'
+  page: 16
+  quote: 'Task 1: fold cloth: Fold the cloth from right to left.'
+- kind: tasks
+  label: swipe corn sink
+  alt_labels: []
+  broader: null
+  definition: using a brush to sweep corn into a sink
+  arxiv: '2412.10345'
+  page: 16
+  quote: 'Task 2: swipe corn sink: Pick up the brush and then use the brush to sweep
+    the corn into the sink, while avoiding collision with other objects.'
+- kind: tasks
+  label: pickplace corn pot
+  alt_labels: []
+  broader: null
+  definition: picking up corn and placing it into a pot
+  arxiv: '2412.10345'
+  page: 16
+  quote: 'Task 3: pickplace corn pot: Pick up the corn and then put it into the pot.'
+- kind: tasks
+  label: pickup knife
+  alt_labels: []
+  broader: null
+  definition: picking up a knife and placing it on a plate
+  arxiv: '2412.10345'
+  page: 16
+  quote: 'Task 4: pickup knife: Pick up the knife first, and then place it on the
+    plate.'
+- kind: tasks
+  label: pickplace banana
+  alt_labels: []
+  broader: null
+  definition: picking up a banana and placing it to the right of a plate
+  arxiv: '2412.10345'
+  page: 16
+  quote: 'Task 1: pickplace banana: Pick up the banana and place it to the right of
+    the plate.'
+- kind: tasks
+  label: pickplace eggplant
+  alt_labels: []
+  broader: null
+  definition: picking up an eggplant and placing it on a plate
+  arxiv: '2412.10345'
+  page: 16
+  quote: 'Task 2: pickplace eggplant: Pick up the eggplant and place it on the plate.'
+- kind: tasks
+  label: lift battery
+  alt_labels: []
+  broader: null
+  definition: lifting an AAA battery
+  arxiv: '2412.10345'
+  page: 16
+  quote: 'Task 3: lift battery: Lift the AAA battery.'
+- kind: tasks
+  label: push cloth
+  alt_labels: []
+  broader: null
+  definition: pushing a cloth from the left to the right of a table
+  arxiv: '2412.10345'
+  page: 16
+  quote: 'Task 4: push cloth: Push the cloth from the left to the right of the table.'
