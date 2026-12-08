@@ -1,68 +1,64 @@
-# Tue Dec  8 16:32:42 EST 2026  branch setup-architecture-and-starter  commit ec83ef7
+# Tue Dec  8 16:42:54 EST 2026  branch setup-architecture-and-starter  commit d929672
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
-  pages 1-2 of 37: 1 requests, 4049 in / 589 out tokens
-  pages 5-6 of 37: 1 requests, 4274 in / 557 out tokens
-  pages 11-12 of 37: 1 requests, 4963 in / 43 out tokens
-  pages 7-8 of 37: 1 requests, 4507 in / 823 out tokens
-  pages 3-4 of 37: 1 requests, 4327 in / 470 out tokens
-  pages 17-18 of 37: 1 requests, 6546 in / 30 out tokens
-  pages 19-20 of 37: 1 requests, 3675 in / 55 out tokens
-  pages 21-22 of 37: 1 requests, 3306 in / 139 out tokens
-  pages 9-10 of 37: 1 requests, 4678 in / 2216 out tokens
-  pages 23-24 of 37: 2 requests, 8319 in / 175 out tokens
-  pages 15-16 of 37: 1 requests, 4757 in / 1727 out tokens
-  pages 29-30 of 37: 1 requests, 5587 in / 229 out tokens
-  pages 31-32 of 37: 1 requests, 6928 in / 662 out tokens
-  pages 13-14 of 37: 1 requests, 5116 in / 8192 out tokens
-  pages 33-34: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 37-37 of 37: 2 requests, 14854 in / 8829 out tokens
-  pages 35-36 of 37: 4 requests, 18923 in / 18057 out tokens
-  pages 27-28 of 37: 2 requests, 16063 in / 9414 out tokens
-  page 33: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  pages 25-26: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 25-25 of 37: 1 requests, 4939 in / 145 out tokens
-  pages 34-34 of 37: 1 requests, 5255 in / 3837 out tokens
-  page 26: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=29146). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  read all pages: 59 facts; writing rows...
-  4 rows written; checking them with okf-validate and okf-ground...
-  59 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
-59 facts, 4 rows written, 36 dropped
-dropped result OpenVLA/Full FT/Success Rate: missing condition term, value or model
-dropped result OpenVLA/Last layer only/Success Rate: missing condition term, value or model
-dropped result OpenVLA/Frozen vision/Success Rate: missing condition term, value or model
-dropped result OpenVLA/Sandwich/Success Rate: missing condition term, value or model
-dropped result OpenVLA/LoRA, rank=32/Success Rate: missing condition term, value or model
-dropped result OpenVLA/rank=64/Success Rate: missing condition term, value or model
-dropped result OpenVLA/bfloat16/Bridge Success: missing condition term, value or model
-dropped result OpenVLA/int8/Bridge Success: missing condition term, value or model
-dropped result OpenVLA/int4/Bridge Success: missing condition term, value or model
+  pages 1-2 of 37: 1 requests, 3925 in / 244 out tokens
+  pages 3-4 of 37: 2 requests, 10398 in / 409 out tokens
+  pages 11-21 of 37: 4 requests, 21413 in / 3388 out tokens
+  pages 22-23 of 37: 1 requests, 3371 in / 118 out tokens
+  pages 24-25 of 37: 2 requests, 9622 in / 233 out tokens
+  pages 26-27 of 37: 1 requests, 5846 in / 479 out tokens
+  pages 28-29 of 37: 1 requests, 5602 in / 309 out tokens
+  pages 7-8 of 37: 1 requests, 4382 in / 8192 out tokens
+  pages 32-33 of 37: 1 requests, 4960 in / 2104 out tokens
+  pages 9-10 of 37: 3 requests, 31442 in / 10051 out tokens
+  pages 34-35 of 37: 1 requests, 6270 in / 6122 out tokens
+  pages 5-6 of 37: 5 requests, 57113 in / 10329 out tokens
+  pages 30-31 of 37: 13 requests, 75591 in / 3253 out tokens
+  pages 36-37: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  page 36: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 37-37 of 37: 1 requests, 3254 in / 2227 out tokens
+  read all pages: 111 facts; writing rows...
+  67 rows written; checking them with okf-validate and okf-ground...
+  25 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
+111 facts, 67 rows written, 39 dropped
+dropped result OpenVLA (8-bit)/8-bit quantization/rollout performance: missing condition term, value or model
 dropped result OpenVLA/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
 dropped result OpenVLA/Put Eggplant into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put Eggplant into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put Eggplant into Pot/# Successes: missing condition term, value or model
 dropped result OpenVLA/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
 dropped result OpenVLA/Lift Eggplant/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Lift Eggplant/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Lift Eggplant/# Successes: missing condition term, value or model
 dropped result OpenVLA/Put Carrot on Plate/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Put Carrot on Plate/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Put Carrot on Plate/# Successes: missing condition term, value or model
 dropped result OpenVLA/Lift AAA Battery/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Lift AAA Battery/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Lift AAA Battery/# Successes: missing condition term, value or model
 dropped result OpenVLA/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA-Bridge-SigLIP/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
 dropped result OpenVLA/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA/Mean Success Rate/OpenVLA: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put Eggplant into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Lift Eggplant/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Put Carrot on Plate/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Lift AAA Battery/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
 dropped result OpenVLA-Bridge/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge/Mean Success Rate/OpenVLA-Bridge: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put Eggplant into Pot (Easy Version)/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put Eggplant into Pot/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put Cup from Counter into Sink/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Lift Eggplant/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Put Carrot on Plate/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Lift AAA Battery/# Successes: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Take Purple Grapes out of Pot/# Successes: missing condition term, value or model
 dropped result OpenVLA-Bridge-SigLIP/Put {Eggplant, Red Bottle} into Pot/# Successes: missing condition term, value or model
-dropped result OpenVLA/Mean Success Rate/bfloat16: missing condition term, value or model
-dropped result OpenVLA/Mean Success Rate/int8: missing condition term, value or model
-dropped result OpenVLA/Mean Success Rate/int4: missing condition term, value or model
+dropped result OpenVLA-Bridge-SigLIP/Mean Success Rate/OpenVLA-Bridge-SigLIP: missing condition term, value or model
+dropped result SigLIP ViT-SO 224px (Fine-Tuned)/Put Eggplant into Pot/Fine-Tuned: missing condition term, value or model
+dropped result SigLIP ViT-SO 224px (Frozen Vision)/Put Eggplant into Pot/Frozen Vision: missing condition term, value or model
+dropped result SigLIP ViT-SO 224px (Fine-Tuned)/Put Corn on Plate/Fine-Tuned: missing condition term, value or model
+dropped result SigLIP ViT-SO 224px (Frozen Vision)/Put Corn on Plate/Frozen Vision: missing condition term, value or model
+dropped result LLaVa v1.5 7B (Reproduction) (Fine-Tuned)/Put Eggplant into Pot/Fine-Tuned: missing condition term, value or model
+dropped result LLaVa v1.5 7B (Reproduction) (Frozen Vision)/Put Eggplant into Pot/Frozen Vision: missing condition term, value or model
+dropped result LLaVa v1.5 7B (Reproduction) (Fine-Tuned)/Put Corn on Plate/Fine-Tuned: missing condition term, value or model
+dropped result LLaVa v1.5 7B (Reproduction) (Frozen Vision)/Put Corn on Plate/Frozen Vision: missing condition term, value or model
+dropped result OpenVLA (bfloat16)/Put Eggplant into Pot (Easy Version)/bfloat16: missing condition term, value or model
+dropped result OpenVLA (int8)/Put Eggplant into Pot (Easy Version)/int8: missing condition term, value or model
+dropped result OpenVLA (int4)/Put Eggplant into Pot (Easy Version)/int4: missing condition term, value or model
 [exit 0]
 $ uv run okf-validate kdb
 okf-validate: 0 errors, 0 warnings

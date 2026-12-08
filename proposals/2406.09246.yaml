@@ -1,558 +1,226 @@
-- kind: benchmarks
-  label: WidowX and Google Robot embodiments evaluation
-  alt_labels: []
-  broader: null
-  definition: evaluation tasks on the WidowX and Google Robot embodiments
-  arxiv: '2406.09246'
-  page: 2
-  quote: OpenVLA outperforms the 55B-parameter RT-2-X model [1, 7], the prior state-of-the-art
-    VLA, by 16.5% absolute success rate across 29 evaluation tasks on the WidowX and
-    Google Robot embodiments.
-- kind: benchmarks
-  label: Diverse manipulation tasks evaluation
-  alt_labels: []
-  broader: null
-  definition: 7 diverse manipulation tasks spanning behaviors from object pick-and-place
-    to cleaning a table
-  arxiv: '2406.09246'
-  page: 2
-  quote: We additionally investigate efficient fine-tuning strategies for VLAs, a
-    new contribution not explored in prior work, across 7 diverse manipulation tasks
-    spanning behaviors from object pick-and-place to cleaning a table.
-- kind: tasks
-  label: cleaning a table
-  alt_labels: []
-  broader: Robot manipulation
-  definition: cleaning a table
-  arxiv: '2406.09246'
-  page: 2
-  quote: We additionally investigate efficient fine-tuning strategies for VLAs, a
-    new contribution not explored in prior work, across 7 diverse manipulation tasks
-    spanning behaviors from object pick-and-place to cleaning a table.
-- kind: tasks
-  label: object pick-and-place
-  alt_labels: []
-  broader: null
-  definition: object pick-and-place
-  arxiv: '2406.09246'
-  page: 2
-  quote: We additionally investigate efficient fine-tuning strategies for VLAs, a
-    new contribution not explored in prior work, across 7 diverse manipulation tasks
-    spanning behaviors from object pick-and-place to cleaning a table.
 - kind: embodiments
+  label: Open X-Embodiment dataset
+  alt_labels: []
+  broader: null
+  definition: dataset consisting of robot demonstrations
+  arxiv: '2406.09246'
+  page: 4
+  quote: We introduce the OpenVLA model, a 7B-parameter vision-language-action model
+    (VLA) trained on 970k robot demonstrations from the Open X-Embodiment dataset
+    [1].
+- kind: embodiments
+  label: RT-2-X
+  alt_labels: []
+  broader: null
+  definition: 55B-parameter VLA policy
+  arxiv: '2406.09246'
+  page: 3
+  quote: RT-2-X [1] trains a 55B-parameter VLA policy on the Open X-Embodiment dataset
+    and demonstrates state-of-the-art generalist manipulation policy performance.
+- kind: benchmarks
+  label: BridgeData V2 evaluation
+  alt_labels: []
+  broader: null
+  definition: evaluations on the WidowX robot from BridgeData V2
+  arxiv: '2406.09246'
+  page: 7
+  quote: the WidowX robot from the BridgeData V2 evaluations [6] (see Fig. 1, left)
+- kind: benchmarks
+  label: Google robot evaluation
+  alt_labels: []
+  broader: null
+  definition: evaluations on the mobile manipulation robot from RT-1 and RT-2
+  arxiv: '2406.09246'
+  page: 7
+  quote: the mobile manipulation robot from the RT-1 and RT-2 evaluations [2, 7] (“Google
+    robot”; see Fig. 1, middle).
+- kind: benchmarks
   label: Franka-Tabletop
   alt_labels: []
   broader: null
-  definition: stationary, table-mounted Franka Emika Panda 7-DoF robot arm
+  definition: a stationary, table-mounted Franka Emika Panda 7-DoF robot arm setup
   arxiv: '2406.09246'
   page: 8
   quote: Franka-Tabletop, a stationary, table-mounted Franka Emika Panda 7-DoF robot
-    arm
-- kind: embodiments
+    arm;
+- kind: benchmarks
   label: Franka-DROID
   alt_labels: []
   broader: null
-  definition: Franka robot arm setup from the DROID dataset
+  definition: the Franka robot arm setup from the DROID dataset
   arxiv: '2406.09246'
   page: 8
   quote: Franka-DROID, the Franka robot arm setup from the recently released DROID
-    dataset [11]
-- kind: perturbations
-  label: visual generalization
+    dataset [11],
+- kind: collection
+  label: DROID dataset
   alt_labels: []
   broader: null
-  definition: unseen backgrounds, distractor objects, colors/appearances of objects
+  definition: a robot dataset for the Franka robot arm setup
   arxiv: '2406.09246'
-  page: 7
-  quote: We define a comprehensive set of evaluation tasks in each environment that
-    covers various axes of generalization, such as visual (unseen backgrounds, distractor
-    objects, colors/appearances of objects); motion (unseen object positions/orientations);
-    physical (unseen object sizes/shapes); and semantic (unseen target objects, instructions,
-    and concepts from the Internet) generalization.
-- kind: perturbations
-  label: motion generalization
-  alt_labels: []
-  broader: null
-  definition: unseen object positions/orientations
-  arxiv: '2406.09246'
-  page: 7
-  quote: We define a comprehensive set of evaluation tasks in each environment that
-    covers various axes of generalization, such as visual (unseen backgrounds, distractor
-    objects, colors/appearances of objects); motion (unseen object positions/orientations);
-    physical (unseen object sizes/shapes); and semantic (unseen target objects, instructions,
-    and concepts from the Internet) generalization.
-- kind: perturbations
-  label: physical generalization
-  alt_labels: []
-  broader: null
-  definition: unseen object sizes/shapes
-  arxiv: '2406.09246'
-  page: 7
-  quote: We define a comprehensive set of evaluation tasks in each environment that
-    covers various axes of generalization, such as visual (unseen backgrounds, distractor
-    objects, colors/appearances of objects); motion (unseen object positions/orientations);
-    physical (unseen object sizes/shapes); and semantic (unseen target objects, instructions,
-    and concepts from the Internet) generalization.
-- kind: perturbations
+  page: 8
+  quote: the recently released DROID dataset [11],
+- kind: collection
   label: semantic generalization
   alt_labels: []
   broader: null
-  definition: unseen target objects, instructions, and concepts from the Internet
+  definition: tasks involving unseen target objects, instructions, and concepts from
+    the Internet
   arxiv: '2406.09246'
   page: 7
-  quote: We define a comprehensive set of evaluation tasks in each environment that
-    covers various axes of generalization, such as visual (unseen backgrounds, distractor
-    objects, colors/appearances of objects); motion (unseen object positions/orientations);
-    physical (unseen object sizes/shapes); and semantic (unseen target objects, instructions,
-    and concepts from the Internet) generalization.
-- kind: benchmarks
-  label: BridgeData V2
-  alt_labels:
-  - BridgeData V2
-  broader: benchmarks
-  definition: representative BridgeData V2 tasks
+  quote: OpenVLA achieves highest overall performance and even outperforms closed-source
+    model RT-2-X in all categories except for semantic generalization.
+- kind: tasks
+  label: Narrow Single-Instruction Tasks
+  alt_labels: []
+  broader: null
+  definition: Tasks with a single, specific instruction
+  arxiv: '2406.09246'
+  page: 9
+  quote: Diffusion Policy exhibits strong performance on narrow single-instruction
+    tasks, while Octo and OpenVLA perform better on diverse fine-tuning tasks involving
+    multiple instructions and distractor objects.
+- kind: tasks
+  label: Diverse Multi-Instruction Tasks
+  alt_labels: []
+  broader: null
+  definition: Tasks involving multiple instructions and distractor objects
+  arxiv: '2406.09246'
+  page: 9
+  quote: Diffusion Policy exhibits strong performance on narrow single-instruction
+    tasks, while Octo and OpenVLA perform better on diverse fine-tuning tasks involving
+    multiple instructions and distractor objects.
+- kind: perturbations
+  label: Robot setup adaptation
+  alt_labels: []
+  broader: null
+  definition: Adapting to new robot setups (e.g., different control frequencies)
+  arxiv: '2406.09246'
+  page: 9
+  quote: 'Figure 5: Adapting to new robot setups. We evaluate the state-of-the-art
+    Diffusion Policy trained from scratch on seven Franka Emika Panda tasks (10–150
+    demonstrations each), as well as generalist robot policies Octo and OpenVLA fine-tuned
+    on the same data.'
+- kind: roles
+  label: sandwich fine-tuning
+  alt_labels: []
+  broader: null
+  definition: fine-tuning that unfreezes the vision encoder, token embedding matrix,
+    and last layer
   arxiv: '2406.09246'
   page: 10
-  quote: Mean success ± StdErr computed across 8 representative BridgeData V2 tasks
-    [6] and 80 rollouts per approach (see Table 5 for details).
-- kind: collection
-  label: Rh20t
+  quote: sandwich fine-tuning unfreezes the vision encoder, token embedding matrix,
+    and last layer;
+- kind: roles
+  label: last layer only fine-tuning
   alt_labels: []
   broader: null
-  definition: 'Rh20t: A comprehensive robotic dataset for learning diverse skills
-    in one-shot.'
+  definition: fine-tuning only the last layer and token embedding matrix
   arxiv: '2406.09246'
-  page: 16
-  quote: 'Rh20t: A comprehensive robotic dataset for learning diverse skills in one-shot.'
-- kind: collection
-  label: Robonet
+  page: 10
+  quote: last layer only fine-tunes only the last layer of OpenVLA’s transformer backbone
+    and the token embedding matrix;
+- kind: roles
+  label: frozen vision fine-tuning
   alt_labels: []
   broader: null
-  definition: 'Robonet: Large-scale multi-robot learning.'
+  definition: fine-tuning that freezes the vision encoder
   arxiv: '2406.09246'
-  page: 16
-  quote: 'Robonet: Large-scale multi-robot learning.'
-- kind: collection
-  label: reward sketching dataset
-  alt_labels: []
-  broader: null
-  definition: Scaling data-driven robotics with reward sketching and batch reinforcement
-    learning.
-  arxiv: '2406.09246'
-  page: 16
-  quote: Scaling data-driven robotics with reward sketching and batch reinforcement
-    learning.
-- kind: collection
-  label: Polybot dataset
-  alt_labels: []
-  broader: null
-  definition: 'Polybot: Training one policy across robots while embracing variability.'
-  arxiv: '2406.09246'
-  page: 16
-  quote: 'Polybot: Training one policy across robots while embracing variability.'
-- kind: collection
-  label: generalist agent dataset
-  alt_labels: []
-  broader: null
-  definition: A generalist agent.
-  arxiv: '2406.09246'
-  page: 16
-  quote: A generalist agent.
-- kind: collection
-  label: shortest paths simulation dataset
-  alt_labels: []
-  broader: null
-  definition: Imitating shortest paths in simulation enables effective navigation
-    and manipulation in the real world.
-  arxiv: '2406.09246'
-  page: 16
-  quote: Imitating shortest paths in simulation enables effective navigation and manipulation
-    in the real world.
-- kind: collection
-  label: Roboagent dataset
-  alt_labels: []
-  broader: null
-  definition: 'Roboagent: Generalization and efficiency in robot manipulation via
-    semantic augmentations and action chunking.'
-  arxiv: '2406.09246'
-  page: 16
-  quote: 'Roboagent: Generalization and efficiency in robot manipulation via semantic
-    augmentations and action chunking.'
-- kind: collection
-  label: grasping dataset
-  alt_labels: []
-  broader: null
-  definition: Learning to grasp from 50k tries and 700 robot hours.
-  arxiv: '2406.09246'
-  page: 16
-  quote: Learning to grasp from 50k tries and 700 robot hours.
-- kind: collection
-  label: robot learning in homes dataset
-  alt_labels: []
-  broader: null
-  definition: 'Robot learning in homes: Improving generalization and reducing dataset
-    bias.'
-  arxiv: '2406.09246'
-  page: 16
-  quote: 'Robot learning in homes: Improving generalization and reducing dataset bias.'
-- kind: collection
-  label: modular neural network dataset
-  alt_labels: []
-  broader: null
-  definition: Learning modular neural network policies for multi-task and multi-robot
-    transfer.
-  arxiv: '2406.09246'
-  page: 16
-  quote: Learning modular neural network policies for multi-task and multi-robot transfer.
-- kind: collection
-  label: robot-awareness dataset
-  alt_labels: []
-  broader: null
-  definition: Transferable visual control policies through robot-awareness.
-  arxiv: '2406.09246'
-  page: 16
-  quote: Transferable visual control policies through robot-awareness.
-- kind: collection
-  label: action space mismatch dataset
-  alt_labels: []
-  broader: null
-  definition: Bridging action space mismatch in learning from demonstrations.
-  arxiv: '2406.09246'
-  page: 16
-  quote: Bridging action space mismatch in learning from demonstrations.
-- kind: collection
-  label: sensorimotor pre-training dataset
-  alt_labels: []
-  broader: null
-  definition: Robot learning with sensorimotor pre-training.
-  arxiv: '2406.09246'
-  page: 16
-  quote: Robot learning with sensorimotor pre-training.
-- kind: collection
-  label: QT-Opt dataset
-  alt_labels: []
-  broader: null
-  definition: 'QT-Opt: Scalable deep reinforcement learning for vision-based robotic
-    manipulation.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'QT-Opt: Scalable deep reinforcement learning for vision-based robotic manipulation.'
-- kind: collection
-  label: Mt-opt dataset
-  alt_labels: []
-  broader: null
-  definition: 'Mt-opt: Continuous multi-task robotic reinforcement learning at scale.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'Mt-opt: Continuous multi-task robotic reinforcement learning at scale.'
-- kind: collection
-  label: Bridge data
-  alt_labels: []
-  broader: null
-  definition: 'Bridge data: Boosting generalization of robotic skills with cross-domain
-    datasets.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'Bridge data: Boosting generalization of robotic skills with cross-domain
-    datasets.'
-- kind: collection
-  label: OBELICS
-  alt_labels: []
-  broader: null
-  definition: 'OBELICS: An open web-scale filtered dataset of interleaved image-text
-    documents.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'OBELICS: An open web-scale filtered dataset of interleaved image-text documents.'
-- kind: collection
-  label: Visual instruction tuning dataset
-  alt_labels: []
-  broader: null
-  definition: Visual instruction tuning.
-  arxiv: '2406.09246'
-  page: 15
-  quote: Visual instruction tuning.
-- kind: collection
-  label: Improved visual instruction tuning dataset
-  alt_labels: []
-  broader: null
-  definition: Improved baselines with visual instruction tuning.
-  arxiv: '2406.09246'
-  page: 15
-  quote: Improved baselines with visual instruction tuning.
-- kind: collection
-  label: Prismatic vlms dataset
-  alt_labels: []
-  broader: null
-  definition: 'Prismatic vlms: Investigating the design space of visually-conditioned
-    language models.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'Prismatic vlms: Investigating the design space of visually-conditioned language
-    models.'
-- kind: collection
-  label: Gemma dataset
-  alt_labels: []
-  broader: null
-  definition: 'Gemma: Open models based on gemini research and technology.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'Gemma: Open models based on gemini research and technology.'
-- kind: collection
-  label: phi-1.5 dataset
-  alt_labels: []
-  broader: null
-  definition: 'Textbooks are all you need ii: phi-1.5 technical report.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'Textbooks are all you need ii: phi-1.5 technical report.'
-- kind: collection
-  label: Qwen dataset
-  alt_labels: []
-  broader: null
-  definition: Qwen technical report.
-  arxiv: '2406.09246'
-  page: 15
-  quote: Qwen technical report.
-- kind: collection
-  label: BLIP dataset
-  alt_labels: []
-  broader: null
-  definition: 'BLIP: Bootstrapping language-image pre-training for unified vision-language
-    understanding and generation.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'BLIP: Bootstrapping language-image pre-training for unified vision-language
-    understanding and generation.'
-- kind: collection
-  label: BLIP-2 dataset
-  alt_labels: []
-  broader: null
-  definition: 'BLIP-2: Bootstrapping language-image pre-training with frozen image
-    encoders and large language models.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'BLIP-2: Bootstrapping language-image pre-training with frozen image encoders
-    and large language models.'
-- kind: collection
-  label: InstructBLIP dataset
-  alt_labels: []
-  broader: null
-  definition: 'InstructBLIP: Towards general-purpose vision-language models with instruction
-    tuning.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'InstructBLIP: Towards general-purpose vision-language models with instruction
-    tuning.'
-- kind: collection
-  label: LXMERT dataset
-  alt_labels: []
-  broader: null
-  definition: 'LXMERT: Learning cross-modality encoder representations from transformers.'
-  arxiv: '2406.09246'
-  page: 15
-  quote: 'LXMERT: Learning cross-modality encoder representations from transformers.'
-- kind: benchmarks
-  label: BridgeData V2 sink environment evaluation
-  alt_labels: []
-  broader: benchmarks
-  definition: a sink environment used in the original BridgeData V2 dataset [6]
-  arxiv: '2406.09246'
-  page: 24
-  quote: We conduct our evaluations in a sink environment used in the original BridgeData
-    V2 dataset [6].
-- kind: benchmarks
-  label: BridgeData V2 evaluation suite
-  alt_labels: []
-  broader: null
-  definition: A set of evaluation tasks in a sink environment with specific initial
-    robot positions and distribution shifts.
-  arxiv: '2406.09246'
-  page: 25
-  quote: 'In our evaluations, we always initialize the robot’s end-effector to a fixed
-    location above the sink, rather than positioning it directly above the target
-    object (except for one task: “Put Eggplant into Pot (Easy Version)”).'
-- kind: tasks
-  label: move apple near can
-  alt_labels: []
-  broader: null
-  definition: grasp apple and move it next to a green can
-  arxiv: '2406.09246'
-  page: 27
-  quote: The robot is positioned in front of a platform with an apple and a green
-    soda can on top of it. The robot’s goal is to grasp the apple and move it next
-    to the green can.
-- kind: tasks
-  label: move bag near apple
-  alt_labels: []
-  broader: null
-  definition: grasp blue bag of chips and move it close to the apple
-  arxiv: '2406.09246'
-  page: 27
-  quote: The robot is positioned in front of a platform with a blue bag of chips and
-    an apple on top of it. The robot’s goal is to grasp the blue bag of chips and
-    move it close to the apple.
-- kind: tasks
-  label: place can upright
-  alt_labels: []
-  broader: null
-  definition: grasp a horizontal Coke can and orient it vertically
-  arxiv: '2406.09246'
-  page: 27
-  quote: The robot is positioned in front of a platform with a can of Coke on top
-    of it, and the can is oriented horizontally on its side. The robot’s goal is to
-    grasp the Coke can and orient it to be in a vertical position.
-- kind: tasks
-  label: move orange near bag
-  alt_labels: []
-  broader: null
-  definition: grasp orange and bring it next to a bag of chips
-  arxiv: '2406.09246'
-  page: 27
-  quote: The robot is positioned in front of a platform with a brown bag of chips
-    and an orange on top of it. A tablecloth with blue sky and white cloud patterns
-    covers the platform underneath the objects. The robot’s goal is to grasp the orange
-    and bring it next to the bag of chips.
-- kind: tasks
-  label: pick can
-  alt_labels: []
-  broader: null
-  definition: grasp and lift a can
-  arxiv: '2406.09246'
-  page: 28
-  quote: The robot is positioned in front of a platform with a can of Pepsi on top
-    of it. A tablecloth with bright yellow/brown patterns covers the platform underneath
-    the can. The robot’s goal is to grasp and lift the can.
-- kind: tasks
-  label: pick banana
-  alt_labels: []
-  broader: null
-  definition: grasp and lift a banana
-  arxiv: '2406.09246'
-  page: 28
-  quote: The robot is positioned in front of a platform with an apple, a can of Coke,
-    and a banana. The robot’s goal is to grasp and lift the banana.
-- kind: tasks
-  label: pick cup
-  alt_labels: []
-  broader: null
-  definition: grasp and lift a cup
-  arxiv: '2406.09246'
-  page: 28
-  quote: The robot is positioned in front of a platform with a banana, a can of Pepsi,
-    and a green cup. The robot’s goal is to grasp and lift the green cup.
-- kind: tasks
-  label: place apple on plate
-  alt_labels: []
-  broader: null
-  definition: grasp apple and move it onto the plate
-  arxiv: '2406.09246'
-  page: 28
-  quote: The robot is positioned in front of a platform with a plate and an apple.
-    The robot’s goal is to grasp the apple and move it onto the plate.
-- kind: tasks
-  label: place banana in pan
-  alt_labels: []
-  broader: null
-  definition: grasp banana and move it into the pan
-  arxiv: '2406.09246'
-  page: 28
-  quote: The robot is positioned in front of a platform with a pan and a banana. The
-    robot’s goal is to grasp the banana and move it into the pan.
-- kind: tasks
-  label: move can to photo
-  alt_labels: []
-  broader: null
-  definition: grasping a can and moving it to a photo of a celebrity
-  arxiv: '2406.09246'
-  page: 28
-  quote: The robot is positioned in front of a platform with a can of Coke and photos
-    of three different celebrities, including Taylor Swift. The robot’s goal is to
-    grasp the can and move it to the photo of Taylor Swift.
+  page: 10
+  quote: frozen vision freezes the vision encoder but fine-tunes all other weights;
 - kind: perturbations
-  label: object relation
+  label: Quantization precision
   alt_labels: []
   broader: null
-  definition: novel instruction describing an unseen object relation
+  definition: The precision used for model inference (e.g., bfloat16, int8, int4)
   arxiv: '2406.09246'
-  page: 28
-  quote: 'novel instruction describing an unseen object relation: training demonstrations
-    only cover moving the apple near the plate, rather than placing it on top of the
-    plate.'
-- kind: perturbations
-  label: semantic concepts
+  page: 10
+  quote: We follow best-practices from LLM serving by saving and loading OpenVLA in
+    bfloat16 precision for inference (our default approach), which cuts the memory
+    footprint in half, allowing us to serve OpenVLA on GPUs with only 16GB
+- kind: roles
+  label: training from scratch
   alt_labels: []
   broader: null
-  definition: photos from the Internet that do not appear in robot action data
+  definition: training a model from scratch on a target dataset
   arxiv: '2406.09246'
-  page: 27
-  quote: photos from the Internet that do not appear in robot action data
+  page: 9
+  quote: We evaluate the state-of-the-art Diffusion Policy trained from scratch on
+    seven Franka Emika Panda tasks (10–150 demonstrations each), as well as generalist
+    robot policies Octo and OpenVLA fine-tuned on the same data.
 - kind: benchmarks
-  label: Google robot evaluation suite
+  label: BridgeData V2
   alt_labels: []
   broader: null
-  definition: evaluation tasks for generalist robot policies on in-distribution and
-    OOD tasks using Google robots
+  definition: the 5Hz non-blocking controller used in the BridgeData V2 tasks.
   arxiv: '2406.09246'
-  page: 27
-  quote: We evaluate every generalist robot policy on in-distribution tasks and out-of-distribution
-    (OOD) generalization tasks.
+  page: 11
+  quote: the 5Hz non-blocking controller used in the BridgeData V2 tasks.
 - kind: benchmarks
   label: BridgeData V2 WidowX evaluation
   alt_labels: []
   broader: null
-  definition: An evaluation suite using a subset of BridgeData V2 tasks on a WidowX
-    robot.
+  definition: BridgeData V2 WidowX robot evaluation tasks.
   arxiv: '2406.09246'
-  page: 34
-  quote: 'Table 9: BridgeData V2 WidowX ablation experiment results.'
-- kind: tasks
-  label: Average
+  page: 22
+  quote: BridgeData V2 WidowX robot evaluation tasks.
+- kind: perturbations
+  label: unseen object
   alt_labels: []
   broader: null
-  definition: average success rate across the four task suites of LIBERO
+  definition: replacing a known object with an unseen one in a task
   arxiv: '2406.09246'
-  page: 37
-  quote: We report the success rate (SR) and standard error of each method for the
-    four task suites in the LIBERO benchmark, averaged over three random seeds with
-    500 trials each.
-- kind: tasks
-  label: LIBERO-Spatial
+  page: 31
+  quote: An eggplant (unseen object) replaces the carrot.
+- kind: perturbations
+  label: unseen tablecloth
   alt_labels: []
   broader: null
-  definition: a task suite in the LIBERO benchmark
+  definition: covering the tabletop with an unseen tablecloth
   arxiv: '2406.09246'
-  page: 37
-  quote: We report the success rate (SR) and standard error of each method for the
-    four task suites in the LIBERO benchmark, averaged over three random seeds with
-    500 trials each.
-- kind: tasks
-  label: LIBERO-Object
+  page: 31
+  quote: An unseen brown tablecloth covers the tabletop.
+- kind: perturbations
+  label: unseen objects set
   alt_labels: []
   broader: null
-  definition: a task suite in the LIBERO benchmark
+  definition: using a set of unseen objects instead of seen ones
   arxiv: '2406.09246'
-  page: 37
-  quote: We report the success rate (SR) and standard error of each method for the
-    four task suites in the LIBERO benchmark, averaged over three random seeds with
-    500 trials each.
-- kind: tasks
-  label: LIBERO-Goal
+  page: 31
+  quote: A set of three unseen objects are placed on the table.
+- kind: perturbations
+  label: unseen distractor objects
   alt_labels: []
   broader: null
-  definition: a task suite in the LIBERO benchmark
+  definition: adding unseen distractor objects to the scene
   arxiv: '2406.09246'
-  page: 37
-  quote: We report the success rate (SR) and standard error of each method for the
-    four task suites in the LIBERO benchmark, averaged over three random seeds with
-    500 trials each.
-- kind: tasks
-  label: LIBERO-Long
+  page: 31
+  quote: Two unseen distractor objects (red plastic cup and brown box) are positioned
+    behind the set of three seen objects.
+- kind: perturbations
+  label: unseen positions and orientation
   alt_labels: []
   broader: null
-  definition: a task suite in the LIBERO benchmark
+  definition: placing objects upside-down and at unseen positions
   arxiv: '2406.09246'
-  page: 37
-  quote: We report the success rate (SR) and standard error of each method for the
-    four task suites in the LIBERO benchmark, averaged over three random seeds with
-    500 trials each.
+  page: 31
+  quote: The three objects on the table are placed upside-down and at unseen positions.
+- kind: perturbations
+  label: distractor objects
+  alt_labels: []
+  broader: null
+  definition: adding distractor objects to the scene in Franka-DROID
+  arxiv: '2406.09246'
+  page: 31
+  quote: out-of-distribution (OOD) conditions in which distractor objects are also
+    present in the scene on the table (Fig. 11, right).
+- kind: benchmarks
+  label: BridgeData V2 WidowX evaluation suite
+  alt_labels: []
+  broader: null
+  definition: a subset of 8 representative tasks from the BridgeData V2 WidowX robot
+    evaluation suite
+  arxiv: '2406.09246'
+  page: 33
+  quote: We evaluate OpenVLA and OpenVLA-Bridge on a subset of 8 representative tasks
+    from the BridgeData V2 WidowX robot evaluation suite discussed in Appendix B.1.1.
