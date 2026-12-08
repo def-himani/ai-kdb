@@ -1,3 +1,35 @@
-# Tue Dec  8 14:57:06 EST 2026  branch setup-architecture-and-starter  commit bff33dc
+# Tue Dec  8 15:20:27 EST 2026  branch setup-architecture-and-starter  commit ca86912
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 1-2 of 37
+  pages 3-4 of 37
+  pages 5-6 of 37
+  pages 7-8 of 37
+  pages 9-10 of 37
+  pages 11-12 of 37
+  pages 13-14 of 37
+  pages 15-16 of 37
+  pages 17-18 of 37
+  pages 19-20 of 37
+  pages 21-22 of 37
+  pages 23-24 of 37
+  pages 25-26 of 37
+  pages 27-28 of 37
+  pages 29-30 of 37
+  pages 31-32 of 37
+  pages 33-34 of 37
+  pages 35-36 of 37
+  pages 37-37 of 37
+317 facts, 171 rows written, 6 dropped
+dropped datasets/Open-X Embodiment: no collection term
+dropped trained_on OpenVLA/Open-X Embodiment: unknown dataset or role
+dropped trained_on OpenVLA/OpenX-Embodiment: unknown dataset or role
+dropped trained_on OpenVLA/Prismatic-7B: unknown dataset or role
+dropped trained_on OpenVLA/Open X-Embodiment: unknown dataset or role
+dropped result OpenVLA/8-bit quantization/rollout performance: missing condition term, value or model
+[exit 0]
+$ uv run okf-validate kdb
+okf-validate: 0 errors, 0 warnings
+[exit 0]
+$ uv run okf-ground kdb
+okf-ground: 0 errors, 0 warnings
+[exit 0]
