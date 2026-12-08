@@ -23,10 +23,9 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
             for f in ontology-specs/*.yaml; do [ -f "$f" ] && run uv run okf-seed kdb --spec "$f"; done
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
-    reset)  # back to the clean kDB right after setup: deletes the lake and every row in it
+    reset)  # start the kDB over from the papers: deletes the lake, every row, every highlight and page
             rm -rf lake proposals ontology-specs
-            git rm -rq --cached kdb >/dev/null; rm -rf kdb
-            git checkout "$(git log --format=%h --grep='^Run setup' -1)" -- kdb
+            find kdb -mindepth 1 -maxdepth 1 ! -name papers -exec rm -rf {} +
             run uv run kdb lake init --team def-himani
             run uv run okf-seed kdb
             run uv run okf-validate kdb
