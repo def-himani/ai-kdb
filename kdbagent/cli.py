@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     i = sub.add_parser("ingest", help="add one paper to the lake")
     i.add_argument("pdf", type=Path)
     i.add_argument("--origin", help="where the PDF came from; default: its arXiv page")
+    i.add_argument("--final", action="store_true", help="allow the paper to ingest last (Submission 2 only)")
     a = sub.add_parser("ask", help="answer a question from the lake")
     a.add_argument("question")
     a.add_argument("--show", action="store_true", help="show each cited region with its highlight")
@@ -73,6 +74,9 @@ def main(argv: list[str] | None = None) -> int:
     except AgentRunError as e:  # the model gave up, ran out of retries or hit a usage limit
         print(f"kdb {name}: the model run failed: {e}", file=sys.stderr)
         return 1
+    except ValueError as e:
+        print(f"kdb {name}: {e}", file=sys.stderr)
+        return 1
     except (KL.LakeError, ExportError, Failed, config.ConfigError, guard.PromptTooLong, duckdb.Error) as e:
         print(f"kdb {name}: {e}", file=sys.stderr)
         return 1
@@ -84,10 +88,12 @@ def _ingest(toml: Path, root: Path, args) -> int:
     agent = ingest.make_agent(config.model_from(cfg), root, config.settings_from(cfg))
     ctx = KL.open_context(toml, root, model=cfg.model)
     try:
-        done = ingest.ingest(ctx, args.pdf, agent, cfg.context, origin=args.origin)
+        done = ingest.ingest(ctx, args.pdf, agent, cfg.context, origin=args.origin, allow_last=args.final)
     finally:
         ctx.lake.close()
-    print(f"{len(done.facts)} facts, {len(done.rows)} rows written")
+    print(f"{len(done.facts)} facts, {len(done.rows)} rows written, {len(done.dropped)} dropped")
+    for line in done.dropped:
+        print(f"dropped {line}")
     for problem in done.checked.errors + done.checked.warnings:
         print(f"{problem.level} {problem.rule} {problem.path}: {problem.message}")
     return 1 if done.checked.errors else 0

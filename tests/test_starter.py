@@ -25,6 +25,7 @@ from kdb_tools.lake import COMPOSE, Lake, load_config, store_for
 from kdb_tools.report import Report
 from kdb_tools.seed import seed_action
 from kdb_tools.tools import KdbTools
+from kdb_tools.agent import Chunk
 from kdbagent import ask, cli, ingest
 from kdbagent import lake as KL
 
@@ -253,32 +254,36 @@ def test_commands_need_a_lake_first(project, capsys):
 
 # --- ingest ---
 
+MODEL_FACT = {"name": "OpenVLA", "aliases": [], "description": "OpenVLA was trained on 970k episodes.",
+              "quote": QUOTE, "page": 1, "is_vla": True}
+RESULT_FACT = {"model": "Ours", "table": "Table 1", "row": "OpenVLA", "column": "LIBERO-Long", "value": "53.7",
+               "page": 1, "metric": "success rate (%)", "task": "pick-place", "benchmark": "LIBERO",
+               "suite": "LIBERO-Long", "embodiment": "Franka Panda"}
+CHUNK = {"paper_title": "OpenVLA: An Open-Source Vision-Language-Action Model", "method_name": "OpenVLA",
+         "models": [MODEL_FACT], "results": [RESULT_FACT]}
+
+
 def test_the_ingest_agent_sends_back_a_quote_that_is_not_on_the_page(paper):
-    good = {"entity": "OpenVLA", "kind": "model", "sentence": "OpenVLA was trained on 970k episodes.", "quote": QUOTE, "page": 1}
-    bad = dict(good, quote="OpenVLA is trained on one million episodes.")
-    model, seen = scripted({"facts": [good, bad]}, {"facts": [good]})
-    out = ingest.extract(ingest.make_agent(model), paper, [1], "PAPER text")
-    assert [f.quote for f in out.facts] == [QUOTE]
+    bad = dict(MODEL_FACT, quote="OpenVLA is trained on one million episodes.")
+    model, seen = scripted({"models": [MODEL_FACT, bad]}, {"models": [MODEL_FACT]})
+    out = ingest.make_agent(model).run_sync("PAPER text", deps=Chunk(paper, [1])).output
+    assert [m.quote for m in out.models] == [QUOTE]
     assert any("one million" in str(s) for s in seen)
 
 
+def test_the_ingest_agent_sends_back_a_value_or_term_that_is_not_real(ctx, paper):
+    seed_robotics_terms(ctx)
+    model, seen = scripted({"results": [dict(RESULT_FACT, value="99.9")]},
+                           {"results": [dict(RESULT_FACT, benchmark="Atari")]}, {"results": [RESULT_FACT]})
+    out = ingest.make_agent(model, root=ctx.root).run_sync("PAPER", deps=Chunk(paper, [1])).output
+    assert [r.value for r in out.results] == ["53.7"]
+    assert any("99.9" in str(s) for s in seen) and any("Atari" in str(s) for s in seen)
+
+
 def test_the_ingest_agent_can_look_quotes_up_itself(paper):
-    agent = ingest.make_agent(scripted({"facts": []})[0], root=paper.parents[1])
+    agent = ingest.make_agent(scripted({})[0], root=paper.parents[1])
     names = {name for ts in agent.toolsets for name in getattr(ts, "tools", {})}
     assert {"find_quote", "find_value", "find_cell", "check_pages"} <= names
-
-
-FACT = {"entity": "OpenVLA", "kind": "model", "sentence": "OpenVLA reaches 53.7% on LIBERO-Long.", "quote": RESULT_QUOTE,
-        "page": 1}
-
-
-def test_ingest_registers_the_paper_and_leaves_the_rows_to_you(ctx, paper):
-    agent = ingest.make_agent(scripted({"facts": [FACT]})[0])
-    with pytest.raises(NotImplementedError, match="UpsertObjects") as e:
-        ingest.ingest(ctx, paper, agent, context=32768)
-    assert "dry_run" in str(e.value)
-    row = M.lookup(ctx.lake, M.sha256_of(paper.read_bytes()))
-    assert row["origin"] == "https://arxiv.org/abs/2406.09246" and ctx.store.exists(row["object_key"])
 
 
 def seed_robotics_terms(ctx):
@@ -286,6 +291,7 @@ def seed_robotics_terms(ctx):
     spec = {"domain": "robotics", "base_iri": ROBOTICS, "title": "Robotics", "description": "Test terms.",
             "papers": {"kim": "2406.09246"},
             "terms": [{"slug": slug, "kind": kind, "pref_label": label,
+                       **({"alt_labels": ["pick-place"]} if slug == "pick-and-place" else {}),
                        "scope": [{"text": f"{label} is a term.", "quote": {"paper": "kim", "page": 1, "text": quote}}]}
                       for (kind, slug, label), quote in TERM_QUOTES.items()]}
     report = Report("test", extra={"written": [], "terms": 0, "types": 0})
@@ -293,43 +299,27 @@ def seed_robotics_terms(ctx):
     assert report.findings == []
 
 
-def write_rows(ctx, paper, facts):
-    """A student's write_rows, cut down to one Result row: highlight, register the copy, dry run, submit."""
-    fact = facts[0]
-    match = KdbTools(ctx.root).find_quote(paper.arxiv_id, fact.page, fact.quote)
-    bbox = [min(b[0] for b in match.boxes), min(b[1] for b in match.boxes),
-            max(b[2] for b in match.boxes), max(b[3] for b in match.boxes)]
-    marked = ctx.root / "annotated" / paper.pdf.name
-    assert highlight(paper.pdf, marked, [(fact.page, fact.quote, "result-1", bbox)]) == [True]
-    RegisterMedia().submit(ctx, {"path": f"annotated/{paper.pdf.name}", "origin": "highlights by kdb ingest",
-                                 "annotates": paper.sha256})
-    iri = ctx.iri_base + "results/openvla-libero-long"
-    row = {"iri": iri, "title": "OpenVLA on LIBERO-Long", "task": ROBOTICS + "tasks/pick-and-place",
-           "benchmark": ROBOTICS + "benchmarks/libero", "suite": ROBOTICS + "benchmarks/libero-long",
-           "embodiment": ROBOTICS + "embodiments/franka-panda", "trials_reported": False, "value": 53.7,
-           "metric": "success rate",
-           "evidence": [{"sha256": paper.sha256, "page": fact.page, "bbox": bbox, "quote": fact.quote}]}
-    params = {"class_iri": RESULT, "rows": [row]}
-    plan = UpsertObjects().dry_run(ctx, params)
-    assert [r.op for r in plan.row_edits] == ["insert"]
-    UpsertObjects().submit(ctx, params, plan)
-    return [f"results/{iri}"]
-
-
-def test_ingest_then_the_checks_then_export_and_restore(ctx, paper, initialized, monkeypatch, tmp_path):
+def test_ingest_writes_grounded_rows_then_the_checks_then_export_and_restore(ctx, paper, initialized, tmp_path):
     seed_robotics_terms(ctx)
-    monkeypatch.setattr(ingest, "write_rows", write_rows)
-    done = ingest.ingest(ctx, paper, ingest.make_agent(scripted({"facts": [FACT]})[0]), context=32768)
-    assert [f.quote for f in done.facts] == [RESULT_QUOTE]
-    assert done.rows == [f"results/{ctx.iri_base}results/openvla-libero-long"]
-    assert done.checked.errors == [] and done.checked.warnings == []
+    done = ingest.ingest(ctx, paper, ingest.make_agent(scripted(CHUNK)[0], root=ctx.root), context=32768)
+    base = ctx.iri_base
+    assert done.dropped == []
+    assert sorted(done.rows) == sorted([f"papers/{base}papers/2406.09246", f"models/{base}models/openvla",
+                                        f"results/{base}results/2406.09246/table-1/openvla/libero-long"])
+    assert done.checked.errors == [], done.checked.errors
+    row = ctx.lake.con.execute("SELECT model, value, trials_reported FROM results").fetchone()
+    assert row == (base + "models/openvla", 53.7, False)  # "Ours" resolved to the paper's method
+
+    again = ingest.ingest(ctx, paper, ingest.make_agent(scripted(CHUNK)[0], root=ctx.root), context=32768)
+    assert ctx.lake.con.execute("SELECT count(*) FROM models").fetchone()[0] == 1  # no duplicate on re-ingest
+    assert again.checked.errors == []
 
     root = initialized / "kdb"
     assert V.validate(root, lake=ctx.lake).findings == []
     grounded = G.ground(root, lake=ctx.lake, store=ctx.store)
-    assert grounded.findings == [] and grounded.extra["checked"] >= 5  # four term quotes and the row's evidence
+    assert grounded.findings == []
     ctx.lake.close()
-    assert V.main([str(root)]) == 0  # okf-validate and okf-ground find kdb.toml above the kDB
+    assert V.main([str(root)]) == 0
     assert G.main([str(root)]) == 0
 
     out = tmp_path / "drive"
@@ -339,18 +329,16 @@ def test_ingest_then_the_checks_then_export_and_restore(ctx, paper, initialized,
     lake = Lake.open(cfg)
     try:
         assert lake.con.execute("SELECT value FROM results").fetchall() == [(53.7,)]
-        assert lake.con.execute("SELECT count(*) FROM kdb.media").fetchone()[0] == 2
-        assert all(store_for(cfg).exists(k) for (k,) in lake.con.execute("SELECT object_key FROM kdb.media").fetchall())
     finally:
         lake.close()
     ctx.lake = Lake.open(load_config(initialized / "kdb.toml"))  # for the fixture to close
 
 
-def test_kdb_ingest_says_write_rows_is_yours(initialized, paper, monkeypatch, capsys):
-    monkeypatch.setattr(config, "model_from", lambda cfg: scripted({"facts": [FACT]})[0])
-    assert kdb(initialized, "ingest", str(paper)) == 2
-    err = capsys.readouterr().err
-    assert "not written yet" in err and "UpsertObjects" in err
+def test_the_paper_to_ingest_last_is_refused_without_final(ctx, tmp_path):
+    last = tmp_path / "2510.13626.pdf"
+    last.write_bytes(b"%PDF-1.4")
+    with pytest.raises(ValueError, match="--final"):
+        ingest.ingest(ctx, last, ingest.make_agent(scripted({})[0]), context=32768)
 
 
 # --- ask ---

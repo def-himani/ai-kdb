@@ -1,46 +1,141 @@
-"""ingest <pdf>: read one paper and add what it says to your lake.
+"""ingest <pdf>: read one paper and add what it says to the lake.
 
-What the starter does: it registers the PDF in the lake's media table with the RegisterMedia
-action, so every row can cite it by its sha256. Then it reads the paper a few pages at a time with
-the extraction agent from kdb-tools, whose output is your typed facts. Every fact is a
-kdb_tools.agent.Quote, so the agent sends back any quote that is not on the page it names. Last,
-it checks the rows you wrote with okf-validate and okf-ground.
-
-What is yours: better instructions, how pages are chunked, table cells, ontology terms, aliases,
-contested claims, and write_rows, which turns the facts into rows of the VLA tables.
+1. Register the PDF with RegisterMedia, so every row can cite it by its sha256.
+2. Read it with reader.py, column by column, so side-by-side tables are not merged.
+3. Send it to the ingest agent a few pages at a time. Each prompt carries the ontology labels, the
+   entities the lake already has, and a short memo of the paper so far (the name of the paper's own
+   method, which "Ours" means). Every prompt is measured with kdb_tools.guard before it is sent.
+4. The agent returns typed facts. Its validators send back every quote that is not on its page,
+   every table value that is not on its page, and every condition label that is not an ontology term.
+5. rows.write_rows, plain code with no model, merges the facts into rows, highlights the evidence,
+   registers the annotated copy and writes the rows with UpsertObjects.
+6. okf-validate and okf-ground run on the rows just written.
 """
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal
 
+import pdfplumber
 from kdb_tools import guard
 from kdb_tools.actions import Context
 from kdb_tools.actions.objects import RegisterMedia
-from kdb_tools.agent import Chunk, Quote, extraction_agent, pdf_chunks
+from kdb_tools.agent import Chunk, Quote, extraction_agent
+from kdb_tools.locate import find_quote
 from kdb_tools.media import sha256_of
 from kdb_tools.tools import Checked, KdbTools
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent
+from pydantic_ai import Agent, ModelRetry, RunContext
+
+from . import reader
+from .terms import Terms
+
+INGEST_LAST = "2510.13626"  # LIBERO-Plus: no row may cite it before Submission 2
+
+# The arXiv version of each library paper, as the project page links it.
+VERSIONS = {
+    "2112.03227": "v4", "2212.06817": "v2", "2304.13705": "v1", "2308.12952": "v3", "2303.04137": "v5",
+    "2306.03310": "v2", "2310.08864": "v9", "2307.15818": "v1", "2411.19650": "v1", "2403.12945": "v2",
+    "2405.12213": "v2", "2406.09246": "v3", "2410.07864": "v2", "2412.14058": "v4", "2405.05941": "v1",
+    "2409.12514": "v5", "2412.10345": "v3", "2410.24164": "v4", "2503.22020": "v1", "2503.19757": "v2",
+    "2501.09747": "v1", "2503.14734": "v2", "2504.19854": "v1", "2502.19645": "v2", "2505.19789": "v4",
+    "2509.09674": "v1", "2506.01844": "v1", "2501.15830": "v5", "2505.06111": "v3", "2504.16054": "v1",
+    "2510.13626": "v3",
+}
 
 
-class Fact(Quote):
-    entity: str = Field(description="the model, dataset or benchmark the sentence is about, named as the paper names it")
-    kind: Literal["model", "dataset", "benchmark"]
-    sentence: str = Field(description="one sentence in your own words that the quote supports")
+# --- what the agent returns ---
+
+class ModelFact(Quote):
+    name: str = Field(description="the model's name as the paper writes it; never 'Ours': use the method's name")
+    aliases: list[str] = Field(default_factory=list, description="other names the paper uses for this model")
+    description: str = Field(description="one sentence in your own words that the quote supports")
+    is_vla: bool = Field(default=False, description="true if the paper presents it as a vision-language-action model")
+
+
+class DatasetFact(Quote):
+    name: str = Field(description="the dataset's name as the paper writes it")
+    aliases: list[str] = Field(default_factory=list)
+    description: str = Field(description="one sentence in your own words that the quote supports")
+    collection: list[str] = Field(description="how the data was collected, as labels from the 'collection' terms")
+    embodiments: list[str] = Field(default_factory=list, description="robots, as labels from the 'embodiments' terms")
+    tasks: list[str] = Field(default_factory=list, description="tasks, as labels from the 'tasks' terms")
+
+
+class TrainedOnFact(Quote):
+    model: str = Field(description="the model's name")
+    dataset: str = Field(description="the dataset's name")
+    role: str = Field(description="what the model used the dataset for, as a label from the 'roles' terms")
+
+
+class ResultFact(BaseModel):
+    model: str = Field(description="the model the number belongs to; resolve 'Ours' to the method's name")
+    table: str = Field(description="the table's label, such as 'Table 1'")
+    row: str = Field(description="the row label of the cell, as printed")
+    column: str = Field(description="the column header of the cell, as printed")
+    value: str = Field(description="the number exactly as printed in the cell, such as 94.5")
+    page: int = Field(description="the page the table is on, counted from 1")
+    metric: str = Field(description="what the number measures, such as 'success rate (%)'")
+    task: str = Field(description="label from the 'tasks' terms")
+    benchmark: str = Field(description="label from the 'benchmarks' terms, such as LIBERO, SIMPLER, CALVIN")
+    suite: str | None = Field(default=None, description="label of the suite term, such as LIBERO-Long; omit if none")
+    embodiment: str = Field(description="label from the 'embodiments' terms")
+    perturbation: str | None = Field(default=None, description="label from the 'perturbations' terms, if any")
+    trials: int | None = Field(default=None, description="number of trials behind the number, only if stated")
+    trials_quote: Quote | None = Field(default=None, description="the sentence that states the number of trials")
 
 
 class ChunkFacts(BaseModel):
-    facts: list[Fact] = Field(default_factory=list)
+    paper_title: str | None = Field(default=None, description="the paper's full title, if it is on these pages")
+    method_name: str | None = Field(default=None, description="the name of the model this paper presents, if seen")
+    models: list[ModelFact] = Field(default_factory=list)
+    datasets: list[DatasetFact] = Field(default_factory=list)
+    trained_on: list[TrainedOnFact] = Field(default_factory=list)
+    results: list[ResultFact] = Field(default_factory=list)
 
 
-INSTRUCTIONS = (
-    "You read pages of a research paper about vision-language-action robot models and return facts about the "
-    "models, datasets and benchmarks it describes. Every quote must be one sentence copied word for word from the "
-    "page you name."
-)  # yours to improve
+@dataclass
+class Facts:
+    """Everything the agent found in one paper."""
+    paper_title: str | None = None
+    method_name: str | None = None
+    models: list[ModelFact] = field(default_factory=list)
+    datasets: list[DatasetFact] = field(default_factory=list)
+    trained_on: list[TrainedOnFact] = field(default_factory=list)
+    results: list[ResultFact] = field(default_factory=list)
+
+    def add(self, c: ChunkFacts) -> None:
+        self.paper_title = self.paper_title or c.paper_title
+        self.method_name = self.method_name or c.method_name
+        self.models += c.models
+        self.datasets += c.datasets
+        self.trained_on += c.trained_on
+        self.results += c.results
+
+    def __len__(self) -> int:
+        return len(self.models) + len(self.datasets) + len(self.trained_on) + len(self.results)
+
+
+INSTRUCTIONS = """\
+You read pages of a research paper about vision-language-action (VLA) robot models and return typed facts.
+
+Rules:
+- Every quote is ONE sentence copied word for word from the page you name, from one column only.
+- models: each model the pages describe or evaluate, with a quote that says what it is. If the paper calls
+  its own method "Ours", "Our model" or "Ours (best)", use the method's real name, and set method_name.
+- datasets: each training dataset with how it was collected (collection labels from the term list).
+- trained_on: each sentence saying a model was trained, pretrained or fine-tuned on a dataset.
+- results: one entry per numeric cell of a results table. Copy the value exactly as printed. Give its table,
+  row label and column header as printed, and the conditions (task, benchmark, suite, embodiment,
+  perturbation) as labels from the term list. Give trials only when the paper states the number, with the
+  sentence that states it as trials_quote. Skip results whose benchmark or embodiment is not in the term list.
+- Text between "--- right column ---" and the next full-width line is the right column of the page.
+  Tables that sit side by side are separate tables.
+- Use only labels from the term list for task, benchmark, suite, embodiment, perturbation, collection, role.
+- Return empty lists when the pages hold nothing of a kind. Never invent a fact.
+"""
 
 
 @dataclass
@@ -58,19 +153,45 @@ class Paper:
 @dataclass
 class Ingested:
     paper: Paper
-    facts: list[Fact]
+    facts: Facts
     rows: list[str]  # what write_rows wrote, each as <table>/<iri>
-    checked: Checked = field(default_factory=Checked)  # okf-validate and okf-ground on those rows only
+    checked: Checked = field(default_factory=Checked)
+    dropped: list[str] = field(default_factory=list)  # what write_rows left out, and why
 
 
 def make_agent(model, root: Path | None = None, settings: dict | None = None) -> Agent[Chunk, ChunkFacts]:
-    """The chunk agent. Given the kDB root, it can also call find_quote, find_value, find_cell and check_pages
-    from kdb-tools, so it can look a quote up before it answers instead of being sent back."""
-    return extraction_agent(model, ChunkFacts, INSTRUCTIONS, root=root, settings=settings)
+    agent = extraction_agent(model, ChunkFacts, INSTRUCTIONS, root=root, settings=settings, retries=3)
+    terms = Terms.load(root) if root is not None else None
 
+    @agent.output_validator
+    def values_and_terms_are_real(ctx: RunContext[Chunk], out: ChunkFacts) -> ChunkFacts:
+        problems = []
+        with pdfplumber.open(ctx.deps.document) as doc:
+            for r in out.results:
+                if r.page not in ctx.deps.pages:
+                    problems.append(f"result {r.model}/{r.column}: page {r.page} is not one of {ctx.deps.pages}")
+                elif not find_quote(doc.pages[r.page - 1], r.value):
+                    problems.append(f"result {r.model}/{r.column}: the value {r.value!r} is not on page {r.page}")
+        if terms is not None and terms.terms:
+            def need(label, kinds, what):
+                if label and not terms.resolve(label, *kinds):
+                    problems.append(f"{what}: {label!r} is not a label of a {'/'.join(kinds)} term")
+            for r in out.results:
+                need(r.task, ["tasks"], "task")
+                need(r.benchmark, ["benchmarks"], "benchmark")
+                need(r.suite, ["benchmarks"], "suite")
+                need(r.embodiment, ["embodiments"], "embodiment")
+                need(r.perturbation, ["perturbations"], "perturbation")
+            for d in out.datasets:
+                for c in d.collection:
+                    need(c, ["collection"], f"dataset {d.name} collection")
+            for t in out.trained_on:
+                need(t.role, ["roles"], f"trained_on {t.model}/{t.dataset} role")
+        if problems:
+            raise ModelRetry("Fix or drop these and return everything again:\n" + "\n".join(problems[:30]))
+        return out
 
-def extract(agent: Agent[Chunk, ChunkFacts], pdf: Path, pages: list[int], prompt: str) -> ChunkFacts:
-    return agent.run_sync(prompt, deps=Chunk(pdf, pages)).output
+    return agent
 
 
 def register(ctx: Context, pdf: Path, origin: str | None = None) -> Paper:
@@ -80,29 +201,53 @@ def register(ctx: Context, pdf: Path, origin: str | None = None) -> Paper:
     return Paper(pdf, sha256_of(pdf.read_bytes()))
 
 
-def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: int, pages_per_chunk: int = 3,
-           origin: str | None = None) -> Ingested:
+def known_entities(ctx: Context, limit: int = 200) -> list[str]:
+    names = []
+    for table in ("models", "datasets"):
+        try:
+            for title, aliases in ctx.lake.con.execute(f"SELECT title, aliases FROM {table}").fetchall():
+                names.append(title + (f" ({', '.join(aliases)})" if aliases else ""))
+        except Exception:  # the table is empty or not bound yet
+            pass
+    return names[:limit]
+
+
+def build_prompt(root: Path | None, memo: Facts, entities: list[str], page_prompt: str) -> str:
+    terms = Terms.load(root).menu() if root is not None else ""
+    parts = [f"Ontology term labels you may use:\n{terms}" if terms else "",
+             f"Entities already in the kDB (reuse these names): {'; '.join(entities)}" if entities else "",
+             f"So far in this paper: method_name={memo.method_name!r}, models seen: "
+             f"{', '.join(sorted({m.name for m in memo.models})) or 'none'}",
+             page_prompt]
+    return "\n\n".join(p for p in parts if p)
+
+
+def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: int, pages_per_chunk: int = 2,
+           origin: str | None = None, allow_last: bool = False) -> Ingested:
+    from . import rows as R
+
+    if Path(pdf).stem == INGEST_LAST and not allow_last:
+        raise ValueError(f"{INGEST_LAST} is the paper to ingest last; pass --final for Submission 2")
     paper = register(ctx, pdf, origin)
-    facts: list[Fact] = []
-    for chunk, prompt in pdf_chunks(paper.pdf, pages_per_chunk):
-        guard.check(prompt, context)
-        facts += extract(agent, paper.pdf, chunk.pages, prompt).facts
-    rows = write_rows(ctx, paper, facts)
-    return Ingested(paper, facts, rows, check(ctx, rows))
+    texts = reader.page_texts(paper.pdf)
+    entities = known_entities(ctx)
+    facts = Facts()
+    for pages in reader.chunks(texts, pages_per_chunk):
+        prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, pages))
+        try:
+            guard.check(prompt, int(context * 0.6))  # room for the instructions, tool calls and the answer
+            groups = [pages]
+        except guard.PromptTooLong:
+            groups = [[p] for p in pages]  # one page at a time instead
+        for group in groups:
+            prompt = build_prompt(ctx.root, facts, entities, reader.prompt_for(texts, group))
+            guard.check(prompt, context)
+            print(f"  pages {group[0]}-{group[-1]} of {len(texts)}", file=sys.stderr, flush=True)
+            facts.add(agent.run_sync(prompt, deps=Chunk(paper.pdf, group)).output)
+    written, dropped = R.write_rows(ctx, paper, facts)
+    return Ingested(paper, facts, written, check(ctx, written), dropped)
 
 
 def check(ctx: Context, rows: list[str]) -> Checked:
-    """okf-validate and okf-ground on these rows only, so an error an earlier ingest left does not fail this one.
-
-    Name each row <table>/<iri>: that is the path of every finding on it."""
+    """okf-validate and okf-ground on these rows only, so an error an earlier ingest left does not fail this one."""
     return KdbTools(ctx.root, ctx=ctx).check_pages(rows) if rows else Checked()
-
-
-def write_rows(ctx: Context, paper: Paper, facts: list[Fact]) -> list[str]:
-    raise NotImplementedError(
-        "write_rows is yours: turn the facts into rows of the VLA tables (papers, models, datasets, trained_on, "
-        "results) with the UpsertObjects action. Call UpsertObjects().dry_run(ctx, params) first to see the rows "
-        "it would write and what it refuses, then UpsertObjects().submit(ctx, params, plan). Cite evidence as "
-        "MediaRefs to paper.sha256 with bboxes from kdb_tools.locate.find_quote, highlight each quote with "
-        "kdb_tools.annotate.highlight, and register the highlighted copy with RegisterMedia (annotates=paper.sha256). "
-        "Return the rows you wrote, each as <table>/<iri>")
