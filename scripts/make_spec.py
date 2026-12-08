@@ -33,8 +33,55 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower().replace("π", "pi")).strip("-")
 
 
+def entity_names() -> set[str]:
+    """Normalized names of every model and dataset row: a proposed term with one of these names is a mistake
+    (a model proposed as a robot, a dataset proposed as a collection method)."""
+    try:
+        from kdb_tools.lake import Lake, load_config
+        lake = Lake.open(load_config(ROOT / "kdb.toml"))
+    except Exception:
+        return set()
+    try:
+        out = set()
+        for table in ("models", "datasets"):
+            for title, aliases in lake.con.execute(f"SELECT title, aliases FROM {table}").fetchall():
+                out |= {norm(n) for n in [title, *(aliases or [])]}
+        return out
+    finally:
+        lake.close()
+
+
+GENERIC = re.compile(r"\b(evaluations?|suites?|tasks?|benchmarks?|setups?|environments?|robot)\b", re.I)
+
+
+def family_key(label: str) -> str:
+    """'BridgeData V2 evaluation', '... WidowX evaluation suite': one benchmark, so one term."""
+    return norm(GENERIC.sub("", label)) or norm(label)
+
+
+def plausible(p: dict, entities: set[str]) -> bool:
+    label = p["label"]
+    key = norm(label)
+    if key in {"na", "none", "unknown", "other", "average", "mean", "total", ""} or len(label) > 60:
+        return False
+    if key in entities or key.removesuffix("dataset") in entities:
+        return False
+    if p["kind"] == "roles":  # the seed roles (pretraining, fine-tuning, co-training...) cover how data is used
+        return False
+    if re.search(r"quantiz|precision|fine-?tun|lora|from scratch", label, re.I):
+        return False  # model settings and training methods are not conditions
+    if p["kind"] == "collection" and re.search(r"dataset|data\b|corpus|generali[sz]ation", label, re.I):
+        return False  # a collection term is a method of gathering data, not a dataset
+    if p["kind"] == "embodiments" and re.search(r"\b(llm|vlm|llama|gpt|transformer|model|dataset)\b", label, re.I):
+        return False
+    if p["kind"] == "tasks" and re.search(r"libero|simpler|calvin|suite|benchmark", label, re.I):
+        return False
+    return True
+
+
 def main() -> int:
     terms = Terms.load(ROOT / "kdb")
+    entities = entity_names()
     proposals = [p for f in sorted((ROOT / "proposals").glob("*.yaml")) for p in yaml.safe_load(f.read_text()) or []]
     (ROOT / "ontology-specs").mkdir(exist_ok=True)
     for parent, (kinds, family) in SPECS.items():
@@ -46,8 +93,14 @@ def main() -> int:
             "base_iri": f"https://kdb.aegean.ai/vla/{TEAM}/{parent}/", "extends": [parent], "papers": {}, "terms": []}
         taken = {norm(t["pref_label"]) for t in spec["terms"]} | {norm(a) for t in spec["terms"] for a in t.get("alt_labels", [])}
         added = 0
+        families = {family_key(t["pref_label"]): t for t in spec["terms"]}
         for p in proposals:
-            if norm(p["label"]) in {"na", "none", "unknown", "other", ""} or len(p["label"]) > 60:
+            if not plausible(p, entities):
+                continue
+            fam = families.get(family_key(p["label"]))
+            if fam is not None and fam["kind"] == p["kind"] and norm(p["label"]) not in taken:
+                fam.setdefault("alt_labels", []).append(p["label"])  # a variant name of a term already proposed
+                taken.add(norm(p["label"]))
                 continue
             if p["kind"] not in kinds or norm(p["label"]) in taken or terms.resolve(p["label"], p["kind"]):
                 continue
@@ -64,6 +117,7 @@ def main() -> int:
                     term["broader"] = [f"{b.ontology}/{b.kind}/{b.iri.rsplit('/', 1)[-1]}"]
             term["scope"] = [{"text": p["definition"], "quote": {"paper": key, "page": p["page"], "text": p["quote"]}}]
             spec["terms"].append(term)
+            families[family_key(p["label"])] = term
             taken |= {norm(p["label"]), *map(norm, alts)}
             added += 1
         if spec["terms"]:

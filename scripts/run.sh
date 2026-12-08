@@ -3,7 +3,7 @@
 # so Claude can read the result from GitHub instead of you pasting it.
 # Usage: bash scripts/run.sh setup | ingest <arxiv-id> | check | test
 set -uo pipefail
-step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|terms|peek|reset|check|test}"
+step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|peek|reset|check|test}"
 mkdir -p logs
 log="logs/${step}${2:+-$2}.log"
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
@@ -17,6 +17,16 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
     ingest) run uv run kdb ingest "kdb/papers/${2:?arxiv id}.pdf"
+            run uv run okf-validate kdb
+            run uv run okf-ground kdb ;;
+    all)    # every library paper except the one to ingest last, committing the kDB after each
+            for pdf in kdb/papers/*.pdf; do
+              id="$(basename "$pdf" .pdf)"
+              [ "$id" = "2510.13626" ] && continue
+              run uv run kdb ingest "$pdf"
+              for p in kdb kdb.toml proposals; do [ -e "$p" ] && git add -A "$p"; done
+              git commit -qm "Ingest $id" || true
+            done
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
     terms)  run uv run python scripts/make_spec.py
