@@ -3,7 +3,7 @@
 # so Claude can read the result from GitHub instead of you pasting it.
 # Usage: bash scripts/run.sh setup | ingest <arxiv-id> | check | test
 set -uo pipefail
-step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|terms|peek|check|test}"
+step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|terms|peek|reset|check|test}"
 mkdir -p logs
 log="logs/${step}${2:+-$2}.log"
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
@@ -21,6 +21,14 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
             run uv run okf-ground kdb ;;
     terms)  run uv run python scripts/make_spec.py
             for f in ontology-specs/*.yaml; do [ -f "$f" ] && run uv run okf-seed kdb --spec "$f"; done
+            run uv run okf-validate kdb
+            run uv run okf-ground kdb ;;
+    reset)  # back to the clean kDB right after setup: deletes the lake and every row in it
+            rm -rf lake proposals ontology-specs
+            git rm -rq --cached kdb >/dev/null; rm -rf kdb
+            git checkout "$(git log --format=%h --grep='^Run setup' -1)" -- kdb
+            run uv run kdb lake init --team def-himani
+            run uv run okf-seed kdb
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
     peek)   run uv run python scripts/peek.py ;;

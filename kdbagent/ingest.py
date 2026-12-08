@@ -88,6 +88,8 @@ class ResultFact(BaseModel):
     perturbation: str | None = Field(default=None, description="label from the 'perturbations' terms, if any")
     trials: int | None = Field(default=None, description="number of trials behind the number, only if stated")
     trials_quote: Quote | None = Field(default=None, description="the sentence that states the number of trials")
+    caption: Quote = Field(description="one sentence of the table's caption or of the text that says what the table "
+                                       "measures and on which benchmark or robot, copied word for word")
 
 
 class NewTerm(Quote):
@@ -135,26 +137,33 @@ class Facts:
 
 INSTRUCTIONS = """\
 You read pages of a research paper about vision-language-action (VLA) robot models and return typed facts.
+Precision matters more than recall: a wrong fact costs more than a missing one.
 
 Rules:
 - Every quote is ONE sentence copied word for word from the page you name, from one column only.
 - models: each model the pages describe or evaluate, with a quote that says what it is. If the paper calls
   its own method "Ours", "Our model" or "Ours (best)", use the method's real name, and set method_name.
-- datasets: each training dataset with how it was collected (collection labels from the term list).
-- A trained_on dataset must also be listed under datasets (once per paper is enough). A pretrained
-  vision-language model or backbone, such as Prismatic or Llama 2, is not a dataset: leave it out.
-- trained_on: each sentence saying a model was trained, pretrained or fine-tuned on a dataset.
-- results: one entry per numeric cell of a results table. Copy the value exactly as printed. Give its table,
-  row label and column header as printed, and the conditions (task, benchmark, suite, embodiment,
-  perturbation) as labels from the term list. Give trials only when the paper states the number, with the
-  sentence that states it as trials_quote.
-- If a result's task, benchmark, suite, robot or perturbation (or a dataset's collection, or a role) is not in
-  the term list, still return the result with the paper's own name for it, AND add that name to new_terms
-  with a sentence from the page that says what it is, and the label of the broader existing term if any
-  (for example a real-robot evaluation suite, or a robot such as "UR5"). Add each new term once.
+  Variants with their own name (such as "OpenVLA-OFT") are their own models.
+- datasets: only collections of training data (robot trajectories, demonstrations, web data), with how they
+  were collected (collection labels). A task ("put carrot in bowl"), an evaluation suite or a benchmark
+  (LIBERO, SIMPLER, CALVIN) is NOT a dataset. A pretrained vision-language model (Prismatic, Llama 2) is not
+  a dataset.
+- trained_on: each sentence saying a model was trained, pretrained or fine-tuned on a dataset. The dataset
+  must also be listed under datasets (once per paper is enough).
+- results: only numbers in a results TABLE (never in a figure or plot) that measure task performance, such as
+  a success rate, a score, or an average task length. Skip ranks, counts of rollouts or trials, latency,
+  memory, parameter counts and hyperparameters. One entry per cell. Copy the value exactly as printed.
+  Give its table, row label and column header as printed, and a caption sentence that says what the table
+  measures. The benchmark, suite and robot must be the ones the caption or text states for that table:
+  never guess them, and never pick the nearest listed term. A real-robot evaluation is not LIBERO or SIMPLER.
+  Write the metric as the paper does, for example "success rate (%)".
+- Give trials only when the paper states the number, with the sentence that states it as trials_quote.
+- If a condition (task, benchmark, suite, robot, perturbation), a dataset's collection or a role is not in the
+  term list, use the paper's own name for it AND add it to new_terms once, with a sentence from the page that
+  says what it is, and the label of the broader existing term if any (for example a real-robot evaluation
+  suite such as "BridgeData V2 WidowX evaluation", or a robot such as "UR5").
 - Text between "--- right column ---" and the next full-width line is the right column of the page.
   Tables that sit side by side are separate tables.
-- Otherwise use only labels from the term list for task, benchmark, suite, embodiment, perturbation, collection, role.
 - Return empty lists when the pages hold nothing of a kind. Never invent a fact.
 """
 
@@ -275,7 +284,7 @@ def ingest(ctx: Context, pdf: Path, agent: Agent[Chunk, ChunkFacts], context: in
             except AgentRunError as e:  # gave up on this chunk: keep going with the rest of the paper
                 print(f"    skipped pages {group}: {e}", file=sys.stderr, flush=True)
                 continue
-            u = run.usage()
+            u = run.usage() if callable(run.usage) else run.usage
             print(f"    {u.requests} requests, {u.input_tokens} in / {u.output_tokens} out tokens", file=sys.stderr, flush=True)
             facts.add(run.output)
     written, dropped = R.write_rows(ctx, paper, facts)

@@ -265,13 +265,16 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
                 dropped.append(f"{iri}: value not found on page {r.page}")
                 continue
             evidence = [cell]
+            cap = ev.quote(r.caption.page, r.caption.quote, f"caption {r.table}") if r.caption else None
+            if cap:
+                evidence.append(cap)
             if r.trials and r.trials_quote:
                 key = (r.trials_quote.page, r.trials_quote.quote)
                 if key not in trials_refs:
                     trials_refs[key] = ev.quote(*key, f"trials {r.table}")
-                if trials_refs[key]:
+                if trials_refs[key] and trials_refs[key] not in evidence:
                     evidence.append(trials_refs[key])
-            reported = len(evidence) > 1
+            reported = bool(r.trials and r.trials_quote and trials_refs.get((r.trials_quote.page, r.trials_quote.quote)))
             row = {"iri": iri, "title": f"{reg.rows[m_iri]['title']} on {r.column} ({r.table}, {r.row})",
                    "model": m_iri, **conds, "value": value, "metric": r.metric,
                    "trials_reported": reported, "evidence": evidence}

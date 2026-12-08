@@ -258,7 +258,8 @@ MODEL_FACT = {"name": "OpenVLA", "aliases": [], "description": "OpenVLA was trai
               "quote": QUOTE, "page": 1, "is_vla": True}
 RESULT_FACT = {"model": "Ours", "table": "Table 1", "row": "OpenVLA", "column": "LIBERO-Long", "value": "53.7",
                "page": 1, "metric": "success rate (%)", "task": "pick-place", "benchmark": "LIBERO",
-               "suite": "LIBERO-Long", "embodiment": "Franka Panda"}
+               "suite": "LIBERO-Long", "embodiment": "Franka Panda",
+               "caption": {"quote": RESULT_QUOTE, "page": 1}}
 CHUNK = {"paper_title": "OpenVLA: An Open-Source Vision-Language-Action Model", "method_name": "OpenVLA",
          "models": [MODEL_FACT], "results": [RESULT_FACT]}
 
