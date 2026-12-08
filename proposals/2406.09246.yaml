@@ -1,45 +1,13 @@
-- kind: embodiments
-  label: Open X-Embodiment dataset
+- kind: roles
+  label: Prismatic-7B VLM
   alt_labels: []
   broader: null
-  definition: a large diverse robot dataset spanning many different robot embodiments
+  definition: a pretrained vision-language model used as the backbone for OpenVLA
   arxiv: '2406.09246'
-  page: 3
-  quote: RT-2-X [1] trains a 55B-parameter VLA policy on the Open X-Embodiment dataset
-    and demonstrates state-of-the-art generalist manipulation policy performance.
-- kind: embodiments
-  label: Franka-Tabletop
-  alt_labels: []
-  broader: null
-  definition: stationary, table-mounted Franka Emika Panda 7-DoF robot arm
-  arxiv: '2406.09246'
-  page: 8
-  quote: stationary, table-mounted Franka Emika Panda 7-DoF robot arm
-- kind: embodiments
-  label: Franka-DROID
-  alt_labels: []
-  broader: null
-  definition: the Franka robot arm setup from the recently released DROID dataset
-    [11]
-  arxiv: '2406.09246'
-  page: 8
-  quote: the Franka robot arm setup from the recently released DROID dataset [11]
-- kind: benchmarks
-  label: BridgeData V2 WidowX robot evaluation
-  alt_labels: []
-  broader: null
-  definition: C-VLA evaluation suite for WidowX robot
-  arxiv: '2406.09246'
-  page: 7
-  quote: BridgeData V2 WidowX robot evaluation
-- kind: benchmarks
-  label: Google robot evaluation
-  alt_labels: []
-  broader: null
-  definition: C-VLA evaluation suite for Google robot
-  arxiv: '2406.09246'
-  page: 8
-  quote: Google robot evaluation
+  page: 4
+  quote: Prismatic follows the same standard architecture described above, with a
+    600M-parameter visual encoder, a small 2-layer MLP projector, and a 7B-parameter
+    Llama 2 language model backbone [10].
 - kind: roles
   label: fine-tuning experiments
   alt_labels: []
@@ -51,36 +19,25 @@
   quote: We test on setups with different control frequencies to test OpenVLA’s applicability
     to a range of use cases.
 - kind: benchmarks
-  label: BridgeData V2 WidowX evaluation
+  label: Franka-Tabletop
   alt_labels: []
   broader: null
-  definition: A set of 17 evaluation tasks for generalist robot policies using a WidowX
-    robot.
+  definition: An evaluation suite consisting of six robot manipulation tasks on a
+    tabletop.
   arxiv: '2406.09246'
-  page: 22
-  quote: 'Figure 7: BridgeData V2 WidowX robot evaluation tasks.'
+  page: 30
+  quote: Below we describe each of the six Franka-Tabletop tasks shown in Fig. 10
 - kind: benchmarks
-  label: BridgeData V2 evaluation suite
+  label: Franka-DROID
   alt_labels: []
   broader: null
-  definition: An evaluation suite conducted in a sink environment based on the original
-    BridgeData V2 dataset.
+  definition: An evaluation environment for a table-wiping task.
   arxiv: '2406.09246'
-  page: 24
-  quote: We conduct our evaluations in a sink environment used in the original BridgeData
-    V2 dataset [6].
+  page: 31
+  quote: 'Finally, in the Franka-DROID environment, we experiment with one task and
+    variants of it: Wipe Table (see Fig. 11).'
 - kind: benchmarks
-  label: BridgeData V2 Evaluations
-  alt_labels: []
-  broader: null
-  definition: Evaluations conducted using the BridgeData V2 dataset to compare VLA
-    models.
-  arxiv: '2406.09246'
-  page: 32
-  quote: OpenVLA is pretrained on a larger subset of OpenX data than RT-2-X and uses
-    a fused SigLIP-DinoV2 vision backbone rather than a single visual encoder.
-- kind: benchmarks
-  label: BridgeData V2 WidowX evaluation suite
+  label: BridgeData V2 WidowX robot evaluation suite
   alt_labels: []
   broader: null
   definition: a subset of 8 representative tasks from the BridgeData V2 WidowX robot
@@ -89,3 +46,13 @@
   page: 33
   quote: We evaluate OpenVLA and OpenVLA-Bridge on a subset of 8 representative tasks
     from the BridgeData V2 WidowX robot evaluation suite discussed in Appendix B.1.1.
+- kind: perturbations
+  label: out-of-distribution (OOD) generalization conditions
+  alt_labels: []
+  broader: Perturbation
+  definition: out-of-distribution (OOD) generalization conditions
+  arxiv: '2406.09246'
+  page: 32
+  quote: Each policy is tested against both in-distribution and out-of-distribution
+    (OOD) generalization conditions (see Fig. 10 for Franka-Tabletop tasks and Fig.
+    11 for Franka-DROID tasks).
