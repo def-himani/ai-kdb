@@ -8,6 +8,7 @@ resolve() turns that label into the IRI. Labels are compared after normalizing, 
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -18,7 +19,7 @@ DATASET_KINDS = {"collection", "roles", "modalities"}
 
 
 def norm(label: str) -> str:
-    s = label.lower().replace("π", "pi").replace("&", "and")
+    s = unicodedata.normalize("NFKC", label).lower().replace("π", "pi").replace("&", "and")
     s = re.sub(r"\band\b", "", s)
     return re.sub(r"[^a-z0-9]+", "", s)
 
