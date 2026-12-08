@@ -1,7 +1,185 @@
-# Tue Dec  8 15:39:19 EST 2026  branch setup-architecture-and-starter  commit 2c6607c
+# Tue Dec  8 15:46:06 EST 2026  branch setup-architecture-and-starter  commit cd96008
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
-  pages 1-2 of 37
-    model answering...
-    1 requests, 3840 in / 268 out tokens
-  pages 3-4 of 37
-    model answering...
+  pages 1-2 of 37: 2 requests, 9918 in / 851 out tokens
+  pages 3-4 of 37: 1 requests, 6075 in / 320 out tokens
+  pages 9-10 of 37: 1 requests, 6379 in / 1865 out tokens
+  pages 11-12 of 37: 1 requests, 4766 in / 189 out tokens
+  pages 13-14 of 37: 1 requests, 4849 in / 40 out tokens
+  pages 15-16 of 37: 1 requests, 4490 in / 140 out tokens
+  pages 7-8 of 37: 1 requests, 4265 in / 1097 out tokens
+  pages 17-18 of 37: 3 requests, 19048 in / 163 out tokens
+  pages 19-20 of 37: 1 requests, 3401 in / 412 out tokens
+  pages 21-22 of 37: 1 requests, 2998 in / 489 out tokens
+  pages 23-24 of 37: 1 requests, 5894 in / 141 out tokens
+Traceback (most recent call last):
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/bin/kdb", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/kdbagent/cli.py", line 56, in main
+    return _ingest(toml, root, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/kdbagent/cli.py", line 91, in _ingest
+    done = ingest.ingest(ctx, args.pdf, agent, cfg.context, origin=args.origin, allow_last=args.final, progress=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/kdbagent/ingest.py", line 301, in ingest
+    for out in pool.map(one, groups[1:]):
+  File "/Users/himanikamuthukumar/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/himanikamuthukumar/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/kdbagent/ingest.py", line 284, in one
+    run = agent.run_sync(prompt, deps=Chunk(paper.pdf, group),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/agent/abstract.py", line 842, in run_sync
+    return _utils.run_until_complete(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/_utils.py", line 108, in run_until_complete
+    return _graph_run_until_complete(coro)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_graph/_utils.py", line 116, in run_until_complete
+    return loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/agent/abstract.py", line 686, in run
+    node = await agent_run.next(node)  # pyright: ignore[reportArgumentType]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/run.py", line 656, in next
+    return await self._run_node_with_hooks(node, self._stream_and_advance)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/run.py", line 571, in _run_node_with_hooks
+    result = await lifecycle(node)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/run.py", line 551, in lifecycle
+    result = await step_fn(lifecycle_node)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/run.py", line 670, in _stream_and_advance
+    return await self._advance_graph(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/run.py", line 466, in _advance_graph
+    task = await self._graph_run.next(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_graph/graph_builder.py", line 579, in next
+    return await anext(self)
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_graph/graph_builder.py", line 556, in __anext__
+    raise self._next.error
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_graph/graph_builder.py", line 857, in _run_tracked_task
+    result = await self._run_task(t_)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_graph/graph_builder.py", line 915, in _run_task
+    output = await node.call(step_context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_graph/step.py", line 253, in _call_node
+    return await node.run(GraphRunContext(state=ctx.state, deps=ctx.deps))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/_agent_graph.py", line 1468, in run
+    return await self._make_request(ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/_agent_graph.py", line 1860, in _make_request
+    model_response = await model_handler(request_context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/_agent_graph.py", line 1843, in model_handler
+    response = await self._recover_model_request_error(ctx, run_context, req_ctx, e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/_agent_graph.py", line 2245, in _recover_model_request_error
+    raise error
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/_agent_graph.py", line 1829, in model_handler
+    response = await model_request(
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/_agent_graph.py", line 1297, in model_request
+    new_response = await model.request(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/models/openai.py", line 1384, in request
+    response = await self._completions_create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/pydantic_ai/models/openai.py", line 1486, in _completions_create
+    return await with_max_retries(self.client, model_settings).chat.completions.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2952, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 2087, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1807, in request
+    response = await self._send_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/openai/_client.py", line 1414, in _send_request
+    response = await self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/openai/_client.py", line 1393, in _send_with_auth_retry
+    response = await super()._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1724, in _send_request
+    return await self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1817, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1845, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1880, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1914, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 388, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 242, in handle_async_request
+    raise exc from None
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 224, in handle_async_request
+    response = await connection.handle_async_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpcore2/_async/connection.py", line 96, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 125, in handle_async_request
+    raise exc
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 97, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 167, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 200, in _receive_event
+    data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 37, in read
+    return await self._stream.receive(max_bytes=max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/anyio/streams/tls.py", line 254, in receive
+    data = await self._call_sslobject_method(self._ssl_object.read, max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/anyio/streams/tls.py", line 194, in _call_sslobject_method
+    data = await self.transport_stream.receive()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/Himanika/ai-kdb/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1407, in receive
+    await self._protocol.read_event.wait()
+  File "/Users/himanikamuthukumar/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/locks.py", line 209, in wait
+    fut = self._get_loop().create_future()
+          ^^^^^^^^^^^^^^^^
+  File "/Users/himanikamuthukumar/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/mixins.py", line 20, in _get_loop
+    raise RuntimeError(f'{self!r} is bound to a different event loop')
+RuntimeError: <asyncio.locks.Event object at 0x11a453da0 [unset]> is bound to a different event loop
+[exit 1]
+$ uv run okf-validate kdb
+okf-validate: 0 errors, 0 warnings
+[exit 0]
+$ uv run okf-ground kdb
+okf-ground: 0 errors, 0 warnings
+[exit 0]
