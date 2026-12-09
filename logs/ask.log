@@ -1,3 +1,5 @@
-$ uv run kdb ask How much does a Franka Panda robot cost?
-The kDB does not contain the answer. The knowledge base contains performance results for models using the Franka Emika Panda robot, but it does not contain information regarding the cost of the robot.
+$ uv run kdb ask What success rate did Diffusion Policy reach on the real-world Push-T task?
+[1] Diffusion Policy achieved a success rate of 0.95 on the real-world Push-T task (Realworld Push-T Experiment) using a UR5 embodiment (2303.04137).
+      2303.04137 p.9: table value 0.95
+      2303.04137 p.9: "Table 6. Realworld Push-T Experiment."
 [exit 0]
