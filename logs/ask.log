@@ -1,8 +1,4 @@
-$ uv run kdb ask Which datasets were RT-2 models co-trained or pretrained on?
-[1] RT-2-PaLI-X was co-trained on the RT-1 Training Dataset.
-      2307.15818 p.7: "We combine it with the robot demonstration data from Brohan et al. (2022), which was collected with 13 robots over 17 months in an office kitchen environment."
-[2] RT-2-PaLM-E was co-trained on the RT-1 Training Dataset.
-      2307.15818 p.7: "We combine it with the robot demonstration data from Brohan et al. (2022), which was collected with 13 robots over 17 months in an office kitchen environment."
-[3] RT-2-PaLI-X was pretrained on the WebLI dataset.
-      2307.15818 p.19: "The bulk of this data consists of the WebLI dataset, which is around 10B image-text pairs across 109 languages, filtered to the top 10% scoring cross-modal similarity examples to give 1B training examples."
+$ uv run kdb ask Which LIBERO suites was Octo fine-tuned on?
+  (The next request would exceed the request_limit of 25. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits; answering from the rows found so far)
+The kDB does not contain the answer. The provided tool results identify the model 'Octo' and several LIBERO datasets (Spatial, Object, Goal, Long), but the 'trained_on' tool call for fine-tuning returned no links, meaning there is no information available in the search results regarding which specific LIBERO suites Octo was fine-tuned on.
 [exit 0]
