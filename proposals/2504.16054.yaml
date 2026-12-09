@@ -1,91 +1,38 @@
-- kind: embodiments
-  label: mobile manipulator
+- kind: tasks
+  label: bedroom cleaning task
   alt_labels: []
   broader: null
-  definition: mobile manipulator
+  definition: task to clean a bedroom in a real home
   arxiv: '2504.16054'
-  page: 1
-  quote: π0.5 can control a mobile manipulator to clean kitchens and bedrooms in new
-    homes that were not present in the training data, performing complex multi-stage
-    behaviors with durations of 10 to 15 minutes.
-- kind: benchmarks
-  label: language following evaluation
+  page: 7
+  quote: In each of the homes, the robots were instructed to perform a bedroom and
+    kitchen cleaning task.
+- kind: tasks
+  label: kitchen cleaning task
   alt_labels: []
   broader: null
-  definition: An evaluation of the robot's ability to pick up specified items and
-    place them in sinks or drawers.
+  definition: task to clean a kitchen in a real home
   arxiv: '2504.16054'
-  page: 9
-  quote: We evaluate language following rate and success rate for picking up user-indicated
-    items and placing them into drawers or sinks, averaged over seen object categories
-    (“in-distribution”) or unseen categories (“out-of-distribution”).
-- kind: benchmarks
-  label: mock home tasks
+  page: 7
+  quote: In each of the homes, the robots were instructed to perform a bedroom and
+    kitchen cleaning task.
+- kind: tasks
+  label: laundry basket
   alt_labels: []
   broader: null
-  definition: A set of four test tasks including dishes in sink, items in drawer,
-    laundry basket, and make bed.
+  definition: task of putting laundry in a laundry basket
   arxiv: '2504.16054'
-  page: 9
-  quote: Performance over the four test tasks — “dishes in sink”, “items in drawer”,
-    “laundry basket”, “make bed” — improves with more training environments.
+  page: 8
+  quote: We evaluate the tasks ‘items in drawer’, ‘laundry basket’, and ‘dishes in
+    sink,’ and find π0.5 to be successful at these tasks in these completely new,
+    real homes.
 - kind: tasks
-  label: kitchen cleanup
+  label: cleaning kitchens and bedrooms, making beds, hanging towels
   alt_labels: []
   broader: null
-  definition: Tasks involving cleaning the kitchen, specifically placing dishes in
-    a sink and items in a drawer.
+  definition: multi-stage and dexterous behaviors in homes
   arxiv: '2504.16054'
-  page: 17
-  quote: The evaluation metrics for the kitchen cleanup tasks, which include placing
-    dishes into a sink and storing items in a drawer, are detailed below.
-- kind: tasks
-  label: bedroom cleanup
-  alt_labels: []
-  broader: null
-  definition: Tasks involving cleaning the bedroom, specifically putting laundry away
-    and making a bed.
-  arxiv: '2504.16054'
-  page: 17
-  quote: 'Next, we outline the evaluation metrics for the bedroom cleanup tasks: putting
-    laundry away and making a bed.'
-- kind: tasks
-  label: Dishes in Sink
-  alt_labels: []
-  broader: kitchen cleanup
-  definition: The robot must place multiple dishes from the vicinity of a sink into
-    the sink.
-  arxiv: '2504.16054'
-  page: 17
-  quote: The task begins with 4 dishes (e.g., plates, bowls, cutting boards, utensils)
-    placed near a sink. The robot’s goal is to place all of them in the sink.
-- kind: tasks
-  label: Items in Drawer
-  alt_labels: []
-  broader: kitchen cleanup
-  definition: The robot must pick up an item from a countertop and place it into a
-    drawer.
-  arxiv: '2504.16054'
-  page: 17
-  quote: The task begins with an item on a countertop. The robot must place the item
-    into a drawer beneath the counter.
-- kind: tasks
-  label: Laundry in Basket
-  alt_labels: []
-  broader: bedroom cleanup
-  definition: The robot must pick up clothing from the floor and place it in a laundry
-    basket.
-  arxiv: '2504.16054'
-  page: 17
-  quote: The task begins with an article of clothing lying on the ground. The robot’s
-    goal is to pick up the laundry and place it in the laundry basket.
-- kind: tasks
-  label: Make the Bed
-  alt_labels: []
-  broader: bedroom cleanup
-  definition: The robot must straighten a blanket and place two pillows at the head
-    of a bed.
-  arxiv: '2504.16054'
-  page: 17
-  quote: The bed starts unmade. The robot must tidy the blanket and place two pillows
-    at the head of the bed.
+  page: 11
+  quote: The π0.5 VLA can control mobile manipulators to perform tasks in homes that
+    were never seen in the training data, cleaning kitchens and bedrooms, making beds,
+    hanging towels, and performing other multi-stage and dexterous behaviors.
