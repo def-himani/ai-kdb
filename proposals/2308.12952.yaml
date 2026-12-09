@@ -1,144 +1,30 @@
-- kind: embodiments
-  label: publicly available low-cost robot
-  alt_labels: []
-  broader: null
-  definition: A low-cost robot used for collecting the BridgeData V2 dataset.
-  arxiv: '2308.12952'
-  page: 1
-  quote: BridgeData V2 contains 60,096 trajectories collected across 24 environments
-    on a publicly available low-cost robot.
-- kind: tasks
-  label: skill
-  alt_labels: []
-  broader: null
-  definition: groups of trajectories that exhibit similar motions — such as pick-and-place,
-    sweeping, folding, or door opening — but potentially with different objects or
-    arrangements of objects.
-  arxiv: '2308.12952'
-  page: 4
-  quote: We use “skill” to denote groups of trajectories that exhibit similar motions
-    — such as pick-and-place, sweeping, folding, or door opening — but potentially
-    with different objects or arrangements of objects.
-- kind: tasks
-  label: task
-  alt_labels: []
-  broader: null
-  definition: groups of trajectories that correspond to a similar language instruction,
-    which in practice typically means that similar motions (e.g., pick-and-place)
-    with different objects (e.g., a fork or a 4
-  arxiv: '2308.12952'
-  page: 4
-  quote: We use “task” to denote groups of trajectories that correspond to a similar
-    language instruction, which in practice typically means that similar motions (e.g.,
-    pick-and-place) with different objects (e.g., a fork or a 4
-- kind: collection
-  label: VR controller teleoperation
-  alt_labels: []
-  broader: null
-  definition: teleoperating the robot with a VR controller.
-  arxiv: '2308.12952'
-  page: 4
-  quote: We collect demonstrations by teleoperating the robot with a VR controller.
-- kind: tasks
-  label: Wiping surfaces
-  alt_labels: []
-  broader: null
-  definition: A skill involving wiping surfaces.
-  arxiv: '2308.12952'
-  page: 5
-  quote: The more complex skills include opening and closing doors and drawers, wiping
-    surfaces, folding cloths, stacking blocks, twisting knobs, flipping switches,
-    turning faucets, zipping zippers, and using tools to sweep granular media.
-- kind: tasks
-  label: Twisting knobs
-  alt_labels: []
-  broader: null
-  definition: A skill involving twisting knobs.
-  arxiv: '2308.12952'
-  page: 5
-  quote: The more complex skills include opening and closing doors and drawers, wiping
-    surfaces, folding cloths, stacking blocks, twisting knobs, flipping switches,
-    turning faucets, zipping zippers, and using tools to sweep granular media.
-- kind: tasks
-  label: Flipping switches
-  alt_labels: []
-  broader: null
-  definition: A skill involving flipping switches.
-  arxiv: '2308.12952'
-  page: 5
-  quote: The more complex skills include opening and closing doors and drawers, wiping
-    surfaces, folding cloths, stacking blocks, twisting knobs, flipping switches,
-    turning faucets, zipping zippers, and using tools to sweep granular media.
-- kind: tasks
-  label: Turning faucets
-  alt_labels: []
-  broader: null
-  definition: A skill involving turning faucets.
-  arxiv: '2308.12952'
-  page: 5
-  quote: The more complex skills include opening and closing doors and drawers, wiping
-    surfaces, folding cloths, stacking blocks, twisting knobs, flipping switches,
-    turning faucets, zipping zippers, and using tools to sweep granular media.
-- kind: tasks
-  label: Zipping zippers
-  alt_labels: []
-  broader: null
-  definition: A skill involving zipping zippers.
-  arxiv: '2308.12952'
-  page: 5
-  quote: The more complex skills include opening and closing doors and drawers, wiping
-    surfaces, folding cloths, stacking blocks, twisting knobs, flipping switches,
-    turning faucets, zipping zippers, and using tools to sweep granular media.
-- kind: embodiments
-  label: low-cost robot arm
-  alt_labels: []
-  broader: null
-  definition: A low-cost and widely available robot arm used for data collection in
-    BridgeData V2.
-  arxiv: '2308.12952'
-  page: 8
-  quote: BridgeData V2 was collected with a low-cost and widely available robot arm,
-    making it suitable for accessible research on robot learning.
 - kind: benchmarks
-  label: Cross-institution evaluation
+  label: Bridge seen tasks evaluation
   alt_labels: []
   broader: null
-  definition: An evaluation conducted at a new institution (Lab 2) to test the generalization
-    of robot learning methods.
+  definition: Evaluation of robot performance on tasks that were present in the training
+    data.
   arxiv: '2308.12952'
-  page: 8
-  quote: We find that both goal-conditioned and language-conditioned methods achieve
-    non-zero success at a new institution (Lab 2), demonstrating that our dataset
-    is useful for other researchers.
-- kind: tasks
-  label: Zipping and unzipping
+  page: 7
+  quote: Table 2 (Evaluation on seen tasks) Overall, the goal-conditioned methods
+    were comparable.
+- kind: roles
+  label: GCBC
   alt_labels: []
   broader: null
-  definition: A skill involving zipping and unzipping using a robot.
+  definition: A model trained using goal-conditioned behavior cloning.
   arxiv: '2308.12952'
-  page: 13
-  quote: Zipping and unzipping
-- kind: tasks
-  label: Turning levers
+  page: 15
+  quote: Comparison of the performance of GCBC trained on only BridgeData V1 + PTR
+    (13k trajectories, 15 environments, 11 skills) and GCBC trained on BridgeData
+    V2 (60k trajectories, 24 environments, 13 skills).
+- kind: benchmarks
+  label: Bridge evaluation in Table 6
   alt_labels: []
   broader: null
-  definition: A skill involving turning levers using a robot.
+  definition: Evaluation of pick-and-place tasks on the Bridge dataset.
   arxiv: '2308.12952'
-  page: 13
-  quote: Turning levers
-- kind: tasks
-  label: Opening and closing doors
-  alt_labels: []
-  broader: null
-  definition: A skill involving opening and closing doors using a robot.
-  arxiv: '2308.12952'
-  page: 13
-  quote: Opening and closing doors
-- kind: tasks
-  label: Opening and closing cardboard box flaps
-  alt_labels: []
-  broader: null
-  definition: A skill involving opening and closing cardboard box flaps using a robot.
-  arxiv: '2308.12952'
-  page: 13
-  quote: Opening and closing cardboard box flaps
+  page: 15
+  quote: In Table 6, we compared the performance of GCBC trained on the combination
+    of the original Bridge Data and data collected for PTR [45], with the performance
+    of GCBC trained on all of BridgeData V2.
