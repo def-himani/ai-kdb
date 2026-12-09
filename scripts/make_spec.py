@@ -72,9 +72,14 @@ def plausible(p: dict, entities: set[str]) -> bool:
         return False  # model settings and training methods are not conditions
     if p["kind"] == "collection" and re.search(r"dataset|data\b|corpus|generali[sz]ation", label, re.I):
         return False  # a collection term is a method of gathering data, not a dataset
-    if p["kind"] == "embodiments" and re.search(r"\b(llm|vlm|llama|gpt|transformer|model|dataset)\b", label, re.I):
+    if p["kind"] == "embodiments" and re.search(r"\b(llm|vlm|llama|gpt|pali|palm|transformer|resnet|vit|lstm|rnn|"
+                                                r"model|dataset|camera|headset|laptop|nuc|controller|desk|gripper)", label, re.I):
         return False
-    if p["kind"] == "tasks" and re.search(r"libero|simpler|calvin|suite|benchmark", label, re.I):
+    if key in {"tasks", "task", "skill", "benchmarks", "embodiments", "perturbations", "match", "variant"}:
+        return False
+    if p["kind"] == "perturbations" and re.search(r"#|steps|buffer|lr |decay|attention|chunking|mixture|expert|latency", label, re.I):
+        return False  # hyperparameters and architecture choices are not test conditions
+    if p["kind"] == "tasks" and re.search(r"libero|simpler|calvin|suite|benchmark|metric|results|horizon$|control$", label, re.I):
         return False
     return True
 
@@ -102,7 +107,8 @@ def main() -> int:
                 fam.setdefault("alt_labels", []).append(p["label"])  # a variant name of a term already proposed
                 taken.add(norm(p["label"]))
                 continue
-            if p["kind"] not in kinds or norm(p["label"]) in taken or terms.resolve(p["label"], p["kind"]):
+            any_kind = ("tasks", "benchmarks", "embodiments", "perturbations", "models", "collection", "roles")
+            if p["kind"] not in kinds or norm(p["label"]) in taken or terms.resolve(p["label"], *any_kind):
                 continue
             key = "p" + p["arxiv"].replace(".", "")
             spec["papers"][key] = p["arxiv"]
