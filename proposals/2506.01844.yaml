@@ -1,0 +1,140 @@
+- kind: embodiments
+  label: consumer-grade GPUs
+  alt_labels: []
+  broader: null
+  definition: Hardware on which SmolVLA can be deployed.
+  arxiv: '2506.01844'
+  page: 1
+  quote: SmolVLA is designed to be trained on a single GPU and deployed on consumer-grade
+    GPUs or even CPUs.
+- kind: embodiments
+  label: CPUs
+  alt_labels: []
+  broader: null
+  definition: Hardware on which SmolVLA can be deployed.
+  arxiv: '2506.01844'
+  page: 1
+  quote: SmolVLA is designed to be trained on a single GPU and deployed on consumer-grade
+    GPUs or even CPUs.
+- kind: embodiments
+  label: single GPU
+  alt_labels: []
+  broader: null
+  definition: Hardware on which SmolVLA can be trained.
+  arxiv: '2506.01844'
+  page: 1
+  quote: SmolVLA is designed to be trained on a single GPU and deployed on consumer-grade
+    GPUs or even CPUs.
+- kind: perturbations
+  label: asynchronous inference stack
+  alt_labels: []
+  broader: null
+  definition: An inference stack that decouples perception and action prediction from
+    action execution.
+  arxiv: '2506.01844'
+  page: 1
+  quote: we introduce an asynchronous inference stack decoupling perception and action
+    prediction from action execution, allowing higher control rates with chunked action
+    generation.
+- kind: embodiments
+  label: low-cost robots
+  alt_labels: []
+  broader: null
+  definition: Robots used for evaluating SmolVLA.
+  arxiv: '2506.01844'
+  page: 1
+  quote: SmolVLA is pretrained on public community datasets and evaluated on low-cost
+    robots.
+- kind: roles
+  label: discarding the last L − N layers
+  alt_labels: []
+  broader: null
+  definition: A design choice where the last L-N layers of the VLM are discarded.
+  arxiv: '2506.01844'
+  page: 1
+  quote: SmolVLA consists of a compact pretrained vision-language model, discarding
+    the last L − N layers (scissors icon).
+- kind: roles
+  label: using a minimal number of visual tokens
+  alt_labels: []
+  broader: null
+  definition: A design choice for the lightweight architecture of SmolVLA.
+  arxiv: '2506.01844'
+  page: 2
+  quote: using a minimal number of visual tokens
+- kind: roles
+  label: interleaving self-attention layers with lighter cross-attention layers
+  alt_labels: []
+  broader: null
+  definition: A design choice for the lightweight architecture of SmolVLA.
+  arxiv: '2506.01844'
+  page: 2
+  quote: interleaving self-attention layers with lighter cross-attention layers.
+- kind: collection
+  label: community-contributed
+  alt_labels: []
+  broader: null
+  definition: Data gathered from the community.
+  arxiv: '2506.01844'
+  page: 2
+  quote: SmolVLA is trained end-to-end on fewer than 30k episodes drawn entirely from
+    publicly available, community-contributed datasets, demonstrating strong performance
+    while using an order of magnitude less data than prior art.
+- kind: roles
+  label: asynchronous inference
+  alt_labels: []
+  broader: null
+  definition: An optimized inference stack that decouples action execution from observation
+    processing and action prediction.
+  arxiv: '2506.01844'
+  page: 2
+  quote: We introduce an optimized asynchronous inference stack that decouples action
+    execution from observation processing and action prediction, reducing latency
+    and enabling fast, resource-efficient inference.
+- kind: benchmarks
+  label: simulated and real-world robotic benchmarks
+  alt_labels: []
+  broader: null
+  definition: The range of benchmarks used to evaluate SmolVLA.
+  arxiv: '2506.01844'
+  page: 1
+  quote: We evaluate SmolVLA on a range of both simulated as well as real-world robotic
+    benchmarks and release all code, pretrained models, and training data.
+- kind: roles
+  label: trained end-to-end on fewer than 30k episodes
+  alt_labels: []
+  broader: null
+  definition: The scale and approach of training for SmolVLA.
+  arxiv: '2506.01844'
+  page: 2
+  quote: SmolVLA is trained end-to-end on fewer than 30k episodes drawn entirely from
+    publicly available, community-contributed datasets, demonstrating strong performance
+    while using an order of magnitude less data than prior art.
+- kind: embodiments
+  label: SO100
+  alt_labels: []
+  broader: null
+  definition: A low-cost, 3D-printable robotic arm.
+  arxiv: '2506.01844'
+  page: 9
+  quote: The Standard Open SO-100 is a low-cost, 3D-printable robotic arm designed
+    for improving accessibility to robotics and robot learning research.
+- kind: embodiments
+  label: SO101
+  alt_labels: []
+  broader: null
+  definition: An updated open-source robotic arm platform for basic manipulation tasks.
+  arxiv: '2506.01844'
+  page: 9
+  quote: Both the SO-100 and its updated version, the SO-101, are open-source platforms
+    for basic manipulation tasks.
+- kind: embodiments
+  label: Swayer
+  alt_labels: []
+  broader: null
+  definition: A single 4-DOF robotic arm used in Meta-World simulation.
+  arxiv: '2506.01844'
+  page: 9
+  quote: Is a single 4-DOF controlled robotic arm designed for manipulation tasks.
+    Is is used in the Meta-World simulator and the policy control the position and
+    state of the gripper.
