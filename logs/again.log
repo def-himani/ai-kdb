@@ -1,4 +1,3 @@
-# Tue Dec  8 21:46:14 EST 2026  branch build-kdb  commit 566675b
 $ uv run kdb ingest kdb/papers/2303.04137.pdf
   pages 1-2 of 19: from cache
   pages 3-4 of 19: from cache
@@ -86,12 +85,29 @@ $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 34-35 of 37: from cache
   pages 36-37 of 37: from cache
   read all pages: 87 facts; writing rows...
-  33 rows written; checking them with okf-validate and okf-ground...
-87 facts, 33 rows written, 4 dropped
+  27 rows written; checking them with okf-validate and okf-ground...
+87 facts, 27 rows written, 35 dropped
 dropped dataset 'Franka-Tabletop and Franka-DROID tasks': a list of datasets, not one dataset name
 dropped dataset 'Franka-Tabletop Move <object> onto Plate dataset': a template with a placeholder, not a dataset name
 dropped dataset 'Franka-Tabletop Knock <object> Over dataset': a template with a placeholder, not a dataset name
 dropped dataset 'Franka-Tabletop Cover <object> with Towel dataset': a template with a placeholder, not a dataset name
+dropped https://data.aegean.ai/vla/def-himani/results/2406.09246/figure-3/put-yellow-corn-on-pink-plate/average-success-rates-stderr: value not found on page 7 in the row 'Put Yellow Corn on Pink Plate'  (x15)
+dropped https://data.aegean.ai/vla/def-himani/results/2406.09246/figure-4/move-coke-can/average-success-rates-stderr: value not found on page 8 in the row 'Move Coke Can'  (x14)
+dropped https://data.aegean.ai/vla/def-himani/results/2406.09246/table-12/diffusion-policy-from-scratch/libero-object-sr: value not found on page 37 in the row 'Diffusion Policy from scratch'
+dropped https://data.aegean.ai/vla/def-himani/results/2406.09246/table-12/openvla-fine-tuned-ours/libero-object-sr: value not found on page 37 in the row 'OpenVLA fine-tuned (ours)'
+[exit 0]
+$ uv run kdb ingest kdb/papers/2504.19854.pdf
+  pages 1-2 of 16: from cache
+  pages 3-4 of 16: from cache
+  pages 5-6 of 16: from cache
+  pages 7-8 of 16: from cache
+  pages 9-10 of 16: from cache
+  pages 11-12 of 16: from cache
+  pages 13-14 of 16: from cache
+  pages 15-15 of 16: from cache
+  read all pages: 14 facts; writing rows...
+  3 rows written; checking them with okf-validate and okf-ground...
+14 facts, 3 rows written, 0 dropped
 [exit 0]
 $ uv run okf-validate kdb
 okf-validate: 0 errors, 0 warnings

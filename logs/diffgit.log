@@ -1,0 +1,5 @@
+$ uv run okf-diff kdb --git submission-1 HEAD
+file changed annotated/2510.13626.pdf
+114 pages unchanged
+okf-diff: 0 errors, 0 warnings
+[exit 0]

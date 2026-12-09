@@ -10,7 +10,7 @@ properties:
 links: []
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:23:33Z'
+  at: '2026-12-09T07:02:32Z'
 ---
 
 A stored file, such as a PDF, an image or a video, identified by its digest.

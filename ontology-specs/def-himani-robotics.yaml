@@ -9,6 +9,7 @@ papers:
   p230715818: '2307.15818'
   p240505941: '2405.05941'
   p240609246: '2406.09246'
+  p250419854: '2504.19854'
 terms:
 - slug: ur5
   kind: embodiments
@@ -56,3 +57,13 @@ terms:
       paper: p240609246
       page: 7
       text: BridgeData V2 WidowX robot evaluation
+- slug: real-world-widowx-250-robot-manipulation-tasks
+  kind: benchmarks
+  pref_label: real-world WidowX-250 robot manipulation tasks
+  scope:
+  - text: a set of nine real-world WidowX-250 robot manipulation tasks
+    quote:
+      paper: p250419854
+      page: 8
+      text: 'Table 1: Experimental results (% success rate) of NORA and baselines
+        on nine real-world WidowX-250 robot manipulation tasks.'

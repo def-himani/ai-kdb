@@ -6,7 +6,7 @@ alt_labels: []
 iri: https://kdb.aegean.ai/vla/def-himani/robotics/benchmarks/language-table
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:44:37Z'
+  at: '2026-12-09T07:23:34Z'
 sources:
 - id: seed-language-table-1
   resource: /papers/2307.15818.pdf

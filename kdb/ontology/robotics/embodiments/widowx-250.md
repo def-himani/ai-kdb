@@ -8,7 +8,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/robotics/embodiments/widowx-250
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:23:49Z'
+  at: '2026-12-09T07:02:47Z'
 sources:
 - id: seed-widowx-250-1
   resource: /papers/2308.12952.pdf

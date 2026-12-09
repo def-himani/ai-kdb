@@ -1,0 +1,6 @@
+$ uv run okf-validate kdb
+okf-validate: 0 errors, 0 warnings
+[exit 0]
+$ uv run okf-ground kdb
+okf-ground: 0 errors, 0 warnings
+[exit 0]

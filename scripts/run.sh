@@ -3,7 +3,7 @@
 # so every run is recorded in the repository.
 # Usage: see the step list below, or docs/runbook.md.
 set -uo pipefail
-step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|again|peek|reset|ask "<q>" [--show|--save]|history|final|diff <a> <b>|diffgit <old> [new]|export <folder>|check|test}"
+step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|again|peek|checkrows|paperrows <id>|reset|ask "<q>" [--show|--save]|history|final|diff <a> <b>|diffgit <old> [new]|export <folder>|check|test}"
 mkdir -p logs
 case "$step" in ingest) log="logs/ingest-$2.log" ;; *) log="logs/${step}.log" ;; esac
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
@@ -61,6 +61,8 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
     peek)   run uv run python scripts/peek.py ;;
+    checkrows) run uv run python scripts/check_rows.py ;;
+    paperrows) run uv run python scripts/paper_rows.py "${2:?arxiv id}" ;;
     check)  run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
     *) echo "unknown step $step"; exit 2 ;;

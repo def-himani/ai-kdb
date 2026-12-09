@@ -1,0 +1,9 @@
+- kind: benchmarks
+  label: real-world WidowX-250 robot manipulation tasks
+  alt_labels: []
+  broader: null
+  definition: a set of nine real-world WidowX-250 robot manipulation tasks
+  arxiv: '2504.19854'
+  page: 8
+  quote: 'Table 1: Experimental results (% success rate) of NORA and baselines on
+    nine real-world WidowX-250 robot manipulation tasks.'

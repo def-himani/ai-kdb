@@ -1,0 +1,35 @@
+$ uv run python -c from kdb_tools.lake import Lake, load_config; l=Lake.open(load_config()); print('snapshot before:', l.snapshot()); l.close()
+snapshot before: 204
+[exit 0]
+$ uv run kdb ingest kdb/papers/2510.13626.pdf --final
+  pages 1-2 of 32: from cache
+  pages 5-6 of 32: 1 requests, 4855 in / 15 out tokens
+  pages 13-14 of 32: 1 requests, 4530 in / 555 out tokens
+  pages 7-8 of 32: 1 requests, 5270 in / 679 out tokens
+  pages 15-16 of 32: 2 requests, 10649 in / 8728 out tokens
+  pages 3-4 of 32: 2 requests, 22752 in / 8502 out tokens
+  pages 21-22 of 32: 1 requests, 3869 in / 15 out tokens
+  pages 23-24 of 32: 1 requests, 4561 in / 70 out tokens
+  pages 19-20 of 32: 1 requests, 4402 in / 354 out tokens
+  pages 27-28 of 32: 1 requests, 3544 in / 90 out tokens
+  pages 25-26 of 32: 2 requests, 8019 in / 167 out tokens
+  pages 29-30 of 32: 1 requests, 3634 in / 130 out tokens
+  pages 9-10 of 32: 3 requests, 50423 in / 16999 out tokens
+  pages 31-32 of 32: 2 requests, 14598 in / 11279 out tokens
+  pages 17-18: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 17-17 of 32: 2 requests, 8632 in / 8348 out tokens
+  page 18: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  read all pages: 9 facts; writing rows...
+  7 rows written; checking them with okf-validate and okf-ground...
+9 facts, 7 rows written, 1 dropped
+dropped dataset 'generalized training dataset': a description, not a dataset name
+[exit 0]
+$ uv run python -c from kdb_tools.lake import Lake, load_config; l=Lake.open(load_config()); print('snapshot after:', l.snapshot()); l.close()
+snapshot after: 209
+[exit 0]
+$ uv run okf-validate kdb
+okf-validate: 0 errors, 0 warnings
+[exit 0]
+$ uv run okf-ground kdb
+okf-ground: 0 errors, 0 warnings
+[exit 0]

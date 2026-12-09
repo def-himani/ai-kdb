@@ -1,9 +1,8 @@
-# Tue Dec  8 21:44:34 EST 2026  branch build-kdb  commit 654899e
 $ uv run python scripts/make_spec.py
-ontology-specs/def-himani-robotics.yaml: 5 new, 5 terms in all
+ontology-specs/def-himani-robotics.yaml: 6 new, 6 terms in all
 [exit 0]
 $ uv run okf-seed kdb --spec ontology-specs/def-himani-robotics.yaml
-5 terms and 0 type pages in place, 6 written
+6 terms and 0 type pages in place, 7 written
 okf-seed: 0 errors, 0 warnings
 [exit 0]
 $ uv run okf-validate kdb

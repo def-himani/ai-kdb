@@ -6,7 +6,7 @@ alt_labels: []
 iri: https://kdb.aegean.ai/vla/def-himani/robotics/embodiments/ur5
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:44:37Z'
+  at: '2026-12-09T07:23:34Z'
 sources:
 - id: seed-ur5-1
   resource: /papers/2303.04137.pdf
