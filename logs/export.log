@@ -1,4 +1,4 @@
-# Tue Dec  8 22:01:57 EST 2026  branch build-kdb  commit e62fcb5
+# Tue Dec  8 22:13:52 EST 2026  branch build-kdb  commit d9b814f
 $ uv run kdb export /Users/himanikamuthukumar/Desktop/ai-kdb-export
-exported to /Users/himanikamuthukumar/Desktop/ai-kdb-export/def-himani-198
-[exit 0]
+kdb export: /Users/himanikamuthukumar/Desktop/ai-kdb-export/def-himani-198 is not empty; export into a fresh folder
+[exit 1]
