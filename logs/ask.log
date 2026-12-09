@@ -1,3 +1,8 @@
 $ uv run kdb ask Which datasets did CoT-VLA use for pretraining?
-kdb ask: Resource In Use Error: connection is busy with another call; it refuses instead of waiting, so use a separate connection from cursor()
-[exit 1]
+[1] CoT-VLA used a part of the Open X-Embodiment dataset for robot demonstration pre-training.
+      2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+[2] CoT-VLA used the Something2Something dataset for pretraining.
+      2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+[3] CoT-VLA used the EPIC-KITCHEN-100 dataset for pretraining.
+      2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+[exit 0]
