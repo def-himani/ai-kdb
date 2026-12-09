@@ -17,7 +17,7 @@ import re
 from kdb_tools.actions import Context
 from kdb_tools.tools import KdbTools, ToolInputError
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent, ModelRetry, RunContext
+from pydantic_ai import Agent, ModelRetry, PromptedOutput, RunContext
 
 from .terms import Terms, norm
 
@@ -123,7 +123,7 @@ def _retry(fn):
     return wrapped
 
 
-def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[Lookup, Answer]:
+def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[Lookup, Answer]:
     agent = Agent(model, deps_type=Lookup, output_type=Answer, instructions=INSTRUCTIONS, retries=retries,
                   model_settings=settings or None)
 
@@ -252,17 +252,29 @@ def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[L
 
 
 def claims_cite_real_evidence(ctx: RunContext[Lookup], answer: Answer) -> Answer:
-    if answer.answerable and not answer.claims:
-        raise ModelRetry("an answerable question needs claims; or set answerable to false")
+    """Keep the claims whose row and evidence entries exist; send the answer back only when none is left.
+
+    A claim citing a row or entry that does not exist is dropped rather than retried, so one wrong index
+    does not cost the whole answer. Nothing unsupported is printed either way.
+    """
+    if not answer.answerable:
+        return answer.model_copy(update={"claims": []})
+    kept, problems = [], []
     for c in answer.claims:
         row = ctx.deps.kt.get_object(c.object)
         if row is None:
-            raise ModelRetry(f"claim cites the row {c.object}, which does not exist")
-        entries = row.get("evidence") or []
-        unknown = [f"evidence[{i}]" for i in c.evidence if not 0 <= i < len(entries)]
-        if unknown:
-            raise ModelRetry(f"{c.object} has no {', '.join(unknown)}; it has {len(entries)} evidence entries")
-    return answer
+            problems.append(f"the row {c.object} does not exist")
+            continue
+        n = len(row.get("evidence") or [])
+        good = [i for i in c.evidence if 0 <= i < n]
+        if not good:
+            problems.append(f"{c.object} has {n} evidence entries (indexes 0 to {n - 1}), not {c.evidence}")
+            continue
+        kept.append(c.model_copy(update={"evidence": good}))
+    if not kept:
+        raise ModelRetry("no claim cites a real row and evidence entry: " + "; ".join(problems)[:1500]
+                         + ". Cite the iri and evidence indexes exactly as the tools showed them, or set answerable to false.")
+    return answer.model_copy(update={"claims": kept})
 
 
 FINISH = """\
@@ -285,6 +297,12 @@ def _tool_results(messages) -> str:
     return "\n\n".join(parts)
 
 
+def _retry_reasons(messages) -> list[str]:
+    """Why the model's answers were sent back, for the log."""
+    from pydantic_ai.messages import RetryPromptPart
+    return [str(p.content)[:300].replace("\n", " ") for m in messages for p in m.parts if isinstance(p, RetryPromptPart)]
+
+
 def run(agent: Agent[Lookup, Answer], ctx: Context, question: str, settings: dict | None = None):
     """The whole agent run, so the caller can keep its usage and messages for the history.
 
@@ -294,7 +312,7 @@ def run(agent: Agent[Lookup, Answer], ctx: Context, question: str, settings: dic
     import sys
 
     from pydantic_ai import capture_run_messages
-    from pydantic_ai.exceptions import UsageLimitExceeded
+    from pydantic_ai.exceptions import UnexpectedModelBehavior, UsageLimitExceeded
     from pydantic_ai.usage import UsageLimits
     lookup = Lookup(ctx)
     model_settings = {"max_tokens": 8192, "timeout": 180, **(settings or {})}
@@ -302,13 +320,26 @@ def run(agent: Agent[Lookup, Answer], ctx: Context, question: str, settings: dic
         try:
             return agent.run_sync(question, deps=lookup, model_settings=model_settings,
                                   usage_limits=UsageLimits(request_limit=25, output_tokens_limit=40000))
-        except UsageLimitExceeded as e:
+        except (UsageLimitExceeded, UnexpectedModelBehavior) as e:
             print(f"  ({e}; answering from the rows found so far)", file=sys.stderr)
+            for why in _retry_reasons(messages)[-3:]:
+                print(f"  sent back: {why}", file=sys.stderr)
     found = _tool_results(messages)[-60000:]  # the latest results, well inside the context
-    finisher = Agent(agent.model, deps_type=Lookup, output_type=Answer, retries=3, model_settings=agent.model_settings)
-    finisher.output_validator(claims_cite_real_evidence)
-    return finisher.run_sync(f"{FINISH}\nQuestion: {question}\n\n{found}", deps=lookup, model_settings=model_settings,
-                             usage_limits=UsageLimits(request_limit=5, output_tokens_limit=16000))
+    prompt = f"{FINISH}\nQuestion: {question}\n\n{found}"
+    # The answer as a tool call first; a model that will not make one writes it as JSON text instead.
+    for output in (Answer, PromptedOutput(Answer)):
+        finisher = Agent(agent.model, deps_type=Lookup, output_type=output, retries=5, model_settings=agent.model_settings)
+        finisher.output_validator(claims_cite_real_evidence)
+        with capture_run_messages() as messages:
+            try:
+                return finisher.run_sync(prompt, deps=lookup, model_settings=model_settings,
+                                         usage_limits=UsageLimits(request_limit=8, output_tokens_limit=16000))
+            except (UsageLimitExceeded, UnexpectedModelBehavior) as e:
+                print(f"  (the answer step failed: {e})", file=sys.stderr)
+                for why in _retry_reasons(messages)[-3:]:
+                    print(f"  sent back: {why}", file=sys.stderr)
+                last = e
+    raise last
 
 
 def answer(agent: Agent[Lookup, Answer], ctx: Context, question: str) -> Answer:
