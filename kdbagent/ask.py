@@ -13,6 +13,7 @@ from __future__ import annotations
 import functools
 import json
 import re
+import threading
 
 from kdb_tools.actions import Context
 from kdb_tools.tools import KdbTools, ToolInputError
@@ -119,11 +120,17 @@ def cap(rows: list, limit: int, what: str) -> dict:
     return out
 
 
+# The model can ask for several tools at once, and they run in parallel threads; one DuckDB connection takes
+# one call at a time ("connection is busy"), so the tools take turns.
+_LAKE = threading.Lock()
+
+
 def _retry(fn):
     @functools.wraps(fn)
     def wrapped(ctx, *args, **kwargs):
         try:
-            out = fn(ctx, *args, **kwargs)
+            with _LAKE:
+                out = fn(ctx, *args, **kwargs)
         except ToolInputError as e:  # a call the model should correct: it gets the message
             raise ModelRetry(str(e)) from e
         key = (fn.__name__, repr(args), repr(sorted(kwargs.items())))
