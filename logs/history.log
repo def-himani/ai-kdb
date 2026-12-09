@@ -52,4 +52,166 @@ A: [1] Papers disagree on the average success rate of fine-tuned OpenVLA, with 2
 Q: How much does a Franka Panda robot cost?
 A: The kDB does not contain the answer. The knowledge base does not contain information about the price or cost of a Franka Panda robot.
 
+#7  2026-12-09T04:15:06+00:00  model=google/gemma-4-31b-it  tokens=5154/615  kdb=3350efa0  snapshot=198
+Q: Which datasets was SpatialVLA pretrained on?
+A: [1] SpatialVLA was pretrained on the SpatialVLA pre-training dataset (1.1 Million real-world robot episodes).
+         2501.15830 p.1: "SpatialVLA is first pre-trained on top of a vision-language model with 1.1 Million real-world robot episodes, to learn a generalist manipulation policy across multiple robot environments and tasks."
+   [2] SpatialVLA was pretrained on the Open-X-Embodiment dataset, which contains 970k real-world robot demonstrations.
+         2504.19854 p.7: "It is pretrained on the Open-X-Embodiment dataset (Collaboration et al., 2023), which comprises 970k real-world robot demonstrations."
+   [3] SpatialVLA was pretrained on the BridgeData-V2 dataset.
+         2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+   [4] SpatialVLA was pretrained on the Fractal dataset.
+         2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+   [5] SpatialVLA was pretrained on the DROID dataset.
+         2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+   [6] SpatialVLA was pretrained on the BC-Z dataset.
+         2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+   [7] SpatialVLA was pretrained on the Kuka dataset.
+         2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+   [8] SpatialVLA was pretrained on the Stanford Hydra dataset.
+         2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+   [9] SpatialVLA was pretrained on the Language Table dataset.
+         2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+
+#8  2026-12-09T04:15:39+00:00  model=google/gemma-4-31b-it  tokens=54060/331  kdb=1bb29074  snapshot=198
+Q: What data was pi0.5 trained on?
+A: [1] π0.5 was trained in its first training stage with a broad range of robot and non-robot data, including the Open X-Embodiment dataset, diverse mobile manipulator data, diverse multi-environment non-mobile robot data, and cross-embodiment laboratory data.
+         2504.16054 p.6: "In the first training stage, π 0.5 is trained with a broad range of robot and non-robot data, which we summarize below and illustrate in Figure 4."
+   [2] π0.5 was also trained on multi-modal web data and the WebLI dataset, where the web data corresponds to captioning and the prediction corresponds to a high-level language command.
+         2504.16054 p.9: "It also includes high-level data where the prediction corresponds to a high-level language command (HL), and web data corresponding to captioning, VQA, and object localization tasks (WD)."
+
+#9  2026-12-09T04:16:50+00:00  model=google/gemma-4-31b-it  tokens=107738/670  kdb=7446ab57  snapshot=198
+Q: Which datasets did CoT-VLA use for pretraining?
+A: [1] CoT-VLA used a part of the Open X-Embodiment dataset for robot demonstration pre-training.
+         2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+   [2] CoT-VLA used the Something2Something dataset for pretraining.
+         2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+   [3] CoT-VLA used the EPIC-KITCHEN-100 dataset for pretraining.
+         2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+
+#10  2026-12-09T04:17:28+00:00  model=google/gemma-4-31b-it  tokens=14764/600  kdb=cdfcda81  snapshot=198
+Q: Which datasets were RT-2 models co-trained or pretrained on?
+A: [1] RT-2-PaLI-X was co-trained on the RT-1 Training Dataset.
+         2307.15818 p.7: "We combine it with the robot demonstration data from Brohan et al. (2022), which was collected with 13 robots over 17 months in an office kitchen environment."
+   [2] RT-2-PaLM-E was co-trained on the RT-1 Training Dataset.
+         2307.15818 p.7: "We combine it with the robot demonstration data from Brohan et al. (2022), which was collected with 13 robots over 17 months in an office kitchen environment."
+   [3] RT-2-PaLI-X was pretrained on the WebLI dataset.
+         2307.15818 p.19: "The bulk of this data consists of the WebLI dataset, which is around 10B image-text pairs across 109 languages, filtered to the top 10% scoring cross-modal similarity examples to give 1B training examples."
+
+#11  2026-12-09T04:20:53+00:00  model=google/gemma-4-31b-it  tokens=11001/86  kdb=b02c5e1a  snapshot=198
+Q: Which LIBERO suites was Octo fine-tuned on?
+A: The kDB does not contain the answer. The provided tool results identify the model 'Octo' and several LIBERO datasets (Spatial, Object, Goal, Long), but the 'trained_on' tool call for fine-tuning returned no links, meaning there is no information available in the search results regarding which specific LIBERO suites Octo was fine-tuned on.
+
+#12  2026-12-09T04:21:25+00:00  model=google/gemma-4-31b-it  tokens=15127/980  kdb=ba5263d5  snapshot=198
+Q: How did BC-Zero, LAVA and RT-1 perform on the Language Table benchmark?
+A: [1] BC-Zero achieved a performance of 72.0 on the simulated Language Table environment (embodiment WidowX-250) according to row https://data.aegean.ai/vla/def-himani/results/2307.15818/table-1/bc-zero-jang-et-al.-2021/language-table [0].
+         2307.15818 p.9: table value 72 ± 3
+   [2] RT-1 achieved a performance of 74.0 on the simulated Language Table environment (embodiment WidowX-250) according to row https://data.aegean.ai/vla/def-himani/results/2307.15818/table-1/rt-1-brohan-et-al.-2022/language-table [0].
+         2307.15818 p.9: table value 74 ± 13
+   [3] LAVA achieved a performance of 77.0 on the simulated Language Table environment (embodiment WidowX-250) according to row https://data.aegean.ai/vla/def-himani/results/2307.15818/table-1/lava-lynch-et-al.-2022/language-table [0].
+         2307.15818 p.9: table value 77 ± 4
+
+#13  2026-12-09T04:22:09+00:00  model=google/gemma-4-31b-it  tokens=17624/355  kdb=9c79984e  snapshot=198
+Q: What success rate did Diffusion Policy reach on the real-world Push-T task?
+A: [1] Diffusion Policy achieved a success rate of 0.95 on the Realworld Push-T Experiment task using a UR5 embodiment, as reported in paper 2303.04137.
+         2303.04137 p.9: table value 0.95
+
+#14  2026-12-09T04:23:15+00:00  model=google/gemma-4-31b-it  tokens=21581/319  kdb=01820d37  snapshot=198
+Q: Which models were trained on BridgeData V2?
+A: The kDB does not contain the answer. The models trained on BridgeData V2 (SpatialVLA and OpenVLA-OFT) were found using the sql tool, but the sql tool output does not provide row_iris or evidence indexes required for citation in the requested format.
+
+#15  2026-12-09T04:26:25+00:00  model=google/gemma-4-31b-it  tokens=2054/64  kdb=93359b94  snapshot=198
+Q: Which LIBERO suites was Octo fine-tuned on?
+A: The kDB does not contain the answer. The provided search results identify the Octo model and various LIBERO dataset suites (Spatial, Object, Goal, Long), but they do not contain any information regarding which specific LIBERO suites Octo was fine-tuned on.
+
+#16  2026-12-09T04:27:03+00:00  model=google/gemma-4-31b-it  tokens=49549/1072  kdb=cdd03e4d  snapshot=198
+Q: Which models were trained on BridgeData V2?
+A: [1] The model spatialvla was pretrained on BridgeData V2 (https://data.aegean.ai/vla/def-himani/trained-on/spatialvla/bridgedata-v2, 0).
+         2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+   [2] The model openvla-oft was fine-tuned on BridgeData V2 (https://data.aegean.ai/vla/def-himani/trained-on/openvla-oft/bridgedata-v2, 0).
+         2502.19645 p.16: "Specifically, we train OpenVLA-OFT (without FiLM) on the BridgeData V2 dataset [52], which contains 50,365 real WidowX robot demonstrations (25× more than the four LIBERO task suites combined)."
+
+#17  2026-12-09T04:29:19+00:00  model=google/gemma-4-31b-it  tokens=5292/411  kdb=0a68ded7  snapshot=198
+Q: Which LIBERO suites was Octo fine-tuned on?
+A: [1] Octo was fine-tuned on the LIBERO-Spatial suite (https://data.aegean.ai/vla/def-himani/trained-on/octo/libero-spatial, 0).
+         2406.09246 p.37: "The methods that we compare include Diffusion Policy8 [3] trained from scratch, Octo [5] fine-tuned on the target dataset, and OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3."
+   [2] Octo was fine-tuned on the LIBERO-Object suite (https://data.aegean.ai/vla/def-himani/trained-on/octo/libero-object, 0).
+         2406.09246 p.37: "The methods that we compare include Diffusion Policy8 [3] trained from scratch, Octo [5] fine-tuned on the target dataset, and OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3."
+   [3] Octo was fine-tuned on the LIBERO-Goal suite (https://data.aegean.ai/vla/def-himani/trained-on/octo/libero-goal, 0).
+         2406.09246 p.37: "The methods that we compare include Diffusion Policy8 [3] trained from scratch, Octo [5] fine-tuned on the target dataset, and OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3."
+   [4] Octo was fine-tuned on the LIBERO-Long suite (https://data.aegean.ai/vla/def-himani/trained-on/octo/libero-long, 0).
+         2406.09246 p.37: "The methods that we compare include Diffusion Policy8 [3] trained from scratch, Octo [5] fine-tuned on the target dataset, and OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3."
+
+#18  2026-12-09T04:29:48+00:00  model=google/gemma-4-31b-it  tokens=29447/970  kdb=9dd7bafd  snapshot=199  saved=https://data.aegean.ai/vla/def-himani/analyses/faea434031ea
+Q: Which models were pretrained on Open X-Embodiment, and which papers say so?
+A: [1] RT-X was pretrained on the Open X-Embodiment dataset, as stated in paper 2310.08864.
+         2310.08864 p.2: "Specifically, we train the RT-1 [8] and RT-2 [9] models on 9 different robotic manipulators."
+   [2] Octo was pretrained on 800k episodes from the Open X-Embodiment dataset, according to paper 2405.12213.
+         2405.12213 p.1: "Octo is a transformer-based policy pretrained on 800k diverse robot episodes from the Open X-Embodiment dataset [67]."
+   [3] OpenVLA was trained on 970k episodes from the Open X-Embodiment dataset, as reported in paper 2406.09246.
+         2406.09246 p.1: "We present OpenVLA, a 7B-parameter open-source vision-language-action model (VLA), trained on 970k robot episodes from the Open X-Embodiment dataset [1]."
+   [4] CogAct was pretrained on 25 VLA datasets from Open X-Embodiment, as stated in paper 2411.19650.
+         2411.19650 p.13: "We pretrain our model on 25 VLA datasets from Open X-Embodiment [48]."
+   [5] RoboVLMs were pretrained on the Open X-Embodiment dataset, according to paper 2412.14058.
+         2412.14058 p.11: "We use Open X-Embodiment (OXE) [33] as the cross-embodiment dataset, which comprises a diverse range of robot manipulation data collected worldwide and is the most widely used one in recent works [4, 7, 20, 38]."
+   [6] SpatialVLA was pretrained on the Open X-Embodiment dataset, as stated in paper 2504.19854.
+         2504.19854 p.7: "It is pretrained on the Open-X-Embodiment dataset (Collaboration et al., 2023), which comprises 970k real-world robot demonstrations."
+   [7] CoT-VLA was pretrained using a part of the Open X-Embodiment dataset, as reported in paper 2503.22020.
+         2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+   [8] pi0.5 was trained using a broad range of robot and non-robot data in its first stage, as described in paper 2504.16054.
+         2504.16054 p.6: "In the first training stage, π 0.5 is trained with a broad range of robot and non-robot data, which we summarize below and illustrate in Figure 4."
+   [9] NORA was trained on the Open X-Embodiment dataset, as stated in paper 2504.19854.
+         2504.19854 p.2: "To address these challenges, we introduce the Neural Orchestrator for Robotic Autonomy, NORA, a 3B-parameter VLA model trained on the Open X-Embodiment dataset (Collaboration et al., 2023)."
+
+#19  2026-12-09T07:30:29+00:00  model=google/gemma-4-31b-it  tokens=123398/1647  kdb=18248cd9  snapshot=201  saved=https://data.aegean.ai/vla/def-himani/analyses/faea434031ea
+Q: Which models were pretrained on Open X-Embodiment, and which papers say so?
+A: [1] The RT-X model was pretrained on Open X-Embodiment, as stated in paper 2310.08864.
+         2310.08864 p.2: "Specifically, we train the RT-1 [8] and RT-2 [9] models on 9 different robotic manipulators."
+   [2] Octo was pretrained on 800k diverse robot episodes from the Open X-Embodiment dataset, according to paper 2405.12213.
+         2405.12213 p.1: "Octo is a transformer-based policy pretrained on 800k diverse robot episodes from the Open X-Embodiment dataset [67]."
+   [3] OpenVLA was pretrained on the Open-X-Embodiment dataset, as reported in paper 2504.19854.
+         2504.19854 p.7: "It is pretrained on the Open-X-Embodiment dataset (Collaboration et al., 2023), which comprises 970k real-world robot demonstrations."
+   [4] CogAct was pretrained on 25 VLA datasets from Open X-Embodiment, as stated in paper 2411.19650.
+         2411.19650 p.13: "We pretrain our model on 25 VLA datasets from Open X-Embodiment [48]."
+   [5] RoboVLMs was pretrained using Open X-Embodiment as the cross-embodiment dataset, as reported in paper 2412.14058.
+         2412.14058 p.11: "We use Open X-Embodiment (OXE) [33] as the cross-embodiment dataset, which comprises a diverse range of robot manipulation data collected worldwide and is the most widely used one in recent works [4, 7, 20, 38]."
+   [6] SpatialVLA was pretrained on a cross-robot dataset mixture including Open X-Embodiment, according to paper 2501.15830.
+         2501.15830 p.4: "We train SpatialVLA from Paligemma2 backbone [62] on a cross-robot dataset mixture with 1.1 Million real robot demonstrations {ζ 1, ..., ζ n}, covering a diverse range of robot embodiments, scenes, and tasks."
+   [7] CoT-VLA used part of the Open X-Embodiment dataset for robot demonstration pre-training, as stated in paper 2503.22020.
+         2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+   [8] The pi0.5 model was pretrained with data from Open X-Embodiment, as reported in paper 2504.16054.
+         2504.16054 p.6: "In the first training stage, π 0.5 is trained with a broad range of robot and non-robot data, which we summarize below and illustrate in Figure 4."
+   [9] NORA was trained on the Open X-Embodiment dataset, according to paper 2504.19854.
+         2504.19854 p.2: "To address these challenges, we introduce the Neural Orchestrator for Robotic Autonomy, NORA, a 3B-parameter VLA model trained on the Open X-Embodiment dataset (Collaboration et al., 2023)."
+
+#20  2026-12-09T07:36:20+00:00  model=google/gemma-4-31b-it  tokens=45497/8403  kdb=af5b6592  snapshot=201
+Q: What success rate does OpenVLA reach on LIBERO-Long?
+A: [1] OpenVLA reaches a success rate of 53.7 ± 1.3% on the LIBERO-Long suite of the LIBERO benchmark (https://data.aegean.ai/vla/def-himani/results/2406.09246/table-12/openvla-fine-tuned-ours/libero-long-sr) [0].
+         2406.09246 p.37: table value 53.7 ± 1.3%
+
+#21  2026-12-09T07:37:17+00:00  model=google/gemma-4-31b-it  tokens=13548/282  kdb=c5f086f5  snapshot=201
+Q: What success rate did Diffusion Policy reach on the real-world Push-T task?
+A: The kDB does not contain the answer. No results for the 'Push-T' task were found for the Diffusion Policy model in the knowledge base.
+
+#22  2026-12-09T07:37:43+00:00  model=google/gemma-4-31b-it  tokens=10750/235  kdb=f50c28e2  snapshot=201
+Q: How much does a Franka Panda robot cost?
+A: The kDB does not contain the answer. The knowledge base contains performance results for models using the Franka Emika Panda robot, but it does not contain information regarding the cost of the robot.
+
+#23  2026-12-09T07:44:47+00:00  model=google/gemma-4-31b-it  tokens=2972/159  kdb=28aa1021  snapshot=201
+Q: What success rate did Diffusion Policy reach on the real-world Push-T task?
+A: [1] Diffusion Policy achieved a success rate of 0.95 on the real-world Push-T task (Realworld Push-T Experiment) using a UR5 embodiment (2303.04137).
+         2303.04137 p.9: table value 0.95
+         2303.04137 p.9: "Table 6. Realworld Push-T Experiment."
+
+#24  2026-12-09T07:49:02+00:00  model=google/gemma-4-31b-it  tokens=677822/17283  kdb=53bb5c5a  snapshot=208
+Q: Which perturbation types does LIBERO-Plus use to test VLA robustness?
+A: [1] LIBERO-Plus uses camera viewpoint, sensor noise, and object layout as perturbation types to test VLA robustness.
+         2510.13626 p.8: "The corresponding results on the LIBERO-plus benchmark are presented in Table 2."
+   Note: The perturbation types are identified from the titles of the result rows associated with the LIBERO-Plus benchmark in paper 2510.13626.
+
+#25  2026-12-09T07:49:28+00:00  model=google/gemma-4-31b-it  tokens=29001/354  kdb=b2540a72  snapshot=208
+Q: How did OpenVLA perform on LIBERO-Plus under camera perturbations?
+A: [1] OpenVLA-OFT (mixed fine-tuned) achieved a success rate of 92.8% on the LIBERO-Plus benchmark under camera viewpoint perturbations (https://data.aegean.ai/vla/def-himani/results/2510.13626/table-2/camera-viewpoint/success-rate [0])
+         2510.13626 p.8: table value 92.8
+
 [exit 0]
