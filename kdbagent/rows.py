@@ -57,7 +57,8 @@ def canon(name: str) -> str:
     s = SIZE.sub("", name).replace("zero", "0").replace("Zero", "0")
     s = re.sub(r"\s*\((OXE|OpenX)\)", "", s)
     s = re.sub(r"\s+(datasets?|data)\s*$", "", s.strip(), flags=re.I)  # "Open X-Embodiment dataset" = "Open X-Embodiment"
-    s = re.sub(r"[\s-]*\(?(fine-?tuned|finetuned|ft)\)?\s*$", "", s.strip(), flags=re.I)  # "Octo fine-tuned" = "Octo"
+    # "Octo fine-tuned" = "Octo"; a whole word only, so "OpenVLA-OFT" keeps its "FT"
+    s = re.sub(r"[\s-]*\(?\b(fine-?tuned|finetuned|ft)\b\)?\s*$", "", s.strip(), flags=re.I)
     return norm(s)
 
 
@@ -269,6 +270,9 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
         datasets = []
         for d in facts.datasets:
             why = junk_entity("datasets", d.name)
+            if why and why.startswith("an abbreviation") and any(  # "OXE" for an existing Open X-Embodiment
+                    r["table"] == "datasets" and initials(r["title"]) == d.name.strip().lower() for r in reg.rows.values()):
+                why = None
             if why:
                 dropped.append(f"dataset {d.name!r}: {why}")
                 continue
