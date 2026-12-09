@@ -1,4 +1,4 @@
-# Tue Dec  8 22:49:44 EST 2026  branch build-kdb  commit b3fb9e4
-$ uv run kdb ask Which models were pretrained on Open X-Embodiment, and which papers say so? --show
+# Tue Dec  8 22:50:41 EST 2026  branch build-kdb  commit 05270e0
+$ uv run kdb ask What success rate did fine-tuned OpenVLA report on LIBERO-Long? --show
 kdb ask: the model run failed: The next request would exceed the request_limit of 25. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
 [exit 1]
