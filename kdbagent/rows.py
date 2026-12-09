@@ -51,8 +51,34 @@ SIZE = re.compile(r"\s*\(\s*\d+(?:\.\d+)?\s*[BM]\s*\)", re.I)  # "(7B)", "(55B)"
 def canon(name: str) -> str:
     """The key two names of one entity share: π0 = pi0 = pi_0 = pi-zero, RT-2-X (55B) = RT-2-X."""
     s = SIZE.sub("", name).replace("zero", "0").replace("Zero", "0")
-    s = re.sub(r"\s+(dataset|data)\s*$", "", s.strip(), flags=re.I)  # "Open X-Embodiment dataset" = "Open X-Embodiment"
+    s = re.sub(r"\s*\((OXE|OpenX)\)", "", s)
+    s = re.sub(r"\s+(datasets?|data)\s*$", "", s.strip(), flags=re.I)  # "Open X-Embodiment dataset" = "Open X-Embodiment"
+    s = re.sub(r"[\s-]*\(?(fine-?tuned|finetuned|ft)\)?\s*$", "", s.strip(), flags=re.I)  # "Octo fine-tuned" = "Octo"
     return norm(s)
+
+
+def initials(name: str) -> str:
+    """'Open X-Embodiment' -> 'oxe': an all-caps acronym of a name names the same thing."""
+    words = [w for w in re.split(r"[\s\-_/]+", re.sub(r"\(.*?\)", "", name)) if w]
+    return "".join(w[0] for w in words).lower() if len(words) >= 2 else ""
+
+
+GENERIC_DATA = re.compile(r"\b(dataset|datasets|data|mixture|demonstrations?|trajectories|split|splits|assets|tasks?)\b", re.I)
+
+
+def junk_entity(table: str, name: str) -> str | None:
+    """Why a name the model offered is not a model or dataset of its own, or None when it is fine."""
+    n = name.strip()
+    if len(norm(n)) < 2 or re.fullmatch(r"π|pi|ours|baseline|model|setting \d+|vision-language-action models?", n, re.I):
+        return "not a name"
+    if table == "models" and re.search(r"\bhead$|^\d+-layer|\bencoder$|\bbackbone$", n, re.I):
+        return "a model component, not a model"
+    if table == "datasets":
+        if re.fullmatch(r"[A-Z]{1,3}", n):
+            return "an abbreviation from a table, not a dataset name"
+        if n == n.lower() and GENERIC_DATA.search(n):
+            return "a description, not a dataset name"
+    return None
 
 
 class Registry:
@@ -84,6 +110,12 @@ class Registry:
         # Look up by the name only: an alias the model offers (such as "OpenVLA" for OpenVLA-OFT) could merge two
         # different models. Aliases are added to the row below, unless another row already has them.
         iri = self.find(name) if self.find(name) and self.rows[self.find(name)]["table"] == table else None
+        base = re.sub(r"\s+(datasets?|data)$", "", name.strip(), flags=re.I)
+        if iri is None and re.fullmatch(r"[A-Z0-9]{2,6}", base):  # an acronym of an existing entity
+            iri = next((i for i, r in self.rows.items() if r["table"] == table and initials(r["title"]) == base.lower()), None)
+        if iri is None:
+            iri = next((i for i, r in self.rows.items() if r["table"] == table and re.fullmatch(r"[A-Z0-9]{2,6}", r["title"])
+                        and initials(name) == r["title"].lower()), None)  # the acronym came first
         if iri is None:
             iri = f"{self.ctx.iri_base}{table}/{slug(name)}"
             if iri in self.rows:  # the slug is taken by another entity
@@ -189,6 +221,10 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
         model_desc: dict[str, str] = {}
         model_vla: set[str] = set()
         for m in facts.models:
+            why = junk_entity("models", _clean_name(m.name, method))
+            if why:
+                dropped.append(f"model {m.name!r}: {why}")
+                continue
             iri = reg.entity("models", _clean_name(m.name, method), m.aliases)
             ref = ev.quote(m.page, m.quote, iri)
             if ref and len(model_ev.setdefault(iri, [])) < 3:
@@ -197,9 +233,11 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
             if m.is_vla:
                 model_vla.add(iri)
         for r in facts.results:
-            reg.entity("models", _clean_name(r.model, method), [])
+            if not junk_entity("models", _clean_name(r.model, method)):
+                reg.entity("models", _clean_name(r.model, method), [])
         for t in facts.trained_on:
-            reg.entity("models", _clean_name(t.model, method), [])
+            if not junk_entity("models", _clean_name(t.model, method)):
+                reg.entity("models", _clean_name(t.model, method), [])
 
         vla_term = terms.resolve("vision-language-action model", "models")
         models = []
@@ -222,6 +260,10 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
         # datasets
         datasets = []
         for d in facts.datasets:
+            why = junk_entity("datasets", d.name)
+            if why:
+                dropped.append(f"dataset {d.name!r}: {why}")
+                continue
             collection = [i for i in (terms.resolve(c, "collection") for c in d.collection) if i]
             ref = ev.quote(d.page, d.quote, d.name)
             known = reg.find(d.name)
@@ -330,6 +372,16 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
     return written, dropped
 
 
+def metric_key(metric: str | None) -> str:
+    """'success rate (%)', 'Success Rate (SR)' and 'avg. success' are one metric; others compare as written."""
+    m = (metric or "").lower()
+    if "success" in m:
+        return "success"
+    if "len" in m:
+        return "length"
+    return norm(m)
+
+
 def _contested(ctx: Context, paper, new: list[dict]) -> list[dict]:
     """A contested row for each new result that another paper reports differently under the same conditions."""
     out = []
@@ -338,11 +390,13 @@ def _contested(ctx: Context, paper, new: list[dict]) -> list[dict]:
         try:
             older = ctx.lake.con.execute(
                 "SELECT iri, value FROM results WHERE model = ? AND task = ? AND benchmark = ? AND suite = ? "
-                "AND embodiment = ? AND coalesce(perturbation, '') = ? AND lower(metric) = lower(?) AND iri NOT LIKE ?",
+                "AND embodiment = ? AND coalesce(perturbation, '') = ? AND iri NOT LIKE ?",
                 [r["model"], r["task"], r["benchmark"], r["suite"], r["embodiment"], r.get("perturbation") or "",
-                 r["metric"], own + "%"]).fetchall()
+                 own + "%"]).fetchall()
         except Exception:
             older = []
+        older = [(i, v) for i, v, m in ((i, v, ctx.lake.con.execute("SELECT metric FROM results WHERE iri = ?", [i]).fetchone()[0])
+                                       for i, v in older) if metric_key(m) == metric_key(r["metric"])]
         for old_iri, old_value in older:
             if old_value is None or abs(float(old_value) - r["value"]) < 1e-9:
                 continue
