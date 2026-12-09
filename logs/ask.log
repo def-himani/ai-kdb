@@ -1,6 +1,4 @@
-$ uv run kdb ask Which perturbation types does LIBERO-Plus use to test VLA robustness? --show
-[1] LIBERO-Plus uses camera viewpoint, sensor noise, and object layout as perturbation types to test VLA robustness.
-      2510.13626 p.8: "The corresponding results on the LIBERO-plus benchmark are presented in Table 2."
-Note: The perturbation types are identified from the titles of the result rows associated with the LIBERO-Plus benchmark in paper 2510.13626.
-  [1] 2510.13626 p.8 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-1-2510.13626-p8.png
+$ uv run kdb ask How did OpenVLA perform on LIBERO-Plus under camera perturbations?
+[1] OpenVLA-OFT (mixed fine-tuned) achieved a success rate of 92.8% on the LIBERO-Plus benchmark under camera viewpoint perturbations (https://data.aegean.ai/vla/def-himani/results/2510.13626/table-2/camera-viewpoint/success-rate [0])
+      2510.13626 p.8: table value 92.8
 [exit 0]
