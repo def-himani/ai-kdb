@@ -1,303 +1,102 @@
+- kind: tasks
+  label: To-go Box
+  alt_labels: []
+  broader: null
+  definition: moving several food items from a plate into a to-go box, packing them,
+    and closing the box with both arms
+  arxiv: '2410.24164'
+  page: 10
+  quote: 'To-go box: This task requires moving several food items from a plate into
+    a to-go box, requiring packing the items into the box so that they do not stick
+    out, and then closing the box with both arms.'
 - kind: embodiments
-  label: embodiments
+  label: Bi-UR5e
   alt_labels: []
   broader: null
-  definition: multiple robot embodiments with differing action spaces
+  definition: Bimanual UR5e robot setup
   arxiv: '2410.24164'
-  page: 4
-  quote: The resulting π0 model can be used to control multiple robot embodiments
-    with differing action spaces to accomplish a wide variety of tasks.
-- kind: benchmarks
-  label: benchmarks
-  alt_labels: []
-  broader: null
-  definition: variety of dexterous tasks
-  arxiv: '2410.24164'
-  page: 3
-  quote: We evaluate our approach by pre-training on over 10,000 hours of robot data,
-    and fine-tuning to a variety of dexterous tasks, including laundry folding (see
-    Figure 2), clearing a table, putting dishes in a microwave, stacking eggs into
-    a carton, assembling a box, and bagging groceries.
+  page: 10
+  quote: (Bi-UR5e)
 - kind: embodiments
-  label: UR5e
+  label: Franka Robot (Fine-tuning)
   alt_labels: []
   broader: null
-  definition: A single-arm robot with a parallel jaw gripper and two cameras.
+  definition: Franka robot used for fine-tuning items in drawer task
   arxiv: '2410.24164'
-  page: 6
-  quote: UR5e. An arm with a parallel jaw gripper, with a wrist-mounted and over-the-shoulder
-    camera, for a total of two camera images and a 7-dimensional configuration and
-    action space.
+  page: 10
+  quote: (Franka)
 - kind: embodiments
-  label: Bimanual UR5e
+  label: Bi-ARX Robot (Fine-tuning)
   alt_labels: []
   broader: null
-  definition: A dual-arm robot setup using two UR5e arms.
+  definition: Bimanual ARX robot used to fine-tune tasks
   arxiv: '2410.24164'
-  page: 6
-  quote: Bimanual UR5e. Two UR5e setups, for a total of three camera images and a
-    14-dimensional configuration and action space.
+  page: 10
+  quote: (Bi-ARX)
 - kind: embodiments
-  label: Bimanual Trossen
+  label: Fibocom mobile robot
   alt_labels: []
   broader: null
-  definition: A dual-arm setup using two Trossen ViperX arms based on ALOHA.
+  definition: mobile robot used for laundry tasks
   arxiv: '2410.24164'
-  page: 6
-  quote: Bimanual Trossen. This setup has two 6-DoF Trossen ViperX arms in a configuration
-    based on the ALOHA setup [4, 57], with two wrist cameras and a base camera, and
-    a 14-dimensional configuration and action space.
-- kind: embodiments
-  label: Bimanual ARX & bimanual AgileX
-  alt_labels: []
-  broader: null
-  definition: A dual-arm setup using either ARX or AgileX 6-DoF arms.
-  arxiv: '2410.24164'
-  page: 6
-  quote: Bimanual ARX & bimanual AgileX. This setup uses two 6-DoF arms, and supports
-    either ARX or AgileX arms, with three cameras (two wrist and one base) and a 14-dimensional
-    configuration and action space.
-- kind: embodiments
-  label: Mobile Trossen & mobile ARX
-  alt_labels: []
-  broader: null
-  definition: A mobile manipulator platform with two 6-DoF arms (ARX or Trossen ViperX)
-    on a nonholonomic base.
-  arxiv: '2410.24164'
-  page: 6
-  quote: Mobile Trossen & mobile ARX. This setup is based on the Mobile ALOHA [57]
-    platform, with two 6-DoF arms on a mobile base, which are either ARX arms or Trossen
-    ViperX arms.
-- kind: embodiments
-  label: Mobile Fibocom
-  alt_labels: []
-  broader: null
-  definition: A mobile manipulator platform with two ARX 6-DoF arms on a holonomic
-    base.
-  arxiv: '2410.24164'
-  page: 6
-  quote: Mobile Fibocom. Two 6-DoF ARX arms on a holonomic base.
+  page: 10
+  quote: Fibocom mobile robot
 - kind: tasks
-  label: Shirt folding
+  label: folding laundry
   alt_labels: []
   broader: null
-  definition: the robot must fold a t-shirt, which starts flattened.
+  definition: folding laundry from a bin with a stationary (a) or mobile (b) robot
   arxiv: '2410.24164'
-  page: 7
-  quote: the robot must fold a t-shirt, which starts flattened.
+  page: 11
+  quote: 'This includes: folding laundry from a bin with a stationary (a) or mobile
+    (b) robot, bussing a real lunch table (c), assembling a box (d), packing eggs
+    into a carton (e), and packing food into a to-go box (f).'
 - kind: tasks
-  label: Bussing easy
+  label: bussing a real lunch table
   alt_labels: []
   broader: null
-  definition: the robot must clean a table, putting trash in the trash bin and dishes
-    into the dish bin.
+  definition: bussing a real lunch table (c)
   arxiv: '2410.24164'
-  page: 7
-  quote: the robot must clean a table, putting trash in the trash bin and dishes into
-    the dish bin.
+  page: 11
+  quote: 'This includes: folding laundry from a bin with a stationary (a) or mobile
+    (b) robot, bussing a real lunch table (c), assembling a box (d), packing eggs
+    into a carton (e), and packing food into a to-go box (f).'
 - kind: tasks
-  label: Bussing hard
+  label: assembling a box
   alt_labels: []
   broader: null
-  definition: a harder version of the bussing task, with more objects and more challenging
-    configurations, such as utensils intentionally placed on top of trash objects,
-    objects obstructing each other, and some objects that are not in the pre-training
-    dataset.
+  definition: assembling a box (d)
   arxiv: '2410.24164'
-  page: 7
-  quote: a harder version of the bussing task, with more objects and more challenging
-    configurations, such as utensils intentionally placed on top of trash objects,
-    objects obstructing each other, and some objects that are not in the pre-training
-    dataset.
+  page: 11
+  quote: 'This includes: folding laundry from a bin with a stationary (a) or mobile
+    (b) robot, bussing a real lunch table (c), assembling a box (d), packing eggs
+    into a carton (e), and packing food into a to-go box (f).'
 - kind: tasks
-  label: Grocery bagging
+  label: packing eggs into a carton
   alt_labels: []
   broader: null
-  definition: the robot must bag all grocery items, such as potato chips, marshmallows,
-    and cat food.
+  definition: packing eggs into a carton (e)
   arxiv: '2410.24164'
-  page: 7
-  quote: the robot must bag all grocery items, such as potato chips, marshmallows,
-    and cat food.
+  page: 11
+  quote: 'This includes: folding laundry from a bin with a stationary (a) or mobile
+    (b) robot, bussing a real lunch table (c), assembling a box (d), packing eggs
+    into a carton (e), and packing food into a to-go box (f).'
 - kind: tasks
-  label: Toast out of toaster
+  label: packing food into a to-go box
   alt_labels: []
   broader: null
-  definition: the robot removes toast from a toaster.
+  definition: packing food into a to-go box (f)
   arxiv: '2410.24164'
-  page: 7
-  quote: the robot removes toast from a toaster.
-- kind: tasks
-  label: Bussing
+  page: 11
+  quote: 'This includes: folding laundry from a bin with a stationary (a) or mobile
+    (b) robot, bussing a real lunch table (c), assembling a box (d), packing eggs
+    into a carton (e), and packing food into a to-go box (f).'
+- kind: roles
+  label: trained from scratch
   alt_labels: []
   broader: null
-  definition: Cleaning a table by placing dishes and cutlery in a bin and trash in
-    a trash bin.
+  definition: trained from scratch
   arxiv: '2410.24164'
-  page: 8
-  quote: 'Bussing: the robot must clean a table, placing dishes and cutlery in a bin,
-    and trash into a trash bin.'
-- kind: tasks
-  label: Table setting
-  alt_labels: []
-  broader: null
-  definition: Setting a table by taking items from a bin and adjusting them based
-    on language instructions.
-  arxiv: '2410.24164'
-  page: 8
-  quote: 'Table setting: the robot must take out items from a bin to set a table,
-    including a place mat, dishes, silverware, napkin, and cups, and adjust them according
-    to language instructions.'
-- kind: benchmarks
-  label: Language evaluation
-  alt_labels: []
-  broader: null
-  definition: An evaluation suite consisting of bussing, table setting, and grocery
-    bagging tasks.
-  arxiv: '2410.24164'
-  page: 8
-  quote: The tasks involve bussing a table (top) to put dishes in a bin and garbage
-    in a trash bin, setting a table (middle) by taking items out of a bin, and packing
-    a shopping bag (bottom).
-- kind: embodiments
-  label: Bi-ARX
-  alt_labels: []
-  broader: null
-  definition: A robot used in the language evaluation.
-  arxiv: '2410.24164'
-  page: 8
-  quote: The tasks in our language evaluation. We evaluate our model on 3 different
-    language-conditioned tasks, each of which requires following a sequence of intermediate
-    language commands.
-- kind: embodiments
-  label: Bi-Trossen
-  alt_labels: []
-  broader: null
-  definition: A robot used in the language evaluation.
-  arxiv: '2410.24164'
-  page: 8
-  quote: The tasks in our language evaluation. We evaluate our model on 3 different
-    language-conditioned tasks, each of which requires following a sequence of intermediate
-    language commands.
-- kind: tasks
-  label: tasks
-  alt_labels: []
-  broader: null
-  definition: stack bowls
-  arxiv: '2410.24164'
-  page: 9
-  quote: UR5e stack bowls. This task requires stacking bowls, with four bowls of different
-    sizes.
-- kind: tasks
-  label: Stack bowls
-  alt_labels: []
-  broader: null
-  definition: Stacking bowls into larger bowls.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Stack bowls: This task is scored out of 3. One point for each of two bowls
-    stacked in larger bowls, and one for the neatness of the final product.'
-- kind: tasks
-  label: Towel folding
-  alt_labels: []
-  broader: null
-  definition: Folding a towel in half twice.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Towel folding: This task is scored out of 3. One point for the first half-fold
-    of the towel, one point for the second half-fold of the towel, and one point for
-    neatness of the final product.'
-- kind: tasks
-  label: Tupperware in microwave
-  alt_labels: []
-  broader: null
-  definition: Placing tupperware inside a microwave.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Tupperware in microwave: This task is scored out of 4. One point for opening
-    the microwave, one point for picking up the Tupperware, one point for putting
-    the Tupperware in the microwave, and one point for closing the microwave.'
-- kind: tasks
-  label: Paper towel replacement
-  alt_labels: []
-  broader: null
-  definition: Replacing a paper towel roll on a dispenser.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Paper towel replacement: This task is scored out of 4. One point is given
-    for grasping the old roll, and another point is given for removing it. Then, one
-    point is given for grasping the new paper towel roll, and the final point is given
-    for placing it on the dispenser.'
-- kind: tasks
-  label: Items in drawer
-  alt_labels: []
-  broader: null
-  definition: Picking items and placing them in a drawer.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Items in drawer: This task is scored out of 5. One point for opening the
-    drawer, one point for each of 3 items picked and placed into the drawer, and one
-    point for closing the drawer.'
-- kind: tasks
-  label: Laundry folding
-  alt_labels: []
-  broader: null
-  definition: Folding a mix of shirts and shorts from a bin.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Laundry folding: This task is scored out of 4. Our evaluation includes five
-    items, three shirts of size M, L, and XL and two shorts of size 28 and 36.'
-- kind: tasks
-  label: Mobile laundry
-  alt_labels: []
-  broader: null
-  definition: Folding laundry similar to laundry folding task.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Mobile laundry: This evaluation follows the same protocol as laundry folding.'
-- kind: tasks
-  label: Table bussing
-  alt_labels: []
-  broader: null
-  definition: Sorting 12 objects on a table.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Table bussing: This task is scored out of 12, where there are 12 different
-    objects on the table, and 1 point is given for each correctly sorted object.'
-- kind: tasks
-  label: Box building
-  alt_labels: []
-  broader: null
-  definition: Folding and closing a box.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Box building: This task is scored out of 5. One point is given for successfully
-    picking up the box to begin the task.'
-- kind: tasks
-  label: Packing eggs
-  alt_labels: []
-  broader: null
-  definition: Placing eggs in a carton and closing the lid.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Packing eggs: This task is scored out of 7. One point for each egg placed
-    in the correct slot in the carton, and one point for closing the lid.'
-- kind: tasks
-  label: Dryer unloading
-  alt_labels: []
-  broader: null
-  definition: Unloading clothes from a dryer into a basket.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Dryer unloading: This task involves having the robot approach a dyer with
-    a laundry basket and unload the clothes into the basket.'
-- kind: tasks
-  label: Packing food
-  alt_labels: []
-  broader: null
-  definition: Placing food items from a plate into a to-go box.
-  arxiv: '2410.24164'
-  page: 17
-  quote: 'Packing food: This task is scored out of 5. One point for picking up the
-    plate of food, one point for each of 3 food items placed in the to-go box, and
-    one point for closing the to-go box.'
+  page: 16
+  quote: We design it to be sufficiently expressive to fit our large dataset while
+    still providing good performance when trained from scratch.
