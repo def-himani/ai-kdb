@@ -1,0 +1,281 @@
+"""ask "<question>": answer from the lake alone, citing evidence for every sentence.
+
+The agent reads rows through read-only search tools. Every tool result is small: rows without their
+quotes unless asked, and long lists cut with a note saying how many were left out, so a request
+never outgrows the context (a server cuts an oversized prompt without an error). Each claim of the
+answer names a row and the entries of its evidence; the validator sends back a claim whose row or
+evidence entry does not exist. When the rows hold no answer, the agent says so (answerable=false).
+The agent has no action tools, so it cannot change the lake.
+"""
+
+from __future__ import annotations
+
+import functools
+import json
+import re
+
+from kdb_tools.actions import Context
+from kdb_tools.tools import KdbTools, ToolInputError
+from pydantic import BaseModel, Field
+from pydantic_ai import Agent, ModelRetry, RunContext
+
+from .terms import Terms, norm
+
+INSTRUCTIONS = """\
+You answer questions about vision-language-action (VLA) robot models using ONLY the rows of a knowledge base:
+papers, models, datasets, trained_on links (which model was trained on which dataset, and in what role),
+results (a number for a model under conditions: task, benchmark, suite, robot, perturbation), contested
+claims (two papers disagree) and saved analyses.
+
+How to work:
+- Find the entities first (find_entities), then search rows (search_results, trained_on, contested), then
+  open the rows you will cite with get_row to see their evidence entries.
+- Compare results only when their conditions (benchmark, suite, task, robot, perturbation, metric) match.
+  Say which paper each number comes from. If a contested row exists, report both numbers.
+- Every sentence of your answer is a claim naming ONE row iri and the indexes of that row's evidence entries
+  that support it. Do not state anything that no row supports.
+- If the rows do not contain the answer, set answerable to false and say what is missing in note. Do not
+  answer from your own knowledge. A partial answer is fine when the rows support part of it.
+"""
+
+
+class Claim(BaseModel):
+    text: str = Field(description="one sentence of the answer, in your own words")
+    object: str = Field(description="the iri of the row the evidence is on")
+    evidence: list[int] = Field(min_length=1, description="indexes into that row's evidence list, counted from 0")
+
+
+class Answer(BaseModel):
+    answerable: bool = Field(description="false when the rows do not contain the answer")
+    claims: list[Claim] = Field(default_factory=list)
+    note: str = Field(default="", description="when not answerable, what is missing")
+
+
+class Lookup:
+    """What the tools read: the lake through KdbTools, the terms, and plain SQL over the tables."""
+
+    TABLES = ("papers", "models", "datasets", "trained_on", "results", "contested", "analyses")
+
+    def __init__(self, ctx: Context):
+        self.ctx = ctx
+        self.kt = KdbTools(ctx.root, ctx=ctx)
+        self.terms = Terms.load(ctx.root)
+        self.con = ctx.lake.con
+        self.papers = {sha: arxiv for sha, arxiv in self._q("SELECT media, arxiv_id FROM papers")}
+
+    def _q(self, sql: str, args: list | None = None) -> list[tuple]:
+        try:
+            return self.con.execute(sql, args or []).fetchall()
+        except Exception:
+            return []
+
+    def short(self, iri: str | None) -> str | None:
+        return (self.terms.label(iri) or iri.rsplit("/", 1)[-1]) if iri else None
+
+    def entity_iris(self, name: str, table: str) -> list[str]:
+        key = norm(name)
+        rows = self._q(f"SELECT iri, title, aliases FROM {table}")
+        exact = [i for i, t, a in rows if key in {norm(t), *map(norm, a or [])}]
+        return exact or [i for i, t, a in rows if key and any(key in norm(n) for n in [t, *(a or [])])]
+
+    def term_set(self, label: str | None, *kinds: str) -> set[str] | None:
+        if not label:
+            return None
+        iri = self.terms.resolve(label, *kinds)
+        if not iri:
+            raise ToolInputError(f"{label!r} is not a term; known {'/'.join(kinds)} terms: "
+                                 + "; ".join(t.label for t in self.terms.of_kind(*kinds))[:1500])
+        return self.terms.narrower(iri)
+
+
+def cap(rows: list, limit: int, what: str) -> dict:
+    out = {"count": len(rows), what: rows[:limit]}
+    if len(rows) > limit:
+        out["note"] = f"{len(rows) - limit} more not shown; narrow the search"
+    return out
+
+
+def _retry(fn):
+    @functools.wraps(fn)
+    def wrapped(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except ToolInputError as e:  # a call the model should correct: it gets the message
+            raise ModelRetry(str(e)) from e
+    return wrapped
+
+
+def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[Lookup, Answer]:
+    agent = Agent(model, deps_type=Lookup, output_type=Answer, instructions=INSTRUCTIONS, retries=retries,
+                  model_settings=settings or None)
+
+    @agent.tool
+    @_retry
+    def find_entities(ctx: RunContext[Lookup], name: str) -> dict:
+        """Papers, models and datasets whose title or alias matches name (pi0, π0 and pi_0 match each other)."""
+        out = []
+        for table in ("models", "datasets", "papers"):
+            cols = "iri, title, NULL, NULL" if table == "papers" else "iri, title, aliases, description"
+            for iri, title, aliases, desc in ctx.deps._q(f"SELECT {cols} FROM {table}"):
+                names = [title, *(aliases or [])]
+                if any(norm(name) and norm(name) in norm(n) for n in names):
+                    out.append({"iri": iri, "table": table, "title": title, "aliases": list(aliases or []),
+                                "description": desc})
+        return cap(out, 20, "entities")
+
+    @agent.tool
+    @_retry
+    def list_terms(ctx: RunContext[Lookup], kind: str) -> list[str]:
+        """The labels of the ontology terms of one kind: tasks, benchmarks, embodiments, perturbations, models,
+        collection or roles."""
+        return [t.label for t in ctx.deps.terms.of_kind(kind)][:80]
+
+    @agent.tool
+    @_retry
+    def search_results(ctx: RunContext[Lookup], model: str | None = None, benchmark: str | None = None,
+                       suite: str | None = None, task: str | None = None, embodiment: str | None = None,
+                       perturbation: str | None = None, paper: str | None = None, limit: int = 30) -> dict:
+        """Result rows matching every filter given. Terms include their narrower terms (task 'manipulation' also
+        finds pick-and-place). model is a model name; paper an arXiv id. Rows come without evidence; use get_row."""
+        d = ctx.deps
+        models = set(d.entity_iris(model, "models")) if model else None
+        if model and not models:
+            raise ToolInputError(f"no model is named {model!r}; try find_entities")
+        filt = {"benchmark": d.term_set(benchmark, "benchmarks"), "suite": d.term_set(suite, "benchmarks"),
+                "task": d.term_set(task, "tasks"), "embodiment": d.term_set(embodiment, "embodiments"),
+                "perturbation": d.term_set(perturbation, "perturbations")}
+        rows = d._q("SELECT iri, title, model, task, benchmark, suite, embodiment, perturbation, value, metric, "
+                    "trials FROM results")
+        out = []
+        for iri, title, m, t, b, s, e, p, v, met, n in rows:
+            if models is not None and m not in models:
+                continue
+            if paper and f"/results/{paper}/" not in iri:
+                continue
+            vals = {"benchmark": b, "suite": s, "task": t, "embodiment": e, "perturbation": p}
+            if filt["benchmark"] and not ({b, s} & filt["benchmark"]):
+                continue
+            if any(filt[k] is not None and vals[k] not in filt[k] for k in ("suite", "task", "embodiment", "perturbation")):
+                continue
+            out.append({"iri": iri, "model": d.short(m), "value": v, "metric": met, "benchmark": d.short(b),
+                        "suite": d.short(s), "task": d.short(t), "embodiment": d.short(e),
+                        "perturbation": d.short(p), "trials": n, "paper": iri.split("/results/")[1].split("/")[0]})
+        return cap(out, max(1, min(limit, 60)), "results")
+
+    @agent.tool
+    @_retry
+    def trained_on(ctx: RunContext[Lookup], model: str | None = None, dataset: str | None = None,
+                   role: str | None = None) -> dict:
+        """Training links: which model was trained on which dataset, and the role (pretraining, fine-tuning...).
+        role includes narrower roles (pretraining also finds cross-embodiment pretraining)."""
+        d = ctx.deps
+        ms = set(d.entity_iris(model, "models")) if model else None
+        ds = set(d.entity_iris(dataset, "datasets")) if dataset else None
+        roles = d.term_set(role, "roles")
+        out = []
+        for iri, m, ds_iri, r in d._q("SELECT iri, model, dataset, role FROM trained_on"):
+            if (ms is None or m in ms) and (ds is None or ds_iri in ds) and (roles is None or r in roles):
+                out.append({"iri": iri, "model": d.short(m), "dataset": d.short(ds_iri), "role": d.short(r)})
+        return cap(out, 40, "links")
+
+    @agent.tool
+    @_retry
+    def contested(ctx: RunContext[Lookup], row_iri: str | None = None) -> dict:
+        """Contested claims: a row's evidence that a later paper disputes. Give row_iri to see only its disputes."""
+        out = [{"iri": i, "claim": c, "disputed_by": list(b or [])}
+               for i, c, b in ctx.deps._q("SELECT iri, claim, disputed_by FROM contested")
+               if not row_iri or row_iri in c or any(row_iri in x for x in b or [])]
+        return cap(out, 30, "contested")
+
+    @agent.tool
+    @_retry
+    def get_row(ctx: RunContext[Lookup], iri: str) -> dict:
+        """One row with its evidence entries numbered from 0: the paper, page and quoted sentence or table value."""
+        row = ctx.deps.kt.get_object(iri)
+        if row is None:
+            raise ToolInputError(f"there is no row {iri}")
+        ev = row.pop("evidence", None) or []
+        row = {k: (ctx.deps.short(v) if isinstance(v, str) and v.startswith("https://kdb.aegean.ai/") else v)
+               for k, v in row.items() if v not in (None, [], "")}
+        row["evidence"] = [{"index": n, "paper": ctx.deps.papers.get(e.get("sha256"), e.get("sha256", "")[:12]),
+                            "page": e.get("page"), **({"quote": e["quote"][:400]} if e.get("quote") else {}),
+                            **({"value": e["value"]} if e.get("value") else {})} for n, e in enumerate(ev)]
+        return row
+
+    @agent.tool
+    @_retry
+    def sql(ctx: RunContext[Lookup], query: str) -> dict:
+        """A read-only SQL SELECT over the tables papers, models, datasets, trained_on, results, contested and
+        analyses (DuckDB syntax). At most 50 rows come back."""
+        q = query.strip().rstrip(";")
+        if not re.match(r"(?is)^\s*(select|with)\b", q) or re.search(r"(?i)\b(insert|update|delete|drop|alter|create|attach|copy|install|load|pragma|call|set)\b", q):
+            raise ToolInputError("only a single SELECT query is allowed")
+        try:
+            cur = ctx.deps.con.execute(q)
+            cols = [c[0] for c in cur.description]
+            rows = cur.fetchmany(51)
+        except Exception as e:
+            raise ToolInputError(f"the query failed: {e}") from e
+        out = [{c: (str(v)[:200] if v is not None else None) for c, v in zip(cols, r)} for r in rows[:50]]
+        return {"rows": out, **({"note": "more than 50 rows; narrow the query"} if len(rows) > 50 else {})}
+
+    @agent.output_validator
+    def claims_cite_real_evidence(ctx: RunContext[Lookup], answer: Answer) -> Answer:
+        if answer.answerable and not answer.claims:
+            raise ModelRetry("an answerable question needs claims; or set answerable to false")
+        for c in answer.claims:
+            row = ctx.deps.kt.get_object(c.object)
+            if row is None:
+                raise ModelRetry(f"claim cites the row {c.object}, which does not exist")
+            entries = row.get("evidence") or []
+            unknown = [f"evidence[{i}]" for i in c.evidence if not 0 <= i < len(entries)]
+            if unknown:
+                raise ModelRetry(f"{c.object} has no {', '.join(unknown)}; it has {len(entries)} evidence entries")
+        return answer
+
+    return agent
+
+
+def run(agent: Agent[Lookup, Answer], ctx: Context, question: str, settings: dict | None = None):
+    """The whole agent run, so the caller can keep its usage and messages for the history."""
+    from pydantic_ai.usage import UsageLimits
+    return agent.run_sync(question, deps=Lookup(ctx), model_settings={"max_tokens": 8192, "timeout": 180, **(settings or {})},
+                          usage_limits=UsageLimits(request_limit=25, output_tokens_limit=40000))
+
+
+def answer(agent: Agent[Lookup, Answer], ctx: Context, question: str) -> Answer:
+    return run(agent, ctx, question).output
+
+
+def citations(ctx: Context, ans: Answer) -> list[dict]:
+    """Each claim's evidence entries in full: row, paper, page, bbox, quote or value."""
+    lk = KdbTools(ctx.root, ctx=ctx)
+    papers = {sha: arxiv for sha, arxiv in ctx.lake.con.execute("SELECT media, arxiv_id FROM papers").fetchall()}
+    out = []
+    for n, c in enumerate(ans.claims):
+        ev = (lk.get_object(c.object) or {}).get("evidence") or []
+        for i in c.evidence:
+            if 0 <= i < len(ev):
+                e = ev[i]
+                out.append({"claim": n, "row": c.object, "index": i, "paper": papers.get(e.get("sha256")),
+                            "sha256": e.get("sha256"), "page": e.get("page"), "bbox": e.get("bbox"),
+                            "quote": e.get("quote"), "value": e.get("value")})
+    return out
+
+
+def render(ans: Answer, cites: list[dict]) -> str:
+    if not ans.answerable:
+        return "The kDB does not contain the answer." + (f" {ans.note}" if ans.note else "")
+    lines = []
+    for n, c in enumerate(ans.claims):
+        lines.append(f"[{n + 1}] {c.text}")
+        for x in (x for x in cites if x["claim"] == n):
+            what = f'"{x["quote"]}"' if x.get("quote") else f'table value {x["value"]}'
+            lines.append(f"      {x['paper'] or x['sha256'][:12]} p.{x['page']}: {what}")
+    if ans.note:
+        lines.append(f"Note: {ans.note}")
+    return "\n".join(lines)
+
+
+def to_json(ans: Answer) -> str:
+    return json.dumps(ans.model_dump())

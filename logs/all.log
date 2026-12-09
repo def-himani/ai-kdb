@@ -1,0 +1,622 @@
+# Tue Dec  8 21:24:26 EST 2026  branch build-kdb  commit eb38928
+$ uv run kdb ingest kdb/papers/2112.03227.pdf
+  pages 1-2 of 10: from cache
+  pages 5-6 of 10: from cache
+  pages 7-9 of 10: from cache
+  pages 10-10 of 10: from cache
+  pages 3-4: retrying page by page (Exceeded maximum output retries (4))
+  pages 3-3 of 10: from cache
+  pages 4-4 of 10: from cache
+  read all pages: 6 facts; writing rows...
+  3 rows written; checking them with okf-validate and okf-ground...
+6 facts, 3 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2212.06817.pdf
+  pages 1-2 of 31: from cache
+  pages 3-4 of 31: from cache
+  pages 5-6 of 31: from cache
+  pages 7-8 of 31: from cache
+  pages 9-10 of 31: from cache
+  pages 11-12 of 31: from cache
+  pages 15-20 of 31: from cache
+  pages 21-22 of 31: from cache
+  pages 23-24 of 31: from cache
+  pages 25-26 of 31: from cache
+  pages 27-28 of 31: from cache
+  pages 29-30 of 31: from cache
+  pages 31-31 of 31: from cache
+  pages 13-14: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24586). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 13-13 of 31: from cache
+  pages 14-14 of 31: from cache
+  read all pages: 15 facts; writing rows...
+  5 rows written; checking them with okf-validate and okf-ground...
+15 facts, 5 rows written, 4 dropped
+dropped dataset 'simulation data picking tasks': a description, not a dataset name
+dropped trained_on RT-1/RT-1 dataset: unknown dataset or role  (x2)
+dropped trained_on RT-1/simulation data picking tasks: unknown dataset or role
+[exit 0]
+$ uv run kdb ingest kdb/papers/2303.04137.pdf
+  pages 1-2 of 19: from cache
+  pages 3-4 of 19: from cache
+  pages 5-6 of 19: from cache
+  pages 7-8 of 19: from cache
+  pages 9-10 of 19: from cache
+  pages 11-12 of 19: from cache
+  pages 13-15 of 19: from cache
+  pages 16-17 of 19: from cache
+  pages 18-19 of 19: from cache
+  read all pages: 10 facts; writing rows...
+  6 rows written; checking them with okf-validate and okf-ground...
+  2 new terms proposed in 2303.04137.yaml; run scripts/make_spec.py
+10 facts, 6 rows written, 4 dropped
+dropped dataset 'robomimic square (ph) task': a description, not a dataset name
+dropped dataset 'Sauce Pouring and Spreading dataset': a list of datasets, not one dataset name
+dropped trained_on Diffusion Policy/robomimic square (ph) task: unknown dataset or role
+dropped result Diffusion Policy/Succ%/Diffusion Policy: waiting for benchmark 'Realworld Push-T Experiment', embodiment 'UR5' (a proposed new term is added by the terms step; the second pass then writes it)
+[exit 0]
+$ uv run kdb ingest kdb/papers/2304.13705.pdf
+  pages 1-2 of 18: from cache
+  pages 3-4 of 18: from cache
+  pages 5-6 of 18: from cache
+  pages 7-8 of 18: from cache
+  pages 9-10 of 18: from cache
+  pages 14-15 of 18: from cache
+  pages 16-17 of 18: from cache
+  pages 18-18 of 18: from cache
+  read all pages: 5 facts; writing rows...
+  6 rows written; checking them with okf-validate and okf-ground...
+5 facts, 6 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2306.03310.pdf
+  pages 1-2 of 44: from cache
+  pages 3-4 of 44: from cache
+  pages 5-6 of 44: from cache
+  pages 7-8 of 44: from cache
+  pages 9-10 of 44: from cache
+  pages 16-17 of 44: from cache
+  pages 18-19 of 44: from cache
+  pages 20-21 of 44: from cache
+  pages 22-23 of 44: from cache
+  pages 24-25 of 44: from cache
+  pages 26-27 of 44: from cache
+  pages 28-29 of 44: from cache
+  pages 30-31 of 44: from cache
+  pages 32-33 of 44: from cache
+  pages 34-35 of 44: from cache
+  pages 36-37 of 44: from cache
+  pages 38-39 of 44: from cache
+  pages 40-41 of 44: from cache
+  pages 42-43 of 44: from cache
+  pages 44-44 of 44: from cache
+  read all pages: 3 facts; writing rows...
+  3 rows written; checking them with okf-validate and okf-ground...
+3 facts, 3 rows written, 1 dropped
+dropped dataset 'generated task suites': a description, not a dataset name
+[exit 0]
+$ uv run kdb ingest kdb/papers/2307.15818.pdf
+  pages 1-2 of 26: from cache
+  pages 3-5 of 26: from cache
+  pages 6-7 of 26: from cache
+  pages 8-9 of 26: from cache
+  pages 10-11 of 26: from cache
+  pages 12-19 of 26: from cache
+  pages 20-21 of 26: from cache
+  pages 22-23 of 26: from cache
+  pages 24-25 of 26: from cache
+  pages 26-26 of 26: from cache
+  read all pages: 22 facts; writing rows...
+  15 rows written; checking them with okf-validate and okf-ground...
+  1 new terms proposed in 2307.15818.yaml; run scripts/make_spec.py
+22 facts, 15 rows written, 4 dropped
+dropped result BC-Zero/BC-Zero (Jang et al., 2021)/Language-Table: waiting for benchmark 'Language-Table' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1 (Brohan et al., 2022)/Language-Table: waiting for benchmark 'Language-Table' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result LAVA/LAVA (Lynch et al., 2022)/Language-Table: waiting for benchmark 'Language-Table' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-2-PaLI-3B/RT-2-PaLI-3B (ours)/Language-Table: waiting for benchmark 'Language-Table' (a proposed new term is added by the terms step; the second pass then writes it)
+[exit 0]
+$ uv run kdb ingest kdb/papers/2308.12952.pdf
+  pages 1-2 of 15: from cache
+  pages 3-4 of 15: from cache
+  pages 5-6 of 15: from cache
+  pages 7-8 of 15: from cache
+  pages 13-14 of 15: from cache
+  pages 15-15 of 15: from cache
+  read all pages: 6 facts; writing rows...
+  3 rows written; checking them with okf-validate and okf-ground...
+6 facts, 3 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2310.08864.pdf
+  pages 1-2 of 12: from cache
+  pages 3-4 of 12: from cache
+  pages 5-6 of 12: from cache
+  read all pages: 4 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+4 facts, 4 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2403.12945.pdf
+  pages 1-2 of 26: from cache
+  pages 3-4 of 26: from cache
+  pages 5-6 of 26: from cache
+  pages 7-8 of 26: from cache
+  pages 9-10 of 26: from cache
+  pages 15-16 of 26: from cache
+  pages 17-18 of 26: from cache
+  pages 19-20 of 26: from cache
+  pages 21-22 of 26: from cache
+  pages 23-24 of 26: from cache
+  pages 25-26 of 26: from cache
+  read all pages: 10 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+  1 new terms proposed in 2403.12945.yaml; run scripts/make_spec.py
+10 facts, 4 rows written, 1 dropped
+dropped datasets/RH20T: no collection term
+[exit 0]
+$ uv run kdb ingest kdb/papers/2405.05941.pdf
+  pages 1-2 of 22: from cache
+  pages 3-4 of 22: from cache
+  pages 5-6 of 22: from cache
+  pages 7-8 of 22: from cache
+  pages 9-10 of 22: from cache
+  pages 11-12 of 22: from cache
+  pages 16-17 of 22: from cache
+  pages 18-19 of 22: from cache
+  pages 20-21 of 22: from cache
+  pages 22-22 of 22: from cache
+  read all pages: 14 facts; writing rows...
+  6 rows written; checking them with okf-validate and okf-ground...
+  1 new terms proposed in 2405.05941.yaml; run scripts/make_spec.py
+14 facts, 6 rows written, 11 dropped
+dropped dataset 'demonstration dataset collected in the real environment': a description, not a dataset name
+dropped result SIMPLER-VisMatch/SIMPLER-VisMatch (ours)/Average: waiting for benchmark 'Google Robot tasks' (a proposed new term is added by the terms step; the second pass then writes it)  (x2)
+dropped result SIMPLER-VarAgg/SIMPLER-VarAgg (ours)/Average: waiting for benchmark 'Google Robot tasks' (a proposed new term is added by the terms step; the second pass then writes it)  (x2)
+dropped result SIMPLER SysID/SIMPLER SysID/Control Loss ↓: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SIMPLER SysID/SIMPLER SysID/MMRV ↓: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Setting 1/Setting 1/Control Loss ↓: waiting for benchmark 'Google robot evaluation', model 'Setting 1' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Setting 1/Setting 1/MMRV ↓: waiting for benchmark 'Google robot evaluation', model 'Setting 1' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Setting 2/Setting 2/Control Loss ↓: waiting for benchmark 'Google robot evaluation', model 'Setting 2' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Setting 2/Setting 2/MMRV ↓: waiting for benchmark 'Google robot evaluation', model 'Setting 2' (a proposed new term is added by the terms step; the second pass then writes it)
+[exit 0]
+$ uv run kdb ingest kdb/papers/2405.12213.pdf
+  pages 1-2 of 17: from cache
+  pages 3-4 of 17: from cache
+  pages 5-6 of 17: from cache
+  pages 14-15 of 17: from cache
+  pages 16-17 of 17: from cache
+  pages 7-8 of 17: 7 requests, 49051 in / 8610 out tokens
+  read all pages: 11 facts; writing rows...
+  8 rows written; checking them with okf-validate and okf-ground...
+11 facts, 8 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2406.09246.pdf
+  pages 1-2 of 37: from cache
+  pages 3-4 of 37: from cache
+  pages 5-6 of 37: from cache
+  pages 7-8 of 37: from cache
+  pages 9-10 of 37: from cache
+  pages 11-21 of 37: from cache
+  pages 22-23 of 37: from cache
+  pages 24-25 of 37: from cache
+  pages 26-27 of 37: from cache
+  pages 28-29 of 37: from cache
+  pages 30-31 of 37: from cache
+  pages 32-33 of 37: from cache
+  pages 34-35 of 37: from cache
+  pages 36-37 of 37: from cache
+  read all pages: 87 facts; writing rows...
+  43 rows written; checking them with okf-validate and okf-ground...
+  2 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
+87 facts, 43 rows written, 33 dropped
+dropped dataset 'Franka-Tabletop and Franka-DROID tasks': a list of datasets, not one dataset name
+dropped dataset 'Franka-Tabletop Move <object> onto Plate dataset': a template with a placeholder, not a dataset name
+dropped dataset 'Franka-Tabletop Knock <object> Over dataset': a template with a placeholder, not a dataset name
+dropped dataset 'Franka-Tabletop Cover <object> with Towel dataset': a template with a placeholder, not a dataset name
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x15)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x9)
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x5)
+[exit 0]
+$ uv run kdb ingest kdb/papers/2409.12514.pdf
+  pages 1-2 of 8: from cache
+  pages 3-4 of 8: from cache
+  pages 5-6 of 8: from cache
+  pages 7-7 of 8: from cache
+  read all pages: 9 facts; writing rows...
+  7 rows written; checking them with okf-validate and okf-ground...
+9 facts, 7 rows written, 2 dropped
+dropped dataset 'vision-language dataset': a description, not a dataset name
+dropped trained_on TinyVLA/vision-language dataset: unknown dataset or role
+[exit 0]
+$ uv run kdb ingest kdb/papers/2410.07864.pdf
+  pages 1-2 of 28: from cache
+  pages 3-4 of 28: from cache
+  pages 5-6 of 28: from cache
+  pages 7-8 of 28: from cache
+  pages 9-10 of 28: from cache
+  pages 11-12 of 28: from cache
+  pages 13-14 of 28: from cache
+  pages 15-16 of 28: from cache
+  pages 17-18 of 28: from cache
+  pages 19-20 of 28: from cache
+  pages 21-23 of 28: from cache
+  pages 24-25 of 28: from cache
+  pages 26-27 of 28: from cache
+  pages 28-28 of 28: from cache
+  read all pages: 17 facts; writing rows...
+  6 rows written; checking them with okf-validate and okf-ground...
+17 facts, 6 rows written, 7 dropped
+dropped dataset 'self-created multi-task bimanual dataset': a description, not a dataset name
+dropped dataset 'multi-task bimanual dataset': a description, not a dataset name  (x2)
+dropped dataset 'pre-training datasets': a description, not a dataset name
+dropped dataset 'finetuning dataset': a description, not a dataset name
+dropped trained_on RDT/self-created multi-task bimanual dataset: unknown dataset or role
+dropped trained_on Rh20t/Rh20t: unknown dataset or role
+[exit 0]
+$ uv run kdb ingest kdb/papers/2410.24164.pdf
+  pages 1-2 of 17: from cache
+  pages 3-4 of 17: from cache
+  pages 5-6 of 17: from cache
+  pages 7-8 of 17: from cache
+  pages 9-10 of 17: from cache
+  pages 11-12 of 17: from cache
+  pages 15-16 of 17: from cache
+  pages 17-17 of 17: from cache
+  read all pages: 10 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+10 facts, 4 rows written, 4 dropped
+dropped dataset 'dexterous manipulation datasets': a description, not a dataset name
+dropped dataset 'π dataset': a description, not a dataset name
+dropped dataset 'fine-tuning datasets': a description, not a dataset name
+dropped dataset 'pre-training mixture': a description, not a dataset name
+[exit 0]
+$ uv run kdb ingest kdb/papers/2411.19650.pdf
+  pages 1-2 of 20: from cache
+  pages 3-4 of 20: from cache
+  pages 5-6 of 20: from cache
+  pages 7-8 of 20: from cache
+  pages 10-13 of 20: from cache
+  pages 14-15 of 20: from cache
+  pages 16-17 of 20: from cache
+  pages 18-19 of 20: from cache
+  pages 20-20 of 20: from cache
+  read all pages: 7 facts; writing rows...
+  5 rows written; checking them with okf-validate and okf-ground...
+7 facts, 5 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2412.10345.pdf
+  pages 1-2 of 21: from cache
+  pages 3-4 of 21: from cache
+  pages 5-6 of 21: from cache
+  pages 7-8 of 21: from cache
+  pages 9-11 of 21: from cache
+  pages 12-13 of 21: from cache
+  pages 14-16 of 21: from cache
+  pages 17-18 of 21: from cache
+  pages 19-20 of 21: from cache
+  pages 21-21 of 21: from cache
+  read all pages: 25 facts; writing rows...
+  23 rows written; checking them with okf-validate and okf-ground...
+25 facts, 23 rows written, 3 dropped
+dropped dataset 'visual trace prompting dataset': a description, not a dataset name  (x2)
+dropped trained_on TraceVLA/visual trace prompting dataset: unknown dataset or role
+[exit 0]
+$ uv run kdb ingest kdb/papers/2412.14058.pdf
+  pages 1-2 of 37: from cache
+  pages 3-4 of 37: from cache
+  pages 5-6 of 37: from cache
+  pages 7-8 of 37: from cache
+  pages 11-12 of 37: from cache
+  pages 13-14 of 37: from cache
+  pages 15-16 of 37: from cache
+  pages 17-18 of 37: from cache
+  pages 19-20 of 37: from cache
+  pages 21-22 of 37: from cache
+  pages 26-27 of 37: from cache
+  pages 30-31 of 37: from cache
+  pages 32-33 of 37: from cache
+  pages 34-35 of 37: from cache
+  pages 36-37 of 37: from cache
+  pages 28-29: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 28-28 of 37: from cache
+  pages 29-29 of 37: from cache
+  pages 9-10: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 9-9 of 37: from cache
+  pages 10-10 of 37: from cache
+  read all pages: 64 facts; writing rows...
+  53 rows written; checking them with okf-validate and okf-ground...
+64 facts, 53 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2501.09747.pdf
+  pages 1-2 of 19: from cache
+  pages 3-4 of 19: from cache
+  pages 5-6 of 19: from cache
+  pages 7-8 of 19: from cache
+  pages 9-10 of 19: from cache
+  pages 11-14 of 19: from cache
+  pages 16-17 of 19: from cache
+  pages 18-19 of 19: from cache
+  read all pages: 9 facts; writing rows...
+  2 rows written; checking them with okf-validate and okf-ground...
+9 facts, 2 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2501.15830.pdf
+  pages 1-2 of 20: from cache
+  pages 3-4 of 20: from cache
+  pages 5-6 of 20: from cache
+  pages 7-8 of 20: from cache
+  pages 14-15 of 20: from cache
+  pages 16-17 of 20: from cache
+  pages 18-19 of 20: from cache
+  pages 20-20 of 20: from cache
+  pages 9-10 of 20: 2 requests, 17682 in / 3455 out tokens
+  read all pages: 50 facts; writing rows...
+  33 rows written; checking them with okf-validate and okf-ground...
+50 facts, 33 rows written, 4 dropped
+dropped dataset 'Mixture Dataset of Google Fractal and BridgeData V2': a list of datasets, not one dataset name
+dropped trained_on SpatialVLA/Rh20t: unknown dataset or role  (x2)
+dropped trained_on SpatialVLA/Mixture Dataset of Google Fractal and BridgeData V2: unknown dataset or role
+[exit 0]
+$ uv run kdb ingest kdb/papers/2502.19645.pdf
+  pages 1-2 of 24: from cache
+  pages 3-4 of 24: from cache
+  pages 5-6 of 24: from cache
+  pages 7-8 of 24: from cache
+  pages 9-10 of 24: from cache
+  pages 14-15 of 24: from cache
+  pages 16-17 of 24: from cache
+  pages 18-19 of 24: from cache
+  pages 20-21 of 24: from cache
+  pages 22-23 of 24: from cache
+  pages 24-24 of 24: from cache
+  read all pages: 43 facts; writing rows...
+  16 rows written; checking them with okf-validate and okf-ground...
+43 facts, 16 rows written, 15 dropped
+dropped dataset 'fold shorts dataset': a description, not a dataset name
+dropped result OpenVLA/Put Eggplant into Pot/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Put Eggplant into Pot/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Lift Eggplant/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Lift Eggplant/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Flip Pot Upright/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Flip Pot Upright/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Lift White Tape/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Lift White Tape/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put {Blue Cup, Pink Cup} on Plate/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Put {Blue Cup, Pink Cup} on Plate/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Lift {Cheese, Red Chili Pepper}/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Lift {Cheese, Red Chili Pepper}/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Average/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Average/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+[exit 0]
+$ uv run kdb ingest kdb/papers/2503.14734.pdf
+  pages 1-2 of 36: from cache
+  pages 3-4 of 36: from cache
+  pages 5-6 of 36: from cache
+  pages 7-8 of 36: from cache
+  pages 9-10 of 36: from cache
+  pages 11-12 of 36: from cache
+  pages 13-14 of 36: from cache
+  pages 15-16 of 36: from cache
+  pages 17-18 of 36: from cache
+  pages 19-20 of 36: from cache
+  pages 21-22 of 36: from cache
+  pages 23-24 of 36: from cache
+  pages 25-26 of 36: from cache
+  pages 27-28 of 36: from cache
+  read all pages: 30 facts; writing rows...
+  16 rows written; checking them with okf-validate and okf-ground...
+30 facts, 16 rows written, 10 dropped
+dropped dataset 'human egocentric video data': a description, not a dataset name
+dropped dataset 'synthetic neural trajectories': a description, not a dataset name
+dropped dataset 'simulation trajectories': a description, not a dataset name
+dropped dataset 'in-house collected teleoperation trajectories': a description, not a dataset name
+dropped dataset 'neural trajectories': a description, not a dataset name
+dropped dataset 'full dataset': a description, not a dataset name
+dropped trained_on GR00T N1/human egocentric video data: unknown dataset or role
+dropped trained_on GR00T N1/synthetic neural trajectories: unknown dataset or role
+dropped trained_on GR00T N1/simulation trajectories: unknown dataset or role
+dropped trained_on GR00T N1/in-house collected teleoperation trajectories: unknown dataset or role
+[exit 0]
+$ uv run kdb ingest kdb/papers/2503.19757.pdf
+  pages 1-2 of 17: from cache
+  pages 3-4 of 17: from cache
+  pages 7-8 of 17: from cache
+  pages 13-14 of 17: from cache
+  pages 17-17 of 17: from cache
+  pages 5-6: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 5-5 of 17: from cache
+  pages 15-16: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 15-15 of 17: from cache
+  pages 16-16 of 17: from cache
+  page 6: skipped: Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.
+  read all pages: 64 facts; writing rows...
+  58 rows written; checking them with okf-validate and okf-ground...
+64 facts, 58 rows written, 9 dropped
+dropped model 'Unet1D head': a model component, not a model
+dropped model 'Transformer head': a model component, not a model
+dropped model '8-layer MLP head': a model component, not a model
+dropped model '3-layer MLP head': a model component, not a model
+dropped result Diffusion Policy/Diffusion Policy* [17]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Octo/Octo [72]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA [32]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Dita/Dita (pretrained on OXE)/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Dita/Dita (pretrained on Droid)/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+[exit 0]
+$ uv run kdb ingest kdb/papers/2503.22020.pdf
+  pages 1-2 of 13: from cache
+  pages 3-4 of 13: from cache
+  pages 5-6 of 13: from cache
+  pages 7-8 of 13: from cache
+  pages 13-13 of 13: from cache
+  read all pages: 39 facts; writing rows...
+  32 rows written; checking them with okf-validate and okf-ground...
+39 facts, 32 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2504.16054.pdf
+  pages 1-2 of 19: from cache
+  pages 3-4 of 19: from cache
+  pages 5-6 of 19: from cache
+  pages 7-8 of 19: from cache
+  pages 9-10 of 19: from cache
+  pages 17-18 of 19: from cache
+  pages 19-19 of 19: from cache
+  pages 11-12 of 19: 1 requests, 7898 in / 281 out tokens
+  read all pages: 30 facts; writing rows...
+  14 rows written; checking them with okf-validate and okf-ground...
+30 facts, 14 rows written, 12 dropped
+dropped dataset 'heterogeneous mixture of training tasks': a description, not a dataset name
+dropped dataset 'MM and ME robot data': a list of datasets, not one dataset name
+dropped dataset 'MM': an abbreviation from a table, not a dataset name
+dropped dataset 'ME': an abbreviation from a table, not a dataset name
+dropped dataset 'CE': an abbreviation from a table, not a dataset name
+dropped dataset 'HL': an abbreviation from a table, not a dataset name
+dropped dataset 'VI': an abbreviation from a table, not a dataset name
+dropped trained_on π0.5/MM: unknown dataset or role
+dropped trained_on π0.5/ME: unknown dataset or role
+dropped trained_on π0.5/CE: unknown dataset or role
+dropped trained_on π0.5/HL: unknown dataset or role
+dropped trained_on π0.5/VI: unknown dataset or role
+[exit 0]
+$ uv run kdb ingest kdb/papers/2504.19854.pdf
+  pages 1-2 of 16: 2 requests, 12960 in / 396 out tokens
+  pages 3-4 of 16: from cache
+  pages 5-6 of 16: from cache
+  pages 9-10 of 16: from cache
+  pages 11-12 of 16: from cache
+  pages 13-14 of 16: from cache
+  pages 15-15 of 16: from cache
+  pages 7-8: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 7-7 of 16: from cache
+  pages 8-8 of 16: from cache
+  read all pages: 14 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+14 facts, 4 rows written, 0 dropped
+[exit 0]
+$ uv run kdb ingest kdb/papers/2505.06111.pdf
+  pages 1-2 of 18: 7 requests, 43746 in / 627 out tokens
+  pages 5-6 of 18: from cache
+  pages 7-8 of 18: from cache
+  pages 9-10 of 18: from cache
+  pages 11-16 of 18: from cache
+  pages 17-18 of 18: from cache
+  pages 3-4: retrying page by page (Exceeded maximum output retries (4))
+  pages 3-3 of 18: from cache
+  pages 4-4 of 18: from cache
+  read all pages: 59 facts; writing rows...
+  7 rows written; checking them with okf-validate and okf-ground...
+59 facts, 7 rows written, 49 dropped
+dropped dataset 'GNM': an abbreviation from a table, not a dataset name
+dropped result RT-1/RT-1/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+[exit 0]
+$ uv run kdb ingest kdb/papers/2505.19789.pdf
+  pages 1-4 of 24: from cache
+  pages 5-6 of 24: from cache
+  pages 7-8 of 24: from cache
+  pages 9-10 of 24: from cache
+  pages 11-12 of 24: from cache
+  pages 16-17 of 24: from cache
+  pages 18-19 of 24: from cache
+  pages 24-24 of 24: from cache
+  pages 22-23 of 24: 5 requests, 39052 in / 764 out tokens
+  pages 20-21 of 24: 1 requests, 7219 in / 4885 out tokens
+  read all pages: 38 facts; writing rows...
+  21 rows written; checking them with okf-validate and okf-ground...
+38 facts, 21 rows written, 1 dropped
+dropped dataset 'expert-collected demonstration dataset': a description, not a dataset name
+[exit 0]
+$ uv run kdb ingest kdb/papers/2506.01844.pdf
+  pages 1-2 of 24: from cache
+  pages 6-7 of 24: from cache
+  pages 8-9 of 24: from cache
+  pages 12-13 of 24: from cache
+  pages 20-21 of 24: from cache
+  pages 24-24 of 24: from cache
+  pages 22-23 of 24: 1 requests, 9075 in / 47 out tokens
+  pages 4-5 of 24: 1 requests, 7410 in / 388 out tokens
+  pages 10-11: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 10-10 of 24: from cache
+  pages 11-11 of 24: 1 requests, 6255 in / 551 out tokens
+  pages 14-15: retrying page by page (Exceeded maximum output retries (4))
+  pages 14-14 of 24: from cache
+  pages 15-15 of 24: 7 requests, 47545 in / 600 out tokens
+  read all pages: 29 facts; writing rows...
+  9 rows written; checking them with okf-validate and okf-ground...
+29 facts, 9 rows written, 13 dropped
+dropped model 'π': not a name
+dropped dataset 'public community datasets': a description, not a dataset name
+dropped trained_on SmolVLA/public community datasets: unknown dataset or role
+dropped result SmolVLA/Flow matching/S: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Flow matching/O: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Flow matching/G: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Flow matching/10: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Flow matching/Avg: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/S: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/O: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/G: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/10: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/Avg: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+[exit 0]
+$ uv run kdb ingest kdb/papers/2509.09674.pdf
+  pages 1-2 of 24: 12 requests, 92324 in / 9446 out tokens
+  pages 3-4 of 24: from cache
+  pages 5-6 of 24: from cache
+  pages 7-8 of 24: from cache
+  pages 9-10 of 24: from cache
+  pages 11-12 of 24: from cache
+  pages 15-16 of 24: from cache
+  pages 17-24 of 24: 2 requests, 9449 in / 208 out tokens
+  pages 13-14 of 24: 8 requests, 87221 in / 6312 out tokens
+  read all pages: 3 facts; writing rows...
+  2 rows written; checking them with okf-validate and okf-ground...
+3 facts, 2 rows written, 1 dropped
+dropped dataset 'simulation trajectories': a description, not a dataset name
+[exit 0]
+$ uv run okf-validate kdb
+okf-validate: 0 errors, 0 warnings
+[exit 0]
+$ uv run okf-ground kdb
+okf-ground: 0 errors, 0 warnings
+[exit 0]

@@ -1,0 +1,18 @@
+# Tue Dec  8 21:23:32 EST 2026  branch build-kdb  commit 7866f9d
+$ uv run kdb lake init --team def-himani
+logged the pages already in the kDB (AdoptBundle)
+seeded the core ontology (SeedOntology)
+seeded the vla ontology (SeedOntology)
+bound 8 of the VLA classes to their tables (BindTable)
+the lake of def-himani is ready
+[exit 0]
+$ uv run okf-seed kdb
+44 terms and 35 type pages in place, 47 written
+okf-seed: 0 errors, 0 warnings
+[exit 0]
+$ uv run okf-validate kdb
+okf-validate: 0 errors, 0 warnings
+[exit 0]
+$ uv run okf-ground kdb
+okf-ground: 0 errors, 0 warnings
+[exit 0]
