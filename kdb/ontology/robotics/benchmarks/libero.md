@@ -7,7 +7,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/robotics/benchmarks/libero
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:23:49Z'
+  at: '2026-12-09T07:02:47Z'
 sources:
 - id: seed-libero-1
   resource: /papers/2306.03310.pdf

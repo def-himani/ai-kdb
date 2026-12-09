@@ -8,7 +8,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/robotics/embodiments/google-robot
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:23:49Z'
+  at: '2026-12-09T07:02:47Z'
 sources:
 - id: seed-google-robot-1
   resource: /papers/2405.05941.pdf

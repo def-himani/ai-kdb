@@ -1,8 +1,0 @@
-- kind: benchmarks
-  label: Google robot evaluation
-  alt_labels: []
-  broader: null
-  definition: evaluation suite for the Google Robot using language-conditioned tasks
-  arxiv: '2405.05941'
-  page: 16
-  quote: 'For the Google Robot, we adopt the following language-conditioned tasks:'

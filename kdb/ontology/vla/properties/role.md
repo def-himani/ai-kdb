@@ -6,7 +6,7 @@ datatype: iri
 required: false
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:23:33Z'
+  at: '2026-12-09T07:02:32Z'
 ---
 
 What a model uses a dataset for, such as pretraining, as a term of the datasets ontology or one that extends it.
