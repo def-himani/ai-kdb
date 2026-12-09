@@ -68,7 +68,7 @@ The model server is configured in `kdb.toml`. Any OpenAI-compatible server works
 
 All links must open without requesting access.
 
-- Shared Google Drive folder (lake exports): _TODO_
-- Submission 1 export: _TODO_
+- Shared Google Drive folder (lake exports): https://drive.google.com/drive/folders/1fKkHAaCZeRCSxD53YhMyDinzOLWn9mZz?usp=sharing
+- Submission 1 export: `def-himani-198` in the shared folder (lake snapshot 198)
 - Submission 2 export and findings report: _TODO_
 - Demo video: _TODO_
