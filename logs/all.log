@@ -1,40 +1,39 @@
-# Tue Dec  8 19:11:44 EST 2026  branch setup-architecture-and-starter  commit c40f95e
+# Tue Dec  8 21:05:19 EST 2026  branch build-kdb  commit 35eae98
 $ uv run kdb ingest kdb/papers/2112.03227.pdf
   pages 1-2 of 10: from cache
   pages 5-6 of 10: from cache
   pages 7-9 of 10: from cache
   pages 10-10 of 10: from cache
-  pages 3-4: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 3-4: retrying page by page (Exceeded maximum output retries (4))
   pages 3-3 of 10: from cache
   pages 4-4 of 10: from cache
   read all pages: 6 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-  1 new terms proposed in 2112.03227.yaml; run scripts/make_spec.py
-6 facts, 0 rows written, 0 dropped
+  3 rows written; checking them with okf-validate and okf-ground...
+6 facts, 3 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2212.06817.pdf
   pages 1-2 of 31: from cache
+  pages 3-4 of 31: from cache
   pages 5-6 of 31: from cache
   pages 7-8 of 31: from cache
+  pages 9-10 of 31: from cache
+  pages 11-12 of 31: from cache
   pages 15-20 of 31: from cache
   pages 21-22 of 31: from cache
+  pages 23-24 of 31: from cache
   pages 25-26 of 31: from cache
   pages 27-28 of 31: from cache
   pages 29-30 of 31: from cache
   pages 31-31 of 31: from cache
-  pages 9-10 of 31: 2 requests, 20667 in / 3544 out tokens
-  pages 3-4 of 31: 4 requests, 39869 in / 379 out tokens
-  pages 23-24 of 31: 1 requests, 6206 in / 324 out tokens
-  pages 11-12 of 31: 6 requests, 72486 in / 5622 out tokens
   pages 13-14: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
-  pages 13-13 of 31: 6 requests, 60378 in / 2951 out tokens
+  pages 13-13 of 31: from cache
   pages 14-14 of 31: from cache
   read all pages: 15 facts; writing rows...
-  2 rows written; checking them with okf-validate and okf-ground...
-  13 new terms proposed in 2212.06817.yaml; run scripts/make_spec.py
-15 facts, 2 rows written, 2 dropped
-dropped trained_on RT-1/RT-1 dataset: unknown dataset or role
-dropped trained_on RT-1/RT-1 dataset: unknown dataset or role
+  5 rows written; checking them with okf-validate and okf-ground...
+15 facts, 5 rows written, 4 dropped
+dropped dataset 'simulation data picking tasks': a description, not a dataset name
+dropped trained_on RT-1/RT-1 dataset: unknown dataset or role  (x2)
+dropped trained_on RT-1/simulation data picking tasks: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2303.04137.pdf
   pages 1-2 of 19: from cache
@@ -43,13 +42,17 @@ $ uv run kdb ingest kdb/papers/2303.04137.pdf
   pages 7-8 of 19: from cache
   pages 9-10 of 19: from cache
   pages 11-12 of 19: from cache
+  pages 13-15 of 19: from cache
   pages 16-17 of 19: from cache
   pages 18-19 of 19: from cache
-  pages 13-15 of 19: 1 requests, 10279 in / 153 out tokens
   read all pages: 10 facts; writing rows...
-  2 rows written; checking them with okf-validate and okf-ground...
-  6 new terms proposed in 2303.04137.yaml; run scripts/make_spec.py
-10 facts, 2 rows written, 0 dropped
+  6 rows written; checking them with okf-validate and okf-ground...
+  2 new terms proposed in 2303.04137.yaml; run scripts/make_spec.py
+10 facts, 6 rows written, 4 dropped
+dropped dataset 'robomimic square (ph) task': a description, not a dataset name
+dropped dataset 'Sauce Pouring and Spreading dataset': a list of datasets, not one dataset name
+dropped trained_on Diffusion Policy/robomimic square (ph) task: unknown dataset or role
+dropped result Diffusion Policy/Succ%/Diffusion Policy: waiting for benchmark 'Realworld Push-T Experiment', embodiment 'UR5' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2304.13705.pdf
   pages 1-2 of 18: from cache
@@ -61,19 +64,20 @@ $ uv run kdb ingest kdb/papers/2304.13705.pdf
   pages 16-17 of 18: from cache
   pages 18-18 of 18: from cache
   read all pages: 5 facts; writing rows...
-  1 rows written; checking them with okf-validate and okf-ground...
-  1 new terms proposed in 2304.13705.yaml; run scripts/make_spec.py
-5 facts, 1 rows written, 0 dropped
+  6 rows written; checking them with okf-validate and okf-ground...
+5 facts, 6 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2306.03310.pdf
   pages 1-2 of 44: from cache
   pages 3-4 of 44: from cache
   pages 5-6 of 44: from cache
+  pages 7-8 of 44: from cache
   pages 9-10 of 44: from cache
   pages 16-17 of 44: from cache
   pages 20-21 of 44: from cache
   pages 22-23 of 44: from cache
   pages 24-25 of 44: from cache
+  pages 26-27 of 44: from cache
   pages 28-29 of 44: from cache
   pages 30-31 of 44: from cache
   pages 32-33 of 44: from cache
@@ -82,18 +86,12 @@ $ uv run kdb ingest kdb/papers/2306.03310.pdf
   pages 40-41 of 44: from cache
   pages 42-43 of 44: from cache
   pages 44-44 of 44: from cache
-  pages 7-8 of 44: 2 requests, 20051 in / 147 out tokens
-  pages 18-19: retrying page by page (Exceeded maximum output retries (4))
-  pages 18-18 of 44: from cache
-  pages 19-19 of 44: from cache
-  pages 34-35: retrying page by page (Exceeded maximum output retries (4))
-  pages 26-27 of 44: 2 requests, 21442 in / 5237 out tokens
-  page 34: skipped: Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.
-  pages 35-35 of 44: from cache
+  pages 18-19 of 44: 2 requests, 10133 in / 137 out tokens
+  pages 34-35 of 44: 4 requests, 24221 in / 422 out tokens
   read all pages: 3 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-  12 new terms proposed in 2306.03310.yaml; run scripts/make_spec.py
-3 facts, 0 rows written, 0 dropped
+  3 rows written; checking them with okf-validate and okf-ground...
+3 facts, 3 rows written, 1 dropped
+dropped dataset 'generated task suites': a description, not a dataset name
 [exit 0]
 $ uv run kdb ingest kdb/papers/2307.15818.pdf
   pages 1-2 of 26: from cache
@@ -107,64 +105,75 @@ $ uv run kdb ingest kdb/papers/2307.15818.pdf
   pages 24-25 of 26: from cache
   pages 26-26 of 26: from cache
   read all pages: 22 facts; writing rows...
-  8 rows written; checking them with okf-validate and okf-ground...
-  3 new terms proposed in 2307.15818.yaml; run scripts/make_spec.py
-22 facts, 8 rows written, 0 dropped
+  15 rows written; checking them with okf-validate and okf-ground...
+  1 new terms proposed in 2307.15818.yaml; run scripts/make_spec.py
+22 facts, 15 rows written, 4 dropped
+dropped result BC-Zero/BC-Zero (Jang et al., 2021)/Language-Table: waiting for benchmark 'Language-Table' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1 (Brohan et al., 2022)/Language-Table: waiting for benchmark 'Language-Table' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result LAVA/LAVA (Lynch et al., 2022)/Language-Table: waiting for benchmark 'Language-Table' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-2-PaLI-3B/RT-2-PaLI-3B (ours)/Language-Table: waiting for benchmark 'Language-Table' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2308.12952.pdf
   pages 1-2 of 15: from cache
   pages 3-4 of 15: from cache
   pages 5-6 of 15: from cache
   pages 13-14 of 15: from cache
-  pages 15-15 of 15: 2 requests, 16756 in / 2080 out tokens
-  pages 7-8: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
-  pages 7-7 of 15: 3 requests, 25891 in / 286 out tokens
-  pages 8-8 of 15: from cache
+  pages 15-15 of 15: from cache
+  pages 7-8 of 15: 1 requests, 6588 in / 342 out tokens
   read all pages: 6 facts; writing rows...
-  1 rows written; checking them with okf-validate and okf-ground...
-  3 new terms proposed in 2308.12952.yaml; run scripts/make_spec.py
-6 facts, 1 rows written, 0 dropped
+  3 rows written; checking them with okf-validate and okf-ground...
+6 facts, 3 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2310.08864.pdf
   pages 1-2 of 12: from cache
   pages 3-4 of 12: from cache
   pages 5-6 of 12: from cache
   read all pages: 4 facts; writing rows...
-  1 rows written; checking them with okf-validate and okf-ground...
-  6 new terms proposed in 2310.08864.yaml; run scripts/make_spec.py
-4 facts, 1 rows written, 0 dropped
+  4 rows written; checking them with okf-validate and okf-ground...
+4 facts, 4 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2403.12945.pdf
   pages 1-2 of 26: from cache
   pages 3-4 of 26: from cache
   pages 5-6 of 26: from cache
   pages 7-8 of 26: from cache
+  pages 9-10 of 26: from cache
   pages 15-16 of 26: from cache
   pages 17-18 of 26: from cache
   pages 19-20 of 26: from cache
   pages 21-22 of 26: from cache
   pages 23-24 of 26: from cache
   pages 25-26 of 26: from cache
-  pages 9-10 of 26: 1 requests, 8563 in / 201 out tokens
   read all pages: 10 facts; writing rows...
-  2 rows written; checking them with okf-validate and okf-ground...
-  4 new terms proposed in 2403.12945.yaml; run scripts/make_spec.py
-10 facts, 2 rows written, 0 dropped
+  4 rows written; checking them with okf-validate and okf-ground...
+  1 new terms proposed in 2403.12945.yaml; run scripts/make_spec.py
+10 facts, 4 rows written, 1 dropped
+dropped datasets/RH20T: no collection term
 [exit 0]
 $ uv run kdb ingest kdb/papers/2405.05941.pdf
-  pages 1-2 of 22: 1 requests, 7176 in / 204 out tokens
+  pages 1-2 of 22: from cache
   pages 3-4 of 22: from cache
   pages 5-6 of 22: from cache
+  pages 7-8 of 22: from cache
   pages 9-10 of 22: from cache
   pages 11-12 of 22: from cache
   pages 16-17 of 22: from cache
   pages 18-19 of 22: from cache
   pages 20-21 of 22: from cache
   pages 22-22 of 22: from cache
-  pages 7-8 of 22: 4 requests, 39450 in / 962 out tokens
   read all pages: 14 facts; writing rows...
-  10 rows written; checking them with okf-validate and okf-ground...
-14 facts, 10 rows written, 0 dropped
+  6 rows written; checking them with okf-validate and okf-ground...
+  1 new terms proposed in 2405.05941.yaml; run scripts/make_spec.py
+14 facts, 6 rows written, 11 dropped
+dropped dataset 'demonstration dataset collected in the real environment': a description, not a dataset name
+dropped result SIMPLER-VisMatch/SIMPLER-VisMatch (ours)/Average: waiting for benchmark 'Google Robot tasks' (a proposed new term is added by the terms step; the second pass then writes it)  (x2)
+dropped result SIMPLER-VarAgg/SIMPLER-VarAgg (ours)/Average: waiting for benchmark 'Google Robot tasks' (a proposed new term is added by the terms step; the second pass then writes it)  (x2)
+dropped result SIMPLER SysID/SIMPLER SysID/Control Loss ↓: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SIMPLER SysID/SIMPLER SysID/MMRV ↓: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Setting 1/Setting 1/Control Loss ↓: waiting for benchmark 'Google robot evaluation', model 'Setting 1' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Setting 1/Setting 1/MMRV ↓: waiting for benchmark 'Google robot evaluation', model 'Setting 1' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Setting 2/Setting 2/Control Loss ↓: waiting for benchmark 'Google robot evaluation', model 'Setting 2' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Setting 2/Setting 2/MMRV ↓: waiting for benchmark 'Google robot evaluation', model 'Setting 2' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2405.12213.pdf
   pages 1-2 of 17: from cache
@@ -172,13 +181,12 @@ $ uv run kdb ingest kdb/papers/2405.12213.pdf
   pages 5-6 of 17: from cache
   pages 14-15 of 17: from cache
   pages 16-17 of 17: from cache
-  pages 7-8: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
-  pages 7-7 of 17: 2 requests, 20784 in / 3792 out tokens
+  pages 7-8: retrying page by page (Tool 'find_quote' exceeded max retries count of 4. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries)
+  pages 7-7 of 17: from cache
   pages 8-8 of 17: from cache
   read all pages: 15 facts; writing rows...
-  1 rows written; checking them with okf-validate and okf-ground...
-  3 new terms proposed in 2405.12213.yaml; run scripts/make_spec.py
-15 facts, 1 rows written, 0 dropped
+  11 rows written; checking them with okf-validate and okf-ground...
+15 facts, 11 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 1-2 of 37: from cache
@@ -196,60 +204,69 @@ $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 34-35 of 37: from cache
   pages 36-37 of 37: from cache
   read all pages: 87 facts; writing rows...
-  30 rows written; checking them with okf-validate and okf-ground...
-  4 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
-87 facts, 30 rows written, 0 dropped
+  43 rows written; checking them with okf-validate and okf-ground...
+  2 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
+87 facts, 43 rows written, 33 dropped
+dropped dataset 'Franka-Tabletop and Franka-DROID tasks': a list of datasets, not one dataset name
+dropped dataset 'Franka-Tabletop Move <object> onto Plate dataset': a template with a placeholder, not a dataset name
+dropped dataset 'Franka-Tabletop Knock <object> Over dataset': a template with a placeholder, not a dataset name
+dropped dataset 'Franka-Tabletop Cover <object> with Towel dataset': a template with a placeholder, not a dataset name
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x15)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x9)
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x5)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2409.12514.pdf
   pages 1-2 of 8: from cache
   pages 3-4 of 8: from cache
   pages 5-6 of 8: from cache
-  pages 7-7 of 8: 4 requests, 36407 in / 1708 out tokens
+  pages 7-7 of 8: from cache
   read all pages: 9 facts; writing rows...
-  4 rows written; checking them with okf-validate and okf-ground...
-  2 new terms proposed in 2409.12514.yaml; run scripts/make_spec.py
-9 facts, 4 rows written, 0 dropped
+  7 rows written; checking them with okf-validate and okf-ground...
+9 facts, 7 rows written, 2 dropped
+dropped dataset 'vision-language dataset': a description, not a dataset name
+dropped trained_on TinyVLA/vision-language dataset: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2410.07864.pdf
   pages 1-2 of 28: from cache
   pages 3-4 of 28: from cache
+  pages 5-6 of 28: from cache
   pages 7-8 of 28: from cache
   pages 9-10 of 28: from cache
   pages 11-12 of 28: from cache
   pages 13-14 of 28: from cache
   pages 15-16 of 28: from cache
   pages 17-18 of 28: from cache
+  pages 19-20 of 28: from cache
   pages 21-23 of 28: from cache
   pages 24-25 of 28: from cache
   pages 26-27 of 28: from cache
   pages 28-28 of 28: from cache
-  pages 19-20 of 28: 1 requests, 9298 in / 445 out tokens
-  pages 5-6 of 28: 4 requests, 40708 in / 700 out tokens
   read all pages: 17 facts; writing rows...
-  1 rows written; checking them with okf-validate and okf-ground...
-  4 new terms proposed in 2410.07864.yaml; run scripts/make_spec.py
-17 facts, 1 rows written, 1 dropped
+  6 rows written; checking them with okf-validate and okf-ground...
+17 facts, 6 rows written, 7 dropped
+dropped dataset 'self-created multi-task bimanual dataset': a description, not a dataset name
+dropped dataset 'multi-task bimanual dataset': a description, not a dataset name  (x2)
+dropped dataset 'pre-training datasets': a description, not a dataset name
+dropped dataset 'finetuning dataset': a description, not a dataset name
+dropped trained_on RDT/self-created multi-task bimanual dataset: unknown dataset or role
 dropped trained_on Rh20t/Rh20t: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2410.24164.pdf
-  pages 1-2: retrying page by page (Tool 'find_quote' exceeded max retries count of 4. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries)
-  pages 1-1 of 17: from cache
-  pages 2-2 of 17: from cache
+  pages 1-2 of 17: from cache
   pages 3-4 of 17: from cache
+  pages 5-6 of 17: from cache
+  pages 7-8 of 17: from cache
+  pages 9-10 of 17: from cache
+  pages 11-12 of 17: from cache
+  pages 15-16 of 17: from cache
   pages 17-17 of 17: from cache
-  pages 9-10 of 17: 3 requests, 25905 in / 3203 out tokens
-  pages 15-16: retrying page by page (Exceeded maximum output retries (4))
-  pages 15-15 of 17: from cache
-  pages 16-16 of 17: 3 requests, 21832 in / 282 out tokens
-  pages 5-6 of 17: 4 requests, 56420 in / 11452 out tokens
-  pages 11-12 of 17: 15 requests, 140046 in / 3121 out tokens
-  pages 7-8: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 7-7 of 17: from cache
-  pages 8-8 of 17: from cache
-  read all pages: 7 facts; writing rows...
-  3 rows written; checking them with okf-validate and okf-ground...
-  11 new terms proposed in 2410.24164.yaml; run scripts/make_spec.py
-7 facts, 3 rows written, 0 dropped
+  read all pages: 10 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+10 facts, 4 rows written, 4 dropped
+dropped dataset 'dexterous manipulation datasets': a description, not a dataset name
+dropped dataset 'π dataset': a description, not a dataset name
+dropped dataset 'fine-tuning datasets': a description, not a dataset name
+dropped dataset 'pre-training mixture': a description, not a dataset name
 [exit 0]
 $ uv run kdb ingest kdb/papers/2411.19650.pdf
   pages 1-2 of 20: from cache
@@ -260,16 +277,15 @@ $ uv run kdb ingest kdb/papers/2411.19650.pdf
   pages 14-15 of 20: from cache
   pages 18-19 of 20: from cache
   pages 20-20 of 20: from cache
-  pages 16-17: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=26215). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 16-16 of 20: from cache
-  pages 17-17 of 20: 1 requests, 7183 in / 49 out tokens
+  pages 16-17 of 20: 1 requests, 2886 in / 54 out tokens
   read all pages: 7 facts; writing rows...
-  2 rows written; checking them with okf-validate and okf-ground...
-7 facts, 2 rows written, 0 dropped
+  5 rows written; checking them with okf-validate and okf-ground...
+7 facts, 5 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2412.10345.pdf
   pages 1-2 of 21: from cache
   pages 3-4 of 21: from cache
+  pages 5-6 of 21: from cache
   pages 7-8 of 21: from cache
   pages 9-11 of 21: from cache
   pages 12-13 of 21: from cache
@@ -277,40 +293,37 @@ $ uv run kdb ingest kdb/papers/2412.10345.pdf
   pages 17-18 of 21: from cache
   pages 19-20 of 21: from cache
   pages 21-21 of 21: from cache
-  pages 5-6 of 21: 5 requests, 65586 in / 7961 out tokens
   read all pages: 25 facts; writing rows...
-  19 rows written; checking them with okf-validate and okf-ground...
-  2 new terms proposed in 2412.10345.yaml; run scripts/make_spec.py
-25 facts, 19 rows written, 0 dropped
+  23 rows written; checking them with okf-validate and okf-ground...
+25 facts, 23 rows written, 3 dropped
+dropped dataset 'visual trace prompting dataset': a description, not a dataset name  (x2)
+dropped trained_on TraceVLA/visual trace prompting dataset: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2412.14058.pdf
-  pages 1-2: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 1-1 of 37: from cache
-  pages 2-2 of 37: from cache
+  pages 1-2 of 37: 1 requests, 4545 in / 128 out tokens
   pages 3-4 of 37: from cache
   pages 5-6 of 37: from cache
+  pages 7-8 of 37: from cache
   pages 11-12 of 37: from cache
   pages 13-14 of 37: from cache
   pages 15-16 of 37: from cache
   pages 17-18 of 37: from cache
   pages 19-20 of 37: from cache
+  pages 21-22 of 37: from cache
   pages 26-27 of 37: from cache
   pages 30-31 of 37: from cache
   pages 32-33 of 37: from cache
   pages 34-35 of 37: from cache
-  pages 21-22 of 37: 2 requests, 21975 in / 6261 out tokens
-  pages 36-37 of 37: 1 requests, 5240 in / 15 out tokens
+  pages 36-37 of 37: from cache
   pages 28-29: retrying page by page (Tool 'find_quote' exceeded max retries count of 4. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries)
-  pages 7-8 of 37: 4 requests, 59148 in / 10038 out tokens
-  page 28: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 28-28 of 37: 3 requests, 8569 in / 190 out tokens
   pages 29-29 of 37: from cache
-  pages 9-10: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24915). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 9-9 of 37: 1 requests, 8186 in / 147 out tokens
-  pages 10-10 of 37: 1 requests, 8723 in / 42 out tokens
-  read all pages: 65 facts; writing rows...
-  32 rows written; checking them with okf-validate and okf-ground...
-  13 new terms proposed in 2412.14058.yaml; run scripts/make_spec.py
-65 facts, 32 rows written, 0 dropped
+  pages 9-10: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 9-9 of 37: from cache
+  pages 10-10 of 37: from cache
+  read all pages: 64 facts; writing rows...
+  53 rows written; checking them with okf-validate and okf-ground...
+64 facts, 53 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2501.09747.pdf
   pages 1-2 of 19: from cache
@@ -322,8 +335,8 @@ $ uv run kdb ingest kdb/papers/2501.09747.pdf
   pages 16-17 of 19: from cache
   pages 18-19 of 19: from cache
   read all pages: 9 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-9 facts, 0 rows written, 0 dropped
+  2 rows written; checking them with okf-validate and okf-ground...
+9 facts, 2 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2501.15830.pdf
   pages 1-2 of 20: from cache
@@ -331,19 +344,18 @@ $ uv run kdb ingest kdb/papers/2501.15830.pdf
   pages 5-6 of 20: from cache
   pages 7-8 of 20: from cache
   pages 14-15 of 20: from cache
+  pages 16-17 of 20: from cache
   pages 18-19 of 20: from cache
-  pages 16-17 of 20: 2 requests, 19284 in / 1203 out tokens
-  pages 20-20 of 20: 3 requests, 39387 in / 10767 out tokens
-  pages 9-10: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=27427). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 20-20 of 20: from cache
+  pages 9-10: retrying page by page (Exceeded maximum output retries (4))
   pages 9-9 of 20: from cache
-  page 10: skipped: Exceeded maximum output retries (4)
-  read all pages: 38 facts; writing rows...
-  13 rows written; checking them with okf-validate and okf-ground...
-  8 new terms proposed in 2501.15830.yaml; run scripts/make_spec.py
-38 facts, 13 rows written, 3 dropped
-dropped trained_on SpatialVLA/Rh20t: unknown dataset or role
-dropped trained_on SpatialVLA/BC-Z: unknown dataset or role
-dropped trained_on SpatialVLA/Rh20t: unknown dataset or role
+  pages 10-10 of 20: 2 requests, 12481 in / 505 out tokens
+  read all pages: 40 facts; writing rows...
+  23 rows written; checking them with okf-validate and okf-ground...
+40 facts, 23 rows written, 5 dropped
+dropped dataset 'OXE': an abbreviation from a table, not a dataset name
+dropped dataset 'mixture dataset of Google Fractal and BridgeData V2': a list of datasets, not one dataset name
+dropped trained_on SpatialVLA/Rh20t: unknown dataset or role  (x3)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2502.19645.pdf
   pages 1-2 of 24: from cache
@@ -356,183 +368,287 @@ $ uv run kdb ingest kdb/papers/2502.19645.pdf
   pages 20-21 of 24: from cache
   pages 22-23 of 24: from cache
   pages 24-24 of 24: from cache
-  pages 5-6: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 5-5 of 24: 1 requests, 8308 in / 170 out tokens
-  page 6: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=30410). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  read all pages: 32 facts; writing rows...
-  16 rows written; checking them with okf-validate and okf-ground...
-  1 new terms proposed in 2502.19645.yaml; run scripts/make_spec.py
-32 facts, 16 rows written, 0 dropped
-[exit 0]
+  pages 5-6 of 24: 3 requests, 20423 in / 2173 out tokens
+  read all pages: 43 facts; writing rows...
+  17 rows written; checking them with okf-validate and okf-ground...
+43 facts, 17 rows written, 15 dropped
+dropped dataset 'fold shorts dataset': a description, not a dataset name
+dropped result OpenVLA/Put Eggplant into Pot/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Put Eggplant into Pot/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Lift Eggplant/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Lift Eggplant/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Flip Pot Upright/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Flip Pot Upright/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Lift White Tape/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Lift White Tape/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put {Blue Cup, Pink Cup} on Plate/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Put {Blue Cup, Pink Cup} on Plate/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Lift {Cheese, Red Chili Pepper}/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Lift {Cheese, Red Chili Pepper}/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Average/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA-OFT/Average/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+error project.entity models/https://data.aegean.ai/vla/def-himani/models/openvla-oft: the name OpenVLA-OFT, OpenVLA-OFT+ also names models/https://data.aegean.ai/vla/def-himani/models/openvla-oft-28881f; one entity gets one row
+error project.entity models/https://data.aegean.ai/vla/def-himani/models/openvla-oft-28881f: the name OpenVLA-OFT, OpenVLA-OFT+ also names models/https://data.aegean.ai/vla/def-himani/models/openvla-oft; one entity gets one row
+[exit 1]
 $ uv run kdb ingest kdb/papers/2503.14734.pdf
   pages 1-2 of 36: from cache
+  pages 3-4 of 36: from cache
   pages 5-6 of 36: from cache
   pages 7-8 of 36: from cache
   pages 9-10 of 36: from cache
   pages 11-12 of 36: from cache
   pages 13-14 of 36: from cache
+  pages 15-16 of 36: from cache
   pages 17-18 of 36: from cache
   pages 19-20 of 36: from cache
   pages 21-22 of 36: from cache
   pages 23-24 of 36: from cache
   pages 25-26 of 36: from cache
   pages 27-28 of 36: from cache
-  pages 3-4 of 36: 1 requests, 8687 in / 244 out tokens
-  pages 15-16 of 36: 3 requests, 42528 in / 13151 out tokens
   read all pages: 30 facts; writing rows...
-  5 rows written; checking them with okf-validate and okf-ground...
-  40 new terms proposed in 2503.14734.yaml; run scripts/make_spec.py
-30 facts, 5 rows written, 0 dropped
+  16 rows written; checking them with okf-validate and okf-ground...
+30 facts, 16 rows written, 10 dropped
+dropped dataset 'human egocentric video data': a description, not a dataset name
+dropped dataset 'synthetic neural trajectories': a description, not a dataset name
+dropped dataset 'simulation trajectories': a description, not a dataset name
+dropped dataset 'in-house collected teleoperation trajectories': a description, not a dataset name
+dropped dataset 'neural trajectories': a description, not a dataset name
+dropped dataset 'full dataset': a description, not a dataset name
+dropped trained_on GR00T N1/human egocentric video data: unknown dataset or role
+dropped trained_on GR00T N1/synthetic neural trajectories: unknown dataset or role
+dropped trained_on GR00T N1/simulation trajectories: unknown dataset or role
+dropped trained_on GR00T N1/in-house collected teleoperation trajectories: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2503.19757.pdf
-  pages 1-2 of 17: 1 requests, 9064 in / 138 out tokens
+  pages 1-2 of 17: from cache
   pages 3-4 of 17: from cache
   pages 7-8 of 17: from cache
   pages 13-14 of 17: from cache
   pages 17-17 of 17: from cache
-  pages 15-16: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 5-6: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=28583). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 5-6: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 5-5 of 17: from cache
-  page 6: skipped: Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.
-  page 15: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 15-16: retrying page by page (Exceeded maximum output retries (4))
+  pages 15-15 of 17: 6 requests, 37222 in / 1146 out tokens
   pages 16-16 of 17: from cache
+  page 6: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
   read all pages: 64 facts; writing rows...
-  53 rows written; checking them with okf-validate and okf-ground...
-  10 new terms proposed in 2503.19757.yaml; run scripts/make_spec.py
-64 facts, 53 rows written, 0 dropped
+  59 rows written; checking them with okf-validate and okf-ground...
+64 facts, 59 rows written, 10 dropped
+dropped model 'Unet1D head': a model component, not a model
+dropped model 'Transformer head': a model component, not a model
+dropped model '8-layer MLP head': a model component, not a model
+dropped model '3-layer MLP head': a model component, not a model
+dropped dataset 'OXE': an abbreviation from a table, not a dataset name
+dropped result Diffusion Policy/Diffusion Policy* [17]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Octo/Octo [72]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA [32]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Dita/Dita (pretrained on OXE)/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result Dita/Dita (pretrained on Droid)/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2503.22020.pdf
   pages 1-2 of 13: from cache
+  pages 3-4 of 13: from cache
+  pages 7-8 of 13: from cache
   pages 13-13 of 13: from cache
-  pages 7-8 of 13: 4 requests, 44052 in / 6003 out tokens
-  pages 3-4 of 13: 5 requests, 72221 in / 10504 out tokens
-  pages 5-6: retrying page by page (Exceeded maximum output retries (4))
-  pages 5-5 of 13: from cache
-  pages 6-6 of 13: from cache
-  read all pages: 38 facts; writing rows...
-  23 rows written; checking them with okf-validate and okf-ground...
-  14 new terms proposed in 2503.22020.yaml; run scripts/make_spec.py
-38 facts, 23 rows written, 0 dropped
+  pages 5-6 of 13: 2 requests, 13721 in / 7489 out tokens
+  read all pages: 39 facts; writing rows...
+  32 rows written; checking them with okf-validate and okf-ground...
+39 facts, 32 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2504.16054.pdf
   pages 1-2 of 19: from cache
   pages 3-4 of 19: from cache
   pages 5-6 of 19: from cache
+  pages 7-8 of 19: from cache
   pages 9-10 of 19: from cache
   pages 17-18 of 19: from cache
-  pages 11-12: retrying page by page (Exceeded maximum output retries (4))
-  pages 11-11 of 19: 1 requests, 6364 in / 200 out tokens
+  pages 19-19 of 19: 3 requests, 17039 in / 368 out tokens
+  pages 11-12: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00244852, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 11-11 of 19: from cache
   pages 12-12 of 19: from cache
-  pages 7-8 of 19: 3 requests, 26215 in / 2359 out tokens
-  page 19: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=25437). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  read all pages: 29 facts; writing rows...
-  13 rows written; checking them with okf-validate and okf-ground...
-  4 new terms proposed in 2504.16054.yaml; run scripts/make_spec.py
-29 facts, 13 rows written, 0 dropped
+  read all pages: 30 facts; writing rows...
+  12 rows written; checking them with okf-validate and okf-ground...
+30 facts, 12 rows written, 15 dropped
+dropped dataset 'heterogeneous mixture of training tasks': a description, not a dataset name
+dropped dataset 'MM and ME robot data': a list of datasets, not one dataset name
+dropped dataset 'MM': an abbreviation from a table, not a dataset name
+dropped dataset 'ME': an abbreviation from a table, not a dataset name
+dropped dataset 'CE': an abbreviation from a table, not a dataset name
+dropped dataset 'HL': an abbreviation from a table, not a dataset name
+dropped dataset 'WD': an abbreviation from a table, not a dataset name
+dropped dataset 'VI': an abbreviation from a table, not a dataset name
+dropped dataset 'mobile manipulation data': a description, not a dataset name
+dropped trained_on π0.5/MM: unknown dataset or role
+dropped trained_on π0.5/ME: unknown dataset or role
+dropped trained_on π0.5/CE: unknown dataset or role
+dropped trained_on π0.5/HL: unknown dataset or role
+dropped trained_on π0.5/WD: unknown dataset or role
+dropped trained_on π0.5/VI: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2504.19854.pdf
-  pages 1-2: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 1-1 of 16: 1 requests, 5599 in / 223 out tokens
+  pages 1-2: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 1-1 of 16: from cache
   pages 2-2 of 16: from cache
   pages 3-4 of 16: from cache
   pages 5-6 of 16: from cache
+  pages 9-10 of 16: from cache
+  pages 11-12 of 16: from cache
   pages 13-14 of 16: from cache
   pages 15-15 of 16: from cache
-  pages 11-12 of 16: 1 requests, 8117 in / 388 out tokens
-  pages 7-8: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24352). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 7-8: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
   pages 7-7 of 16: from cache
-  pages 9-10 of 16: 5 requests, 86020 in / 20458 out tokens
-  pages 8-8 of 16: 3 requests, 42809 in / 15905 out tokens
+  pages 8-8 of 16: from cache
   read all pages: 15 facts; writing rows...
-  3 rows written; checking them with okf-validate and okf-ground...
-  36 new terms proposed in 2504.19854.yaml; run scripts/make_spec.py
-15 facts, 3 rows written, 0 dropped
+  4 rows written; checking them with okf-validate and okf-ground...
+15 facts, 4 rows written, 1 dropped
+dropped dataset 'real-world robot demonstrations': a description, not a dataset name
 [exit 0]
 $ uv run kdb ingest kdb/papers/2505.06111.pdf
-  pages 1-2: retrying page by page (Exceeded maximum output retries (4))
-  pages 1-1 of 18: 1 requests, 8328 in / 319 out tokens
-  pages 2-2 of 18: 1 requests, 8520 in / 228 out tokens
-  pages 3-4: retrying page by page (Exceeded maximum output retries (4))
-  pages 9-10 of 18: 5 requests, 47865 in / 3323 out tokens
-  pages 7-8 of 18: 2 requests, 20666 in / 5411 out tokens
-  pages 3-3 of 18: 2 requests, 13292 in / 49 out tokens
-  pages 4-4 of 18: 3 requests, 21972 in / 473 out tokens
-  pages 11-16 of 18: 1 requests, 8311 in / 6498 out tokens
-  pages 17-18 of 18: 3 requests, 33913 in / 8741 out tokens
-  pages 5-6 of 18: 4 requests, 77507 in / 19380 out tokens
+  pages 1-2: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 1-1 of 18: from cache
+  pages 2-2 of 18: from cache
+  pages 5-6 of 18: from cache
+  pages 7-8 of 18: from cache
+  pages 9-10 of 18: from cache
+  pages 11-16 of 18: from cache
+  pages 17-18 of 18: from cache
+  pages 3-4: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 3-3 of 18: from cache
+  pages 4-4 of 18: from cache
   read all pages: 62 facts; writing rows...
-  56 rows written; checking them with okf-validate and okf-ground...
-  25 new terms proposed in 2505.06111.yaml; run scripts/make_spec.py
-62 facts, 56 rows written, 0 dropped
+  8 rows written; checking them with okf-validate and okf-ground...
+62 facts, 8 rows written, 49 dropped
+dropped dataset 'GNM': an abbreviation from a table, not a dataset name
+dropped result RT-1/RT-1/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RT-1/RT-1/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboFlamingo/RoboFlamingo/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SuSIE/SuSIE/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result GR-1/GR-1/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/OpenVLA∗/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result CLOVER/CLOVER/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result RoboDual/RoboDual/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/3: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/4: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/5: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result UniVLA/UniVLA (Ours)/Avg. Len.: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2505.19789.pdf
-  pages 1-4 of 24: 1 requests, 7121 in / 189 out tokens
-  pages 11-12 of 24: 1 requests, 7830 in / 15 out tokens
-  pages 9-10 of 24: 1 requests, 8892 in / 149 out tokens
-  pages 5-6 of 24: 1 requests, 9290 in / 290 out tokens
-  pages 7-8 of 24: 1 requests, 9528 in / 757 out tokens
-  pages 16-17 of 24: 1 requests, 8430 in / 158 out tokens
-  pages 24-24 of 24: 1 requests, 7587 in / 51 out tokens
-  pages 20-21: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
-  pages 18-19 of 24: 3 requests, 24396 in / 3089 out tokens
-  pages 22-23: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 20-20 of 24: 2 requests, 19311 in / 9538 out tokens
-  pages 22-22 of 24: 3 requests, 28843 in / 10428 out tokens
-  pages 21-21 of 24: 2 requests, 15765 in / 10273 out tokens
-  page 23: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 1-4 of 24: from cache
+  pages 5-6 of 24: from cache
+  pages 7-8 of 24: from cache
+  pages 9-10 of 24: from cache
+  pages 11-12 of 24: from cache
+  pages 16-17 of 24: from cache
+  pages 18-19 of 24: from cache
+  pages 24-24 of 24: from cache
+  pages 22-23: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 22-22 of 24: from cache
+  pages 20-21: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 20-20 of 24: from cache
+  pages 21-21 of 24: from cache
+  page 23: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
   read all pages: 6 facts; writing rows...
   4 rows written; checking them with okf-validate and okf-ground...
-  114 new terms proposed in 2505.19789.yaml; run scripts/make_spec.py
-6 facts, 4 rows written, 0 dropped
+6 facts, 4 rows written, 2 dropped
+dropped dataset 'expert-collected demonstration dataset': a description, not a dataset name
+dropped dataset 'OXE': an abbreviation from a table, not a dataset name
 [exit 0]
 $ uv run kdb ingest kdb/papers/2506.01844.pdf
-  pages 1-2 of 24: 2 requests, 23293 in / 10351 out tokens
-  pages 6-7 of 24: 1 requests, 8814 in / 49 out tokens
-  pages 8-9 of 24: 1 requests, 8974 in / 1388 out tokens
-  pages 12-13 of 24: 2 requests, 17129 in / 470 out tokens
-  pages 20-21 of 24: 1 requests, 10847 in / 51 out tokens
-  pages 10-11: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
-  pages 14-15: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
-  pages 24-24 of 24: 1 requests, 7499 in / 27 out tokens
-  pages 10-10 of 24: 1 requests, 8287 in / 373 out tokens
-  pages 14-14 of 24: 1 requests, 8183 in / 1685 out tokens
-  pages 4-5: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 4-4 of 24: 1 requests, 8468 in / 169 out tokens
-  pages 22-23: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 22-22 of 24: 1 requests, 9195 in / 28 out tokens
-  pages 23-23 of 24: 1 requests, 9166 in / 31 out tokens
-  page 11: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  page 15: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  page 5: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 1-2 of 24: from cache
+  pages 6-7 of 24: from cache
+  pages 8-9 of 24: from cache
+  pages 12-13 of 24: from cache
+  pages 20-21 of 24: from cache
+  pages 24-24 of 24: from cache
+  pages 4-5: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 4-4 of 24: from cache
+  pages 22-23: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 22-22 of 24: from cache
+  pages 23-23 of 24: from cache
+  pages 10-11: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 10-10 of 24: from cache
+  pages 14-15: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 14-14 of 24: from cache
+  page 11: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
+  page 5: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
+  page 15: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
   read all pages: 24 facts; writing rows...
-  19 rows written; checking them with okf-validate and okf-ground...
-  15 new terms proposed in 2506.01844.yaml; run scripts/make_spec.py
-24 facts, 19 rows written, 0 dropped
+  8 rows written; checking them with okf-validate and okf-ground...
+24 facts, 8 rows written, 13 dropped
+dropped model 'π': not a name
+dropped dataset 'public community datasets': a description, not a dataset name
+dropped trained_on SmolVLA/public community datasets: unknown dataset or role
+dropped result SmolVLA/Flow matching/S: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Flow matching/O: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Flow matching/G: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Flow matching/10: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Flow matching/Avg: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/S: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/O: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/G: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/10: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result SmolVLA/Regression/Avg: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2509.09674.pdf
-  pages 1-2: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24615). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  page 1: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=24975). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  page 2: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  pages 3-4 of 24: 1 requests, 8983 in / 178 out tokens
-  pages 7-8 of 24: 2 requests, 16480 in / 131 out tokens
-  pages 11-12 of 24: 1 requests, 9400 in / 681 out tokens
-  pages 5-6 of 24: 2 requests, 16038 in / 8229 out tokens
-  pages 9-10 of 24: 2 requests, 18376 in / 9627 out tokens
-  pages 15-16 of 24: 4 requests, 48208 in / 9567 out tokens
-  pages 17-24: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 13-14: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=29420). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  page 17: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  page 24: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  page 13: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=24613). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
-  pages 14-14 of 24: 2 requests, 14806 in / 8229 out tokens
+  pages 1-2: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  page 1: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
+  page 2: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
+  pages 3-4 of 24: from cache
+  pages 5-6 of 24: from cache
+  pages 7-8 of 24: from cache
+  pages 9-10 of 24: from cache
+  pages 11-12 of 24: from cache
+  pages 15-16 of 24: from cache
+  pages 13-14: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 17-24: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  page 17: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
+  page 13: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
+  pages 14-14 of 24: from cache
+  page 24: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
   read all pages: 2 facts; writing rows...
-  1 rows written; checking them with okf-validate and okf-ground...
-  32 new terms proposed in 2509.09674.yaml; run scripts/make_spec.py
-2 facts, 1 rows written, 0 dropped
+  2 rows written; checking them with okf-validate and okf-ground...
+2 facts, 2 rows written, 1 dropped
+dropped dataset 'simulation trajectories': a description, not a dataset name
 [exit 0]
 $ uv run okf-validate kdb
-ERROR   project.term-label     ontology/def-himani-robotics/benchmarks/robot-manipulation.md: the label Robot manipulation also names ontology/robotics/tasks/manipulation.md in the def-himani-robotics ontology or one it extends or is extended by
-ERROR   project.term-label     ontology/robotics/tasks/manipulation.md: the label Robot manipulation also names ontology/def-himani-robotics/benchmarks/robot-manipulation.md in the robotics ontology or one it extends or is extended by
+ERROR   project.entity         models/https://data.aegean.ai/vla/def-himani/models/openvla-oft: the name OpenVLA-OFT, OpenVLA-OFT+ also names models/https://data.aegean.ai/vla/def-himani/models/openvla-oft-28881f; one entity gets one row
+ERROR   project.entity         models/https://data.aegean.ai/vla/def-himani/models/openvla-oft-28881f: the name OpenVLA-OFT, OpenVLA-OFT+ also names models/https://data.aegean.ai/vla/def-himani/models/openvla-oft; one entity gets one row
 okf-validate: 2 errors, 0 warnings
 [exit 1]
 $ uv run okf-ground kdb
