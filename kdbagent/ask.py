@@ -27,9 +27,12 @@ papers, models, datasets, trained_on links (which model was trained on which dat
 results (a number for a model under conditions: task, benchmark, suite, robot, perturbation), contested
 claims (two papers disagree) and saved analyses.
 
-How to work:
-- Find the entities first (find_entities), then search rows (search_results, trained_on, contested), then
-  open the rows you will cite with get_row to see their evidence entries.
+How to work (be brief: a few tool calls are enough for most questions):
+- Search rows with search_results, trained_on or contested. Their rows already carry their evidence entries
+  (index, paper, page, value or quote), so you can cite them directly. Use find_entities only when a name is
+  not found, and get_row only for a row whose evidence you have not seen.
+- Once the rows you found answer the question, stop searching and give the answer.
+- If two or three searches find nothing relevant, set answerable to false. Do not keep searching.
 - Compare results only when their conditions (benchmark, suite, task, robot, perturbation, metric) match.
   Say which paper each number comes from. If a contested row exists, report both numbers.
 - Every sentence of your answer is a claim naming ONE row iri and the indexes of that row's evidence entries
@@ -73,10 +76,22 @@ class Lookup:
         return (self.terms.label(iri) or iri.rsplit("/", 1)[-1]) if iri else None
 
     def entity_iris(self, name: str, table: str) -> list[str]:
-        key = norm(name)
+        """Rows named name: exactly, then without qualifiers ("fine-tuned OpenVLA" = OpenVLA), then by substring."""
         rows = self._q(f"SELECT iri, title, aliases FROM {table}")
-        exact = [i for i, t, a in rows if key in {norm(t), *map(norm, a or [])}]
-        return exact or [i for i, t, a in rows if key and any(key in norm(n) for n in [t, *(a or [])])]
+        for key in (norm(name), norm(QUALIFIERS.sub(" ", name))):
+            exact = [i for i, t, a in rows if key and key in {norm(t), *map(norm, a or [])}]
+            if exact:
+                return exact
+        key = norm(QUALIFIERS.sub(" ", name)) or norm(name)
+        return [i for i, t, a in rows if key and any(key in norm(n) for n in [t, *(a or [])])]
+
+    def evidence(self, iri: str) -> list[dict]:
+        """A row's evidence entries, short: what a claim cites by index."""
+        ev = (self.kt.get_object(iri) or {}).get("evidence") or []
+        return [{"index": n, "paper": self.papers.get(e.get("sha256"), (e.get("sha256") or "")[:12]),
+                 "page": e.get("page"), **({"value": e["value"]} if e.get("value") else {}),
+                 **({"quote": e["quote"][:160]} if e.get("quote") and not e.get("value") else {})}
+                for n, e in enumerate(ev)]
 
     def term_set(self, label: str | None, *kinds: str) -> set[str] | None:
         if not label:
@@ -86,6 +101,9 @@ class Lookup:
             raise ToolInputError(f"{label!r} is not a term; known {'/'.join(kinds)} terms: "
                                  + "; ".join(t.label for t in self.terms.of_kind(*kinds))[:1500])
         return self.terms.narrower(iri)
+
+
+QUALIFIERS = re.compile(r"\b(fine-?tuned|finetuned|pre-?trained|base|original|model|policy)\b", re.I)
 
 
 def cap(rows: list, limit: int, what: str) -> dict:
@@ -114,11 +132,12 @@ def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[L
     def find_entities(ctx: RunContext[Lookup], name: str) -> dict:
         """Papers, models and datasets whose title or alias matches name (pi0, π0 and pi_0 match each other)."""
         out = []
+        key = norm(QUALIFIERS.sub(" ", name)) or norm(name)
         for table in ("models", "datasets", "papers"):
             cols = "iri, title, NULL, NULL" if table == "papers" else "iri, title, aliases, description"
             for iri, title, aliases, desc in ctx.deps._q(f"SELECT {cols} FROM {table}"):
                 names = [title, *(aliases or [])]
-                if any(norm(name) and norm(name) in norm(n) for n in names):
+                if any(key and key in norm(n) for n in names):
                     out.append({"iri": iri, "table": table, "title": title, "aliases": list(aliases or []),
                                 "description": desc})
         return cap(out, 20, "entities")
@@ -134,9 +153,9 @@ def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[L
     @_retry
     def search_results(ctx: RunContext[Lookup], model: str | None = None, benchmark: str | None = None,
                        suite: str | None = None, task: str | None = None, embodiment: str | None = None,
-                       perturbation: str | None = None, paper: str | None = None, limit: int = 30) -> dict:
-        """Result rows matching every filter given. Terms include their narrower terms (task 'manipulation' also
-        finds pick-and-place). model is a model name; paper an arXiv id. Rows come without evidence; use get_row."""
+                       perturbation: str | None = None, paper: str | None = None, limit: int = 20) -> dict:
+        """Result rows matching every filter given, each with its evidence entries to cite. Terms include their
+        narrower terms (task 'manipulation' also finds pick-and-place). model is a model name; paper an arXiv id."""
         d = ctx.deps
         models = set(d.entity_iris(model, "models")) if model else None
         if model and not models:
@@ -160,7 +179,10 @@ def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[L
             out.append({"iri": iri, "model": d.short(m), "value": v, "metric": met, "benchmark": d.short(b),
                         "suite": d.short(s), "task": d.short(t), "embodiment": d.short(e),
                         "perturbation": d.short(p), "trials": n, "paper": iri.split("/results/")[1].split("/")[0]})
-        return cap(out, max(1, min(limit, 60)), "results")
+        out = cap(out, max(1, min(limit, 40)), "results")
+        for r in out["results"]:
+            r["evidence"] = d.evidence(r["iri"])
+        return out
 
     @agent.tool
     @_retry
@@ -176,7 +198,10 @@ def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[L
         for iri, m, ds_iri, r in d._q("SELECT iri, model, dataset, role FROM trained_on"):
             if (ms is None or m in ms) and (ds is None or ds_iri in ds) and (roles is None or r in roles):
                 out.append({"iri": iri, "model": d.short(m), "dataset": d.short(ds_iri), "role": d.short(r)})
-        return cap(out, 40, "links")
+        out = cap(out, 30, "links")
+        for r in out["links"]:
+            r["evidence"] = d.evidence(r["iri"])
+        return out
 
     @agent.tool
     @_retry
@@ -185,7 +210,10 @@ def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[L
         out = [{"iri": i, "claim": c, "disputed_by": list(b or [])}
                for i, c, b in ctx.deps._q("SELECT iri, claim, disputed_by FROM contested")
                if not row_iri or row_iri in c or any(row_iri in x for x in b or [])]
-        return cap(out, 30, "contested")
+        out = cap(out, 15, "contested")
+        for r in out["contested"]:
+            r["evidence"] = ctx.deps.evidence(r["iri"])
+        return out
 
     @agent.tool
     @_retry
@@ -219,28 +247,68 @@ def make_agent(model, settings: dict | None = None, retries: int = 3) -> Agent[L
         out = [{c: (str(v)[:200] if v is not None else None) for c, v in zip(cols, r)} for r in rows[:50]]
         return {"rows": out, **({"note": "more than 50 rows; narrow the query"} if len(rows) > 50 else {})}
 
-    @agent.output_validator
-    def claims_cite_real_evidence(ctx: RunContext[Lookup], answer: Answer) -> Answer:
-        if answer.answerable and not answer.claims:
-            raise ModelRetry("an answerable question needs claims; or set answerable to false")
-        for c in answer.claims:
-            row = ctx.deps.kt.get_object(c.object)
-            if row is None:
-                raise ModelRetry(f"claim cites the row {c.object}, which does not exist")
-            entries = row.get("evidence") or []
-            unknown = [f"evidence[{i}]" for i in c.evidence if not 0 <= i < len(entries)]
-            if unknown:
-                raise ModelRetry(f"{c.object} has no {', '.join(unknown)}; it has {len(entries)} evidence entries")
-        return answer
-
+    agent.output_validator(claims_cite_real_evidence)
     return agent
 
 
+def claims_cite_real_evidence(ctx: RunContext[Lookup], answer: Answer) -> Answer:
+    if answer.answerable and not answer.claims:
+        raise ModelRetry("an answerable question needs claims; or set answerable to false")
+    for c in answer.claims:
+        row = ctx.deps.kt.get_object(c.object)
+        if row is None:
+            raise ModelRetry(f"claim cites the row {c.object}, which does not exist")
+        entries = row.get("evidence") or []
+        unknown = [f"evidence[{i}]" for i in c.evidence if not 0 <= i < len(entries)]
+        if unknown:
+            raise ModelRetry(f"{c.object} has no {', '.join(unknown)}; it has {len(entries)} evidence entries")
+    return answer
+
+
+FINISH = """\
+The search budget for this question is used up. Below are the question and every tool result found so far.
+Answer now from these rows only, citing each claim's row iri and evidence indexes as shown in the results.
+If they do not contain the answer, set answerable to false and say what is missing.
+"""
+
+
+def _tool_results(messages) -> str:
+    """Every tool call and its result from a run, as text for the finishing step."""
+    from pydantic_ai.messages import ModelRequest, ModelResponse, ToolCallPart, ToolReturnPart
+    calls, parts = {}, []
+    for m in messages:
+        for p in m.parts:
+            if isinstance(m, ModelResponse) and isinstance(p, ToolCallPart):
+                calls[p.tool_call_id] = f"{p.tool_name}({p.args_as_json_str()})"
+            elif isinstance(m, ModelRequest) and isinstance(p, ToolReturnPart):
+                parts.append(f"## {calls.get(p.tool_call_id, p.tool_name)}\n{p.model_response_str()}")
+    return "\n\n".join(parts)
+
+
 def run(agent: Agent[Lookup, Answer], ctx: Context, question: str, settings: dict | None = None):
-    """The whole agent run, so the caller can keep its usage and messages for the history."""
+    """The whole agent run, so the caller can keep its usage and messages for the history.
+
+    A model that keeps searching runs into the request limit. Then a second agent, without tools, answers
+    from every tool result the first one found, so the question still gets an answer or a refusal.
+    """
+    import sys
+
+    from pydantic_ai import capture_run_messages
+    from pydantic_ai.exceptions import UsageLimitExceeded
     from pydantic_ai.usage import UsageLimits
-    return agent.run_sync(question, deps=Lookup(ctx), model_settings={"max_tokens": 8192, "timeout": 180, **(settings or {})},
-                          usage_limits=UsageLimits(request_limit=25, output_tokens_limit=40000))
+    lookup = Lookup(ctx)
+    model_settings = {"max_tokens": 8192, "timeout": 180, **(settings or {})}
+    with capture_run_messages() as messages:
+        try:
+            return agent.run_sync(question, deps=lookup, model_settings=model_settings,
+                                  usage_limits=UsageLimits(request_limit=25, output_tokens_limit=40000))
+        except UsageLimitExceeded as e:
+            print(f"  ({e}; answering from the rows found so far)", file=sys.stderr)
+    found = _tool_results(messages)[-60000:]  # the latest results, well inside the context
+    finisher = Agent(agent.model, deps_type=Lookup, output_type=Answer, retries=3, model_settings=agent.model_settings)
+    finisher.output_validator(claims_cite_real_evidence)
+    return finisher.run_sync(f"{FINISH}\nQuestion: {question}\n\n{found}", deps=lookup, model_settings=model_settings,
+                             usage_limits=UsageLimits(request_limit=5, output_tokens_limit=16000))
 
 
 def answer(agent: Agent[Lookup, Answer], ctx: Context, question: str) -> Answer:
