@@ -1,4 +1,4 @@
-# Tue Dec  8 21:05:19 EST 2026  branch build-kdb  commit 35eae98
+# Tue Dec  8 21:24:26 EST 2026  branch build-kdb  commit eb38928
 $ uv run kdb ingest kdb/papers/2112.03227.pdf
   pages 1-2 of 10: from cache
   pages 5-6 of 10: from cache
@@ -25,7 +25,7 @@ $ uv run kdb ingest kdb/papers/2212.06817.pdf
   pages 27-28 of 31: from cache
   pages 29-30 of 31: from cache
   pages 31-31 of 31: from cache
-  pages 13-14: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 13-14: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24586). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 13-13 of 31: from cache
   pages 14-14 of 31: from cache
   read all pages: 15 facts; writing rows...
@@ -74,6 +74,7 @@ $ uv run kdb ingest kdb/papers/2306.03310.pdf
   pages 7-8 of 44: from cache
   pages 9-10 of 44: from cache
   pages 16-17 of 44: from cache
+  pages 18-19 of 44: from cache
   pages 20-21 of 44: from cache
   pages 22-23 of 44: from cache
   pages 24-25 of 44: from cache
@@ -81,13 +82,12 @@ $ uv run kdb ingest kdb/papers/2306.03310.pdf
   pages 28-29 of 44: from cache
   pages 30-31 of 44: from cache
   pages 32-33 of 44: from cache
+  pages 34-35 of 44: from cache
   pages 36-37 of 44: from cache
   pages 38-39 of 44: from cache
   pages 40-41 of 44: from cache
   pages 42-43 of 44: from cache
   pages 44-44 of 44: from cache
-  pages 18-19 of 44: 2 requests, 10133 in / 137 out tokens
-  pages 34-35 of 44: 4 requests, 24221 in / 422 out tokens
   read all pages: 3 facts; writing rows...
   3 rows written; checking them with okf-validate and okf-ground...
 3 facts, 3 rows written, 1 dropped
@@ -117,9 +117,9 @@ $ uv run kdb ingest kdb/papers/2308.12952.pdf
   pages 1-2 of 15: from cache
   pages 3-4 of 15: from cache
   pages 5-6 of 15: from cache
+  pages 7-8 of 15: from cache
   pages 13-14 of 15: from cache
   pages 15-15 of 15: from cache
-  pages 7-8 of 15: 1 requests, 6588 in / 342 out tokens
   read all pages: 6 facts; writing rows...
   3 rows written; checking them with okf-validate and okf-ground...
 6 facts, 3 rows written, 0 dropped
@@ -181,12 +181,10 @@ $ uv run kdb ingest kdb/papers/2405.12213.pdf
   pages 5-6 of 17: from cache
   pages 14-15 of 17: from cache
   pages 16-17 of 17: from cache
-  pages 7-8: retrying page by page (Tool 'find_quote' exceeded max retries count of 4. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries)
-  pages 7-7 of 17: from cache
-  pages 8-8 of 17: from cache
-  read all pages: 15 facts; writing rows...
-  11 rows written; checking them with okf-validate and okf-ground...
-15 facts, 11 rows written, 0 dropped
+  pages 7-8 of 17: 7 requests, 49051 in / 8610 out tokens
+  read all pages: 11 facts; writing rows...
+  8 rows written; checking them with okf-validate and okf-ground...
+11 facts, 8 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 1-2 of 37: from cache
@@ -275,9 +273,9 @@ $ uv run kdb ingest kdb/papers/2411.19650.pdf
   pages 7-8 of 20: from cache
   pages 10-13 of 20: from cache
   pages 14-15 of 20: from cache
+  pages 16-17 of 20: from cache
   pages 18-19 of 20: from cache
   pages 20-20 of 20: from cache
-  pages 16-17 of 20: 1 requests, 2886 in / 54 out tokens
   read all pages: 7 facts; writing rows...
   5 rows written; checking them with okf-validate and okf-ground...
 7 facts, 5 rows written, 0 dropped
@@ -300,7 +298,7 @@ dropped dataset 'visual trace prompting dataset': a description, not a dataset n
 dropped trained_on TraceVLA/visual trace prompting dataset: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2412.14058.pdf
-  pages 1-2 of 37: 1 requests, 4545 in / 128 out tokens
+  pages 1-2 of 37: from cache
   pages 3-4 of 37: from cache
   pages 5-6 of 37: from cache
   pages 7-8 of 37: from cache
@@ -315,8 +313,8 @@ $ uv run kdb ingest kdb/papers/2412.14058.pdf
   pages 32-33 of 37: from cache
   pages 34-35 of 37: from cache
   pages 36-37 of 37: from cache
-  pages 28-29: retrying page by page (Tool 'find_quote' exceeded max retries count of 4. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries)
-  pages 28-28 of 37: 3 requests, 8569 in / 190 out tokens
+  pages 28-29: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 28-28 of 37: from cache
   pages 29-29 of 37: from cache
   pages 9-10: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 9-9 of 37: from cache
@@ -347,19 +345,18 @@ $ uv run kdb ingest kdb/papers/2501.15830.pdf
   pages 16-17 of 20: from cache
   pages 18-19 of 20: from cache
   pages 20-20 of 20: from cache
-  pages 9-10: retrying page by page (Exceeded maximum output retries (4))
-  pages 9-9 of 20: from cache
-  pages 10-10 of 20: 2 requests, 12481 in / 505 out tokens
-  read all pages: 40 facts; writing rows...
-  23 rows written; checking them with okf-validate and okf-ground...
-40 facts, 23 rows written, 5 dropped
-dropped dataset 'OXE': an abbreviation from a table, not a dataset name
-dropped dataset 'mixture dataset of Google Fractal and BridgeData V2': a list of datasets, not one dataset name
-dropped trained_on SpatialVLA/Rh20t: unknown dataset or role  (x3)
+  pages 9-10 of 20: 2 requests, 17682 in / 3455 out tokens
+  read all pages: 50 facts; writing rows...
+  33 rows written; checking them with okf-validate and okf-ground...
+50 facts, 33 rows written, 4 dropped
+dropped dataset 'Mixture Dataset of Google Fractal and BridgeData V2': a list of datasets, not one dataset name
+dropped trained_on SpatialVLA/Rh20t: unknown dataset or role  (x2)
+dropped trained_on SpatialVLA/Mixture Dataset of Google Fractal and BridgeData V2: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2502.19645.pdf
   pages 1-2 of 24: from cache
   pages 3-4 of 24: from cache
+  pages 5-6 of 24: from cache
   pages 7-8 of 24: from cache
   pages 9-10 of 24: from cache
   pages 14-15 of 24: from cache
@@ -368,10 +365,9 @@ $ uv run kdb ingest kdb/papers/2502.19645.pdf
   pages 20-21 of 24: from cache
   pages 22-23 of 24: from cache
   pages 24-24 of 24: from cache
-  pages 5-6 of 24: 3 requests, 20423 in / 2173 out tokens
   read all pages: 43 facts; writing rows...
-  17 rows written; checking them with okf-validate and okf-ground...
-43 facts, 17 rows written, 15 dropped
+  16 rows written; checking them with okf-validate and okf-ground...
+43 facts, 16 rows written, 15 dropped
 dropped dataset 'fold shorts dataset': a description, not a dataset name
 dropped result OpenVLA/Put Eggplant into Pot/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
 dropped result OpenVLA-OFT/Put Eggplant into Pot/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
@@ -387,9 +383,7 @@ dropped result OpenVLA/Lift {Cheese, Red Chili Pepper}/OpenVLA Score: waiting fo
 dropped result OpenVLA-OFT/Lift {Cheese, Red Chili Pepper}/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
 dropped result OpenVLA/Average/OpenVLA Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
 dropped result OpenVLA-OFT/Average/OpenVLA-OFT Score: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
-error project.entity models/https://data.aegean.ai/vla/def-himani/models/openvla-oft: the name OpenVLA-OFT, OpenVLA-OFT+ also names models/https://data.aegean.ai/vla/def-himani/models/openvla-oft-28881f; one entity gets one row
-error project.entity models/https://data.aegean.ai/vla/def-himani/models/openvla-oft-28881f: the name OpenVLA-OFT, OpenVLA-OFT+ also names models/https://data.aegean.ai/vla/def-himani/models/openvla-oft; one entity gets one row
-[exit 1]
+[exit 0]
 $ uv run kdb ingest kdb/papers/2503.14734.pdf
   pages 1-2 of 36: from cache
   pages 3-4 of 36: from cache
@@ -427,18 +421,17 @@ $ uv run kdb ingest kdb/papers/2503.19757.pdf
   pages 17-17 of 17: from cache
   pages 5-6: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 5-5 of 17: from cache
-  pages 15-16: retrying page by page (Exceeded maximum output retries (4))
-  pages 15-15 of 17: 6 requests, 37222 in / 1146 out tokens
+  pages 15-16: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 15-15 of 17: from cache
   pages 16-16 of 17: from cache
-  page 6: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=24576). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  page 6: skipped: Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.
   read all pages: 64 facts; writing rows...
-  59 rows written; checking them with okf-validate and okf-ground...
-64 facts, 59 rows written, 10 dropped
+  58 rows written; checking them with okf-validate and okf-ground...
+64 facts, 58 rows written, 9 dropped
 dropped model 'Unet1D head': a model component, not a model
 dropped model 'Transformer head': a model component, not a model
 dropped model '8-layer MLP head': a model component, not a model
 dropped model '3-layer MLP head': a model component, not a model
-dropped dataset 'OXE': an abbreviation from a table, not a dataset name
 dropped result Diffusion Policy/Diffusion Policy* [17]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
 dropped result Octo/Octo [72]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
 dropped result OpenVLA/OpenVLA [32]/LIBERO-LONG: waiting for embodiment 'Franka-Tabletop' (a proposed new term is added by the terms step; the second pass then writes it)
@@ -448,9 +441,9 @@ dropped result Dita/Dita (pretrained on Droid)/LIBERO-LONG: waiting for embodime
 $ uv run kdb ingest kdb/papers/2503.22020.pdf
   pages 1-2 of 13: from cache
   pages 3-4 of 13: from cache
+  pages 5-6 of 13: from cache
   pages 7-8 of 13: from cache
   pages 13-13 of 13: from cache
-  pages 5-6 of 13: 2 requests, 13721 in / 7489 out tokens
   read all pages: 39 facts; writing rows...
   32 rows written; checking them with okf-validate and okf-ground...
 39 facts, 32 rows written, 0 dropped
@@ -462,62 +455,52 @@ $ uv run kdb ingest kdb/papers/2504.16054.pdf
   pages 7-8 of 19: from cache
   pages 9-10 of 19: from cache
   pages 17-18 of 19: from cache
-  pages 19-19 of 19: 3 requests, 17039 in / 368 out tokens
-  pages 11-12: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00244852, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  pages 11-11 of 19: from cache
-  pages 12-12 of 19: from cache
+  pages 19-19 of 19: from cache
+  pages 11-12 of 19: 1 requests, 7898 in / 281 out tokens
   read all pages: 30 facts; writing rows...
-  12 rows written; checking them with okf-validate and okf-ground...
-30 facts, 12 rows written, 15 dropped
+  14 rows written; checking them with okf-validate and okf-ground...
+30 facts, 14 rows written, 12 dropped
 dropped dataset 'heterogeneous mixture of training tasks': a description, not a dataset name
 dropped dataset 'MM and ME robot data': a list of datasets, not one dataset name
 dropped dataset 'MM': an abbreviation from a table, not a dataset name
 dropped dataset 'ME': an abbreviation from a table, not a dataset name
 dropped dataset 'CE': an abbreviation from a table, not a dataset name
 dropped dataset 'HL': an abbreviation from a table, not a dataset name
-dropped dataset 'WD': an abbreviation from a table, not a dataset name
 dropped dataset 'VI': an abbreviation from a table, not a dataset name
-dropped dataset 'mobile manipulation data': a description, not a dataset name
 dropped trained_on π0.5/MM: unknown dataset or role
 dropped trained_on π0.5/ME: unknown dataset or role
 dropped trained_on π0.5/CE: unknown dataset or role
 dropped trained_on π0.5/HL: unknown dataset or role
-dropped trained_on π0.5/WD: unknown dataset or role
 dropped trained_on π0.5/VI: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2504.19854.pdf
-  pages 1-2: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  pages 1-1 of 16: from cache
-  pages 2-2 of 16: from cache
+  pages 1-2 of 16: 2 requests, 12960 in / 396 out tokens
   pages 3-4 of 16: from cache
   pages 5-6 of 16: from cache
   pages 9-10 of 16: from cache
   pages 11-12 of 16: from cache
   pages 13-14 of 16: from cache
   pages 15-15 of 16: from cache
-  pages 7-8: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 7-8: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
   pages 7-7 of 16: from cache
   pages 8-8 of 16: from cache
-  read all pages: 15 facts; writing rows...
+  read all pages: 14 facts; writing rows...
   4 rows written; checking them with okf-validate and okf-ground...
-15 facts, 4 rows written, 1 dropped
-dropped dataset 'real-world robot demonstrations': a description, not a dataset name
+14 facts, 4 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2505.06111.pdf
-  pages 1-2: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  pages 1-1 of 18: from cache
-  pages 2-2 of 18: from cache
+  pages 1-2 of 18: 7 requests, 43746 in / 627 out tokens
   pages 5-6 of 18: from cache
   pages 7-8 of 18: from cache
   pages 9-10 of 18: from cache
   pages 11-16 of 18: from cache
   pages 17-18 of 18: from cache
-  pages 3-4: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 3-4: retrying page by page (Exceeded maximum output retries (4))
   pages 3-3 of 18: from cache
   pages 4-4 of 18: from cache
-  read all pages: 62 facts; writing rows...
-  8 rows written; checking them with okf-validate and okf-ground...
-62 facts, 8 rows written, 49 dropped
+  read all pages: 59 facts; writing rows...
+  7 rows written; checking them with okf-validate and okf-ground...
+59 facts, 7 rows written, 49 dropped
 dropped dataset 'GNM': an abbreviation from a table, not a dataset name
 dropped result RT-1/RT-1/1: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
 dropped result RT-1/RT-1/2: waiting for task 'ABC→D' (a proposed new term is added by the terms step; the second pass then writes it)
@@ -577,17 +560,12 @@ $ uv run kdb ingest kdb/papers/2505.19789.pdf
   pages 16-17 of 24: from cache
   pages 18-19 of 24: from cache
   pages 24-24 of 24: from cache
-  pages 22-23: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  pages 22-22 of 24: from cache
-  pages 20-21: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  pages 20-20 of 24: from cache
-  pages 21-21 of 24: from cache
-  page 23: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
-  read all pages: 6 facts; writing rows...
-  4 rows written; checking them with okf-validate and okf-ground...
-6 facts, 4 rows written, 2 dropped
+  pages 22-23 of 24: 5 requests, 39052 in / 764 out tokens
+  pages 20-21 of 24: 1 requests, 7219 in / 4885 out tokens
+  read all pages: 38 facts; writing rows...
+  21 rows written; checking them with okf-validate and okf-ground...
+38 facts, 21 rows written, 1 dropped
 dropped dataset 'expert-collected demonstration dataset': a description, not a dataset name
-dropped dataset 'OXE': an abbreviation from a table, not a dataset name
 [exit 0]
 $ uv run kdb ingest kdb/papers/2506.01844.pdf
   pages 1-2 of 24: from cache
@@ -596,21 +574,17 @@ $ uv run kdb ingest kdb/papers/2506.01844.pdf
   pages 12-13 of 24: from cache
   pages 20-21 of 24: from cache
   pages 24-24 of 24: from cache
-  pages 4-5: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  pages 4-4 of 24: from cache
-  pages 22-23: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  pages 22-22 of 24: from cache
-  pages 23-23 of 24: from cache
-  pages 10-11: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 22-23 of 24: 1 requests, 9075 in / 47 out tokens
+  pages 4-5 of 24: 1 requests, 7410 in / 388 out tokens
+  pages 10-11: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
   pages 10-10 of 24: from cache
-  pages 14-15: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
+  pages 11-11 of 24: 1 requests, 6255 in / 551 out tokens
+  pages 14-15: retrying page by page (Exceeded maximum output retries (4))
   pages 14-14 of 24: from cache
-  page 11: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
-  page 5: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
-  page 15: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
-  read all pages: 24 facts; writing rows...
-  8 rows written; checking them with okf-validate and okf-ground...
-24 facts, 8 rows written, 13 dropped
+  pages 15-15 of 24: 7 requests, 47545 in / 600 out tokens
+  read all pages: 29 facts; writing rows...
+  9 rows written; checking them with okf-validate and okf-ground...
+29 facts, 9 rows written, 13 dropped
 dropped model 'π': not a name
 dropped dataset 'public community datasets': a description, not a dataset name
 dropped trained_on SmolVLA/public community datasets: unknown dataset or role
@@ -626,31 +600,23 @@ dropped result SmolVLA/Regression/10: waiting for task 'robotic manipulation', e
 dropped result SmolVLA/Regression/Avg: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2509.09674.pdf
-  pages 1-2: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  page 1: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
-  page 2: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
+  pages 1-2 of 24: 12 requests, 92324 in / 9446 out tokens
   pages 3-4 of 24: from cache
   pages 5-6 of 24: from cache
   pages 7-8 of 24: from cache
   pages 9-10 of 24: from cache
   pages 11-12 of 24: from cache
   pages 15-16 of 24: from cache
-  pages 13-14: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  pages 17-24: retrying page by page (status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}})
-  page 17: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
-  page 13: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
-  pages 14-14 of 24: from cache
-  page 24: skipped: status_code: 403, model_name: google/gemma-4-31b-it, body: {'message': 'Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac $1.00 of $1.00 used; does not reset. Limit: Per-API key limit.', 'code': 403, 'metadata': {'limit_source': 'openrouter_key_limit', 'remedy_hint': "Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac, or use a key without a limit.", 'scope': 'key_limit', 'limit_usd': 1, 'spend_usd': 1.00332412, 'resets_at': None, 'manage_url': 'https://openrouter.ai/workspaces/default/keys/c43a11cc877582d330c0f3727e825334077a4316759438cbf2a11fc8898af7ac'}}
-  read all pages: 2 facts; writing rows...
+  pages 17-24 of 24: 2 requests, 9449 in / 208 out tokens
+  pages 13-14 of 24: 8 requests, 87221 in / 6312 out tokens
+  read all pages: 3 facts; writing rows...
   2 rows written; checking them with okf-validate and okf-ground...
-2 facts, 2 rows written, 1 dropped
+3 facts, 2 rows written, 1 dropped
 dropped dataset 'simulation trajectories': a description, not a dataset name
 [exit 0]
 $ uv run okf-validate kdb
-ERROR   project.entity         models/https://data.aegean.ai/vla/def-himani/models/openvla-oft: the name OpenVLA-OFT, OpenVLA-OFT+ also names models/https://data.aegean.ai/vla/def-himani/models/openvla-oft-28881f; one entity gets one row
-ERROR   project.entity         models/https://data.aegean.ai/vla/def-himani/models/openvla-oft-28881f: the name OpenVLA-OFT, OpenVLA-OFT+ also names models/https://data.aegean.ai/vla/def-himani/models/openvla-oft; one entity gets one row
-okf-validate: 2 errors, 0 warnings
-[exit 1]
+okf-validate: 0 errors, 0 warnings
+[exit 0]
 $ uv run okf-ground kdb
 okf-ground: 0 errors, 0 warnings
 [exit 0]
