@@ -1,8 +1,4 @@
-$ uv run kdb ask How did BC-Zero, LAVA and RT-1 perform on the Language Table benchmark?
-[1] BC-Zero achieved a performance of 72.0 on the simulated Language Table environment (embodiment WidowX-250) according to row https://data.aegean.ai/vla/def-himani/results/2307.15818/table-1/bc-zero-jang-et-al.-2021/language-table [0].
-      2307.15818 p.9: table value 72 ± 3
-[2] RT-1 achieved a performance of 74.0 on the simulated Language Table environment (embodiment WidowX-250) according to row https://data.aegean.ai/vla/def-himani/results/2307.15818/table-1/rt-1-brohan-et-al.-2022/language-table [0].
-      2307.15818 p.9: table value 74 ± 13
-[3] LAVA achieved a performance of 77.0 on the simulated Language Table environment (embodiment WidowX-250) according to row https://data.aegean.ai/vla/def-himani/results/2307.15818/table-1/lava-lynch-et-al.-2022/language-table [0].
-      2307.15818 p.9: table value 77 ± 4
+$ uv run kdb ask What success rate did Diffusion Policy reach on the real-world Push-T task?
+[1] Diffusion Policy achieved a success rate of 0.95 on the Realworld Push-T Experiment task using a UR5 embodiment, as reported in paper 2303.04137.
+      2303.04137 p.9: table value 0.95
 [exit 0]
