@@ -1,0 +1,55 @@
+$ uv run kdb history
+#1  2026-12-08T22:17:17+00:00  model=google/gemma-4-31b-it  tokens=19076/453  kdb=b731e377  snapshot=31
+Q: What success rate does OpenVLA reach on LIBERO-Long?
+A: [1] OpenVLA reaches a success rate of 53.7% (± 1.3%) on the LIBERO-Long suite.
+         2406.09246 p.37: table value 53.7 ± 1.3%
+
+#2  2026-12-09T03:59:38+00:00  model=google/gemma-4-31b-it  tokens=161835/2202  kdb=647030f2  snapshot=198
+Q: Which models were pretrained on Open X-Embodiment, and which papers say so?
+A: [1] The RT-X model was pretrained on Open X-Embodiment, as stated in paper 2310.08864.
+         2310.08864 p.2: "Specifically, we train the RT-1 [8] and RT-2 [9] models on 9 different robotic manipulators."
+   [2] The Octo model was pretrained on 800k episodes from the Open X-Embodiment dataset, as described in paper 2405.12213.
+         2405.12213 p.1: "Octo is a transformer-based policy pretrained on 800k diverse robot episodes from the Open X-Embodiment dataset [67]."
+   [3] OpenVLA was trained on 970k robot episodes from the Open X-Embodiment dataset, according to paper 2406.09246.
+         2406.09246 p.1: "We present OpenVLA, a 7B-parameter open-source vision-language-action model (VLA), trained on 970k robot episodes from the Open X-Embodiment dataset [1]."
+   [4] CogAct was pretrained on 25 VLA datasets from Open X-Embodiment, as cited in paper 2411.19650.
+         2411.19650 p.13: "We pretrain our model on 25 VLA datasets from Open X-Embodiment [48]."
+   [5] RoboVLMs used Open X-Embodiment as a cross-embodiment dataset, according to paper 2412.14058.
+         2412.14058 p.11: "We use Open X-Embodiment (OXE) [33] as the cross-embodiment dataset, which comprises a diverse range of robot manipulation data collected worldwide and is the most widely used one in recent works [4, 7, 20, 38]."
+   [6] SpatialVLA was pretrained on the Open-X-Embodiment dataset, as stated in paper 2504.19854.
+         2504.19854 p.7: "It is pretrained on the Open-X-Embodiment dataset (Collaboration et al., 2023), which comprises 970k real-world robot demonstrations."
+   [7] CoT-VLA used a part of the Open X-Embodiment dataset for robot demonstration pre-training, as described in paper 2503.22020.
+         2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+   [8] The $\pi 0.5$ model was trained with robot data, including Open X-Embodiment, in its first training stage, as mentioned in paper 2504.16054.
+         2504.16054 p.6: "In the first training stage, π 0.5 is trained with a broad range of robot and non-robot data, which we summarize below and illustrate in Figure 4."
+   [9] NORA was trained on the Open X-Embodiment dataset, as stated in paper 2504.19854.
+         2504.19854 p.2: "To address these challenges, we introduce the Neural Orchestrator for Robotic Autonomy, NORA, a 3B-parameter VLA model trained on the Open X-Embodiment dataset (Collaboration et al., 2023)."
+
+#3  2026-12-09T04:01:54+00:00  model=google/gemma-4-31b-it  tokens=7949/398  kdb=411bd995  snapshot=198
+Q: What success rate did fine-tuned OpenVLA report on LIBERO-Long?
+A: [1] Fine-tuned OpenVLA reported a success rate of 53.7 ± 1.3% on LIBERO-Long according to one source (paper 2406.09246 and 2503.22020).
+         2406.09246 p.37: table value 53.7 ± 1.3%
+   Note: Different papers report varying success rates for fine-tuned OpenVLA on LIBERO-Long; another source reports 45.7% ± 0.6% (iri: https://data.aegean.ai/vla/def-himani/results/2412.10345/table-5/openvla-finetuned/libero-long).
+
+#4  2026-12-09T04:03:32+00:00  model=google/gemma-4-31b-it  tokens=9325/267  kdb=c6bfb9eb  snapshot=198
+Q: What success rate did fine-tuned OpenVLA report on LIBERO-Long?
+A: [1] Fine-tuned OpenVLA reported a success rate of 45.7% (± 0.6%) on the LIBERO-Long benchmark for long-horizon manipulation tasks using a Franka Emika Panda robot, as reported in paper 2412.10345.
+         2412.10345 p.21: table value 45.7% ± 0.6%
+         2412.10345 p.21: "Multitask success rates on LIBERO simulation benchmarks."
+
+#5  2026-12-09T04:04:00+00:00  model=google/gemma-4-31b-it  tokens=83815/1109  kdb=f7e04bd0  snapshot=198
+Q: Which results do papers disagree on?
+A: [1] Papers disagree on the average success rate of fine-tuned OpenVLA, with 2412.10345 reporting 70.6% ± 0.4% (https://data.aegean.ai/vla/def-himani/contested/2412.10345/2c840d6dc7, 0), while 2503.22020 reports 76.5 ± 0.6% (https://data.aegean.ai/vla/def-himani/contested/2503.22020/917c1d9205, 0) and 2406.09246 reports 76.5 ± 0.6% (https://data.aegean.ai/vla/def-himani/contested/2406.09246/e4b38416c7, 0).
+         2412.10345 p.21: table value 70.6% ± 0.4%
+   [2] There is disagreement on the success rate of fine-tuned OpenVLA on LIBERO-Spatial, where 2501.15830 reports 84.7 ± 0.9% (https://data.aegean.ai/vla/def-himani/contested/2501.15830/29ad8d1d41, 0).
+         2501.15830 p.8: table value 84.7 ± 0.9%
+   [3] Papers disagree on the success rate of Diffusion Policy on LIBERO-Object, with 2503.22020 reporting 92.5 ± 0.7% (https://data.aegean.ai/vla/def-himani/contested/2503.22020/699da1e42f, 0) and 2406.09246 reporting 88.4 ± 0.8% (https://data.aegean.ai/vla/def-himani/contested/2406.09246/088a11fb16, 0).
+         2503.22020 p.5: table value 92.5 ± 0.7%
+   [4] Papers disagree on the success rate of fine-tuned OpenVLA on LIBERO-Object, with 2503.22020 reporting 88.4 ± 0.8% (https://data.aegean.ai/vla/def-himani/contested/2503.22020/f2cd9aa6b7, 0) and 2406.09246 reporting 92.5 ± 0.7% (https://data.aegean.ai/vla/def-himani/contested/2406.09246/88647adb35, 0).
+         2503.22020 p.5: table value 88.4 ± 0.8%
+
+#6  2026-12-09T04:04:25+00:00  model=google/gemma-4-31b-it  tokens=18280/253  kdb=340d06f9  snapshot=198
+Q: How much does a Franka Panda robot cost?
+A: The kDB does not contain the answer. The knowledge base does not contain information about the price or cost of a Franka Panda robot.
+
+[exit 0]
