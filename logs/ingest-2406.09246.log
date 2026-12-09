@@ -1,4 +1,4 @@
-# Tue Dec  8 17:14:22 EST 2026  branch setup-architecture-and-starter  commit f593491
+# Tue Dec  8 20:32:43 EST 2026  branch setup-architecture-and-starter  commit 18316d2
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 1-2 of 37: from cache
   pages 3-4 of 37: from cache
@@ -15,9 +15,38 @@ $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 34-35 of 37: from cache
   pages 36-37 of 37: from cache
   read all pages: 87 facts; writing rows...
-  30 rows written; checking them with okf-validate and okf-ground...
-  6 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
-87 facts, 30 rows written, 0 dropped
+  51 rows written; checking them with okf-validate and okf-ground...
+  2 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
+87 facts, 51 rows written, 29 dropped
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
+dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run okf-validate kdb
 okf-validate: 0 errors, 0 warnings

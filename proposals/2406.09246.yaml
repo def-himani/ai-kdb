@@ -1,38 +1,16 @@
-- kind: roles
-  label: Prismatic-7B VLM
-  alt_labels: []
-  broader: null
-  definition: a pretrained vision-language model used as the backbone for OpenVLA
-  arxiv: '2406.09246'
-  page: 4
-  quote: Prismatic follows the same standard architecture described above, with a
-    600M-parameter visual encoder, a small 2-layer MLP projector, and a 7B-parameter
-    Llama 2 language model backbone [10].
-- kind: roles
-  label: fine-tuning experiments
-  alt_labels: []
-  broader: null
-  definition: fine-tuning experiments conducted on Franka robot arms with different
-    control frequencies.
-  arxiv: '2406.09246'
-  page: 9
-  quote: We test on setups with different control frequencies to test OpenVLA’s applicability
-    to a range of use cases.
 - kind: benchmarks
-  label: Franka-Tabletop
+  label: BridgeData V2 WidowX robot evaluation
   alt_labels: []
   broader: null
-  definition: An evaluation suite consisting of six robot manipulation tasks on a
-    tabletop.
+  definition: C-VLA evaluation suite for WidowX robot
   arxiv: '2406.09246'
-  page: 30
-  quote: Below we describe each of the six Franka-Tabletop tasks shown in Fig. 10
+  page: 7
+  quote: BridgeData V2 WidowX robot evaluation
 - kind: benchmarks
-  label: Franka-DROID
+  label: Google robot evaluation
   alt_labels: []
   broader: null
-  definition: An evaluation environment for a table-wiping task.
+  definition: C-VLA evaluation suite for Google robot
   arxiv: '2406.09246'
-  page: 31
-  quote: 'Finally, in the Franka-DROID environment, we experiment with one task and
-    variants of it: Wipe Table (see Fig. 11).'
+  page: 8
+  quote: Google robot evaluation
