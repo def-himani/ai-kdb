@@ -82,6 +82,8 @@ class Lookup:
     def entity_iris(self, name: str, table: str) -> list[str]:
         """Rows named name: exactly, then without qualifiers ("fine-tuned OpenVLA" = OpenVLA), then by substring."""
         rows = self._q(f"SELECT iri, title, aliases FROM {table}")
+        if name.strip().startswith("https://"):  # the model often passes the iri a tool showed it
+            return [i for i, _, _ in rows if i == name.strip()]
         for key in (norm(name), norm(QUALIFIERS.sub(" ", name))):
             exact = [i for i, t, a in rows if key and key in {norm(t), *map(norm, a or [])}]
             if exact:
@@ -159,7 +161,8 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
                        suite: str | None = None, task: str | None = None, embodiment: str | None = None,
                        perturbation: str | None = None, paper: str | None = None, limit: int = 20) -> dict:
         """Result rows matching every filter given, each with its evidence entries to cite. Terms include their
-        narrower terms (task 'manipulation' also finds pick-and-place). model is a model name; paper an arXiv id."""
+        narrower terms (task 'manipulation' also finds pick-and-place). model is a model name or iri;
+        paper an arXiv id."""
         d = ctx.deps
         models = set(d.entity_iris(model, "models")) if model else None
         if model and not models:
@@ -193,6 +196,7 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
     def trained_on(ctx: RunContext[Lookup], model: str | None = None, dataset: str | None = None,
                    role: str | None = None) -> dict:
         """Training links: which model was trained on which dataset, and the role (pretraining, fine-tuning...).
+        model and dataset are names or iris.
         role includes narrower roles (pretraining also finds cross-embodiment pretraining)."""
         d = ctx.deps
         ms = set(d.entity_iris(model, "models")) if model else None
@@ -238,7 +242,8 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
     @_retry
     def sql(ctx: RunContext[Lookup], query: str) -> dict:
         """A read-only SQL SELECT over the tables papers, models, datasets, trained_on, results, contested and
-        analyses (DuckDB syntax). At most 50 rows come back."""
+        analyses (DuckDB syntax). At most 50 rows come back. Select a row's iri column (as iri) to get the evidence
+        entries you need to cite it."""
         q = query.strip().rstrip(";")
         if not re.match(r"(?is)^\s*(select|with)\b", q) or re.search(r"(?i)\b(insert|update|delete|drop|alter|create|attach|copy|install|load|pragma|call|set)\b", q):
             raise ToolInputError("only a single SELECT query is allowed")
@@ -249,6 +254,9 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
         except Exception as e:
             raise ToolInputError(f"the query failed: {e}") from e
         out = [{c: (str(v)[:200] if v is not None else None) for c, v in zip(cols, r)} for r in rows[:50]]
+        if "iri" in cols:  # rows that can be cited carry their evidence, as in the other tools
+            for r in out[:15]:
+                r["evidence"] = ctx.deps.evidence(r["iri"])
         return {"rows": out, **({"note": "more than 50 rows; narrow the query"} if len(rows) > 50 else {})}
 
     agent.output_validator(claims_cite_real_evidence)
