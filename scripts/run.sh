@@ -3,7 +3,7 @@
 # so every run is recorded in the repository.
 # Usage: see the step list below, or docs/runbook.md.
 set -uo pipefail
-step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|again|peek|reset|ask "<q>" [--show|--save]|history|final|diff <a> <b>|export <folder>|check|test}"
+step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|again|peek|reset|ask "<q>" [--show|--save]|history|final|diff <a> <b>|diffgit <old> [new]|export <folder>|check|test}"
 mkdir -p logs
 case "$step" in ingest) log="logs/ingest-$2.log" ;; *) log="logs/${step}.log" ;; esac
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
@@ -25,6 +25,7 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;
     diff)   run uv run okf-diff kdb --lake-config kdb.toml --snapshots "${2:?first snapshot}" "${3:?second snapshot}" ;;
+    diffgit) run uv run okf-diff kdb --git "${2:?old commit or tag}" "${3:-HEAD}" ;;
     export) run uv run kdb export "${2:?the shared Google Drive folder}" ;;
     ask)    run uv run kdb ask "${2:?question}" ${3:-} ;;
     history) run uv run kdb history ;;

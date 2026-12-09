@@ -67,6 +67,7 @@ bash scripts/run.sh export "<shared Google Drive folder>"
 ```bash
 bash scripts/run.sh final
 bash scripts/run.sh diff <snapshot before> <snapshot after>
+bash scripts/run.sh diffgit submission-1
 bash scripts/run.sh export "<shared Google Drive folder>"
 ```
 
