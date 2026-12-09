@@ -1,21 +1,14 @@
-# Tue Dec  8 18:55:56 EST 2026  branch setup-architecture-and-starter  commit fb52c00
+# Tue Dec  8 21:44:34 EST 2026  branch build-kdb  commit 654899e
 $ uv run python scripts/make_spec.py
-ontology-specs/def-himani-robotics.yaml: 365 new, 370 terms in all
-ontology-specs/def-himani-vla-datasets.yaml: 7 new, 7 terms in all
+ontology-specs/def-himani-robotics.yaml: 5 new, 5 terms in all
 [exit 0]
 $ uv run okf-seed kdb --spec ontology-specs/def-himani-robotics.yaml
-370 terms and 0 type pages in place, 367 written
-okf-seed: 0 errors, 0 warnings
-[exit 0]
-$ uv run okf-seed kdb --spec ontology-specs/def-himani-vla-datasets.yaml
-7 terms and 0 type pages in place, 8 written
+5 terms and 0 type pages in place, 6 written
 okf-seed: 0 errors, 0 warnings
 [exit 0]
 $ uv run okf-validate kdb
-ERROR   project.term-label     ontology/def-himani-robotics/benchmarks/robot-manipulation.md: the label Robot manipulation also names ontology/robotics/tasks/manipulation.md in the def-himani-robotics ontology or one it extends or is extended by
-ERROR   project.term-label     ontology/robotics/tasks/manipulation.md: the label Robot manipulation also names ontology/def-himani-robotics/benchmarks/robot-manipulation.md in the robotics ontology or one it extends or is extended by
-okf-validate: 2 errors, 0 warnings
-[exit 1]
+okf-validate: 0 errors, 0 warnings
+[exit 0]
 $ uv run okf-ground kdb
 okf-ground: 0 errors, 0 warnings
 [exit 0]
