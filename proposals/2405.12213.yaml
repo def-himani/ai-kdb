@@ -9,3 +9,21 @@
   quote: We broadly refer to these models as “generalist robot policies” (GRPs), emphasizing
     their ability to perform low-level visuomotor control across tasks, environments,
     and robotic systems [75, 9, 23, 103, 10, 81, 1, 91, 35, 94, 45].
+- kind: benchmarks
+  label: Finetuning Evaluation
+  alt_labels: []
+  broader: null
+  definition: A finetuning evaluation suite comprising six domains including Berkeley
+    Insertion, Stanford Coffee, CMU Baking, Berkeley Pick-Up, Berkeley Coke, and Berkeley
+    Bimanual.
+  arxiv: '2405.12213'
+  page: 7
+  quote: We report data-efficient finetuning results to new domains in Table I.
+- kind: benchmarks
+  label: WidowX setup
+  alt_labels: []
+  broader: null
+  definition: An evaluation setup using the WidowX robot.
+  arxiv: '2405.12213'
+  page: 7
+  quote: All evaluations are performed on the WidowX setup.
