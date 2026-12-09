@@ -1,4 +1,6 @@
-$ uv run kdb ask Which LIBERO suites was Octo fine-tuned on?
-  (The next request would exceed the request_limit of 25. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits; answering from the rows found so far)
-The kDB does not contain the answer. The provided search results identify the Octo model and various LIBERO dataset suites (Spatial, Object, Goal, Long), but they do not contain any information regarding which specific LIBERO suites Octo was fine-tuned on.
+$ uv run kdb ask Which models were trained on BridgeData V2?
+[1] The model spatialvla was pretrained on BridgeData V2 (https://data.aegean.ai/vla/def-himani/trained-on/spatialvla/bridgedata-v2, 0).
+      2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+[2] The model openvla-oft was fine-tuned on BridgeData V2 (https://data.aegean.ai/vla/def-himani/trained-on/openvla-oft/bridgedata-v2, 0).
+      2502.19645 p.16: "Specifically, we train OpenVLA-OFT (without FiLM) on the BridgeData V2 dataset [52], which contains 50,365 real WidowX robot demonstrations (25× more than the four LIBERO task suites combined)."
 [exit 0]
