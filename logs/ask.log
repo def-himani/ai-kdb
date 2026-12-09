@@ -1,3 +1,20 @@
-$ uv run kdb ask How much does a Franka Panda robot cost?
-The kDB does not contain the answer. The knowledge base does not contain information about the price or cost of a Franka Panda robot.
+$ uv run kdb ask Which datasets was SpatialVLA pretrained on?
+[1] SpatialVLA was pretrained on the SpatialVLA pre-training dataset (1.1 Million real-world robot episodes).
+      2501.15830 p.1: "SpatialVLA is first pre-trained on top of a vision-language model with 1.1 Million real-world robot episodes, to learn a generalist manipulation policy across multiple robot environments and tasks."
+[2] SpatialVLA was pretrained on the Open-X-Embodiment dataset, which contains 970k real-world robot demonstrations.
+      2504.19854 p.7: "It is pretrained on the Open-X-Embodiment dataset (Collaboration et al., 2023), which comprises 970k real-world robot demonstrations."
+[3] SpatialVLA was pretrained on the BridgeData-V2 dataset.
+      2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+[4] SpatialVLA was pretrained on the Fractal dataset.
+      2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+[5] SpatialVLA was pretrained on the DROID dataset.
+      2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+[6] SpatialVLA was pretrained on the BC-Z dataset.
+      2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+[7] SpatialVLA was pretrained on the Kuka dataset.
+      2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+[8] SpatialVLA was pretrained on the Stanford Hydra dataset.
+      2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
+[9] SpatialVLA was pretrained on the Language Table dataset.
+      2501.15830 p.14: "The training dataset is primarily composed of: Bridge (15.34%), Fractal (14.71%), Droid (11.66%), BC-Z (8.64%), Kuka (7.06%), RH20T (5.67%), Stanford Hydra (5.15%) and Language Table (5.06%)."
 [exit 0]
