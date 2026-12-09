@@ -6,7 +6,7 @@ datatype: double
 required: false
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:03:47Z'
+  at: '2026-12-09T02:23:33Z'
 ---
 
 The number a result reports or a computation gives.

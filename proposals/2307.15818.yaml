@@ -1,9 +1,0 @@
-- kind: benchmarks
-  label: Language-Table
-  alt_labels: []
-  broader: null
-  definition: open-source Language-Table simulation environment
-  arxiv: '2307.15818'
-  page: 8
-  quote: we leverage the open-source Language-Table simulation environment from Lynch
-    et al. (2022).

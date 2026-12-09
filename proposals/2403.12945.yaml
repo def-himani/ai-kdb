@@ -1,9 +1,0 @@
-- kind: collection
-  label: robotics manipulation datasets
-  alt_labels: []
-  broader: null
-  definition: robotics manipulation datasets
-  arxiv: '2403.12945'
-  page: 24
-  quote: DROID features a long tail of diverse verb classes that is only matched by
-    Bridge V2, while the RH20T and RT-1 datasets have a more constrained set of skills.

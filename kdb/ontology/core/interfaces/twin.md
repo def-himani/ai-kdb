@@ -8,7 +8,7 @@ properties:
 links: []
 generated:
   by: okf-seed/1
-  at: '2026-12-09T02:03:47Z'
+  at: '2026-12-09T02:23:33Z'
 ---
 
 A digital model of a robot that follows the robot's structure and measured values.
