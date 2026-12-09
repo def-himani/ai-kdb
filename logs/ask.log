@@ -1,8 +1,4 @@
-$ uv run kdb ask Which models were trained on BridgeData V2?
+$ uv run kdb ask Which LIBERO suites was Octo fine-tuned on?
   (The next request would exceed the request_limit of 25. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits; answering from the rows found so far)
-  (the answer step failed: Exceeded maximum output retries (5))
-  sent back: no claim cites a real row and evidence entry: the row sql({"query":"SELECT m.title, t.role FROM models m JOIN trained_on t ON m.iri = t.model JOIN datasets d ON t.dataset = d.iri WHERE d.title = 'BridgeData V2'"}) does not exist; the row sql({"query":"SELECT m.title, t.role FROM models m JOIN traine
-  sent back: no claim cites a real row and evidence entry: the row sql("{\"query\":\"SELECT m.title, t.role FROM models m JOIN trained_on t ON m.iri = t.model JOIN datasets d ON t.dataset = d.iri WHERE d.title = 'BridgeData V2'\"}") does not exist. Cite the iri and evidence indexes exactly as the tools showed th
-  sent back: no claim cites a real row and evidence entry: the row sql({"query":"SELECT m.title, t.role FROM models m JOIN trained_on t ON m.iri = t.model JOIN datasets d ON t.dataset = d.iri WHERE d.title = 'BridgeData V2'"}) does not exist. Cite the iri and evidence indexes exactly as the tools showed them, or
-The kDB does not contain the answer. The models trained on BridgeData V2 (SpatialVLA and OpenVLA-OFT) were found using the sql tool, but the sql tool output does not provide row_iris or evidence indexes required for citation in the requested format.
+The kDB does not contain the answer. The provided search results identify the Octo model and various LIBERO dataset suites (Spatial, Object, Goal, Long), but they do not contain any information regarding which specific LIBERO suites Octo was fine-tuned on.
 [exit 0]
