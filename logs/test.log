@@ -1,4 +1,4 @@
-# Tue Dec  8 17:12:04 EST 2026  branch setup-architecture-and-starter  commit cc31b7e
+# Tue Dec  8 20:58:03 EST 2026  branch build-kdb  commit 16dcd01
 $ uv run pytest -q
 .........................                                                [100%]
 =============================== warnings summary ===============================
@@ -7,5 +7,5 @@ tests/test_starter.py::test_the_ingest_agent_sends_back_a_quote_that_is_not_on_t
     event_loop = asyncio.get_event_loop()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-25 passed, 1 warning in 41.82s
+25 passed, 1 warning in 44.93s
 [exit 0]
