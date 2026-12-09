@@ -1,7 +1,10 @@
-$ uv run kdb ask What success rate did fine-tuned OpenVLA report on LIBERO-Long? --show
-[1] Fine-tuned OpenVLA reported a success rate of 45.7% (± 0.6%) on the LIBERO-Long benchmark for long-horizon manipulation tasks using a Franka Emika Panda robot, as reported in paper 2412.10345.
-      2412.10345 p.21: table value 45.7% ± 0.6%
-      2412.10345 p.21: "Multitask success rates on LIBERO simulation benchmarks."
-  [1] 2412.10345 p.21 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-1-2412.10345-p21.png
-  [2] 2412.10345 p.21 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-2-2412.10345-p21.png
+$ uv run kdb ask Which results do papers disagree on?
+[1] Papers disagree on the average success rate of fine-tuned OpenVLA, with 2412.10345 reporting 70.6% ± 0.4% (https://data.aegean.ai/vla/def-himani/contested/2412.10345/2c840d6dc7, 0), while 2503.22020 reports 76.5 ± 0.6% (https://data.aegean.ai/vla/def-himani/contested/2503.22020/917c1d9205, 0) and 2406.09246 reports 76.5 ± 0.6% (https://data.aegean.ai/vla/def-himani/contested/2406.09246/e4b38416c7, 0).
+      2412.10345 p.21: table value 70.6% ± 0.4%
+[2] There is disagreement on the success rate of fine-tuned OpenVLA on LIBERO-Spatial, where 2501.15830 reports 84.7 ± 0.9% (https://data.aegean.ai/vla/def-himani/contested/2501.15830/29ad8d1d41, 0).
+      2501.15830 p.8: table value 84.7 ± 0.9%
+[3] Papers disagree on the success rate of Diffusion Policy on LIBERO-Object, with 2503.22020 reporting 92.5 ± 0.7% (https://data.aegean.ai/vla/def-himani/contested/2503.22020/699da1e42f, 0) and 2406.09246 reporting 88.4 ± 0.8% (https://data.aegean.ai/vla/def-himani/contested/2406.09246/088a11fb16, 0).
+      2503.22020 p.5: table value 92.5 ± 0.7%
+[4] Papers disagree on the success rate of fine-tuned OpenVLA on LIBERO-Object, with 2503.22020 reporting 88.4 ± 0.8% (https://data.aegean.ai/vla/def-himani/contested/2503.22020/f2cd9aa6b7, 0) and 2406.09246 reporting 92.5 ± 0.7% (https://data.aegean.ai/vla/def-himani/contested/2406.09246/88647adb35, 0).
+      2503.22020 p.5: table value 88.4 ± 0.8%
 [exit 0]
