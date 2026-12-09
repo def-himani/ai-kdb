@@ -1,4 +1,3 @@
-# Tue Dec  8 21:24:26 EST 2026  branch build-kdb  commit eb38928
 $ uv run kdb ingest kdb/papers/2112.03227.pdf
   pages 1-2 of 10: from cache
   pages 5-6 of 10: from cache
@@ -25,12 +24,10 @@ $ uv run kdb ingest kdb/papers/2212.06817.pdf
   pages 27-28 of 31: from cache
   pages 29-30 of 31: from cache
   pages 31-31 of 31: from cache
-  pages 13-14: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24586). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 13-13 of 31: from cache
-  pages 14-14 of 31: from cache
-  read all pages: 15 facts; writing rows...
-  5 rows written; checking them with okf-validate and okf-ground...
-15 facts, 5 rows written, 4 dropped
+  pages 13-14 of 31: 3 requests, 21538 in / 2807 out tokens
+  read all pages: 17 facts; writing rows...
+  7 rows written; checking them with okf-validate and okf-ground...
+17 facts, 7 rows written, 4 dropped
 dropped dataset 'simulation data picking tasks': a description, not a dataset name
 dropped trained_on RT-1/RT-1 dataset: unknown dataset or role  (x2)
 dropped trained_on RT-1/simulation data picking tasks: unknown dataset or role
@@ -179,9 +176,9 @@ $ uv run kdb ingest kdb/papers/2405.12213.pdf
   pages 1-2 of 17: from cache
   pages 3-4 of 17: from cache
   pages 5-6 of 17: from cache
+  pages 7-8 of 17: from cache
   pages 14-15 of 17: from cache
   pages 16-17 of 17: from cache
-  pages 7-8 of 17: 7 requests, 49051 in / 8610 out tokens
   read all pages: 11 facts; writing rows...
   8 rows written; checking them with okf-validate and okf-ground...
 11 facts, 8 rows written, 0 dropped
@@ -202,9 +199,9 @@ $ uv run kdb ingest kdb/papers/2406.09246.pdf
   pages 34-35 of 37: from cache
   pages 36-37 of 37: from cache
   read all pages: 87 facts; writing rows...
-  43 rows written; checking them with okf-validate and okf-ground...
+  41 rows written; checking them with okf-validate and okf-ground...
   2 new terms proposed in 2406.09246.yaml; run scripts/make_spec.py
-87 facts, 43 rows written, 33 dropped
+87 facts, 41 rows written, 35 dropped
 dropped dataset 'Franka-Tabletop and Franka-DROID tasks': a list of datasets, not one dataset name
 dropped dataset 'Franka-Tabletop Move <object> onto Plate dataset': a template with a placeholder, not a dataset name
 dropped dataset 'Franka-Tabletop Knock <object> Over dataset': a template with a placeholder, not a dataset name
@@ -212,6 +209,8 @@ dropped dataset 'Franka-Tabletop Cover <object> with Towel dataset': a template 
 dropped result OpenVLA/Put Yellow Corn on Pink Plate/Average success rates ± StdErr: waiting for benchmark 'BridgeData V2 WidowX robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x15)
 dropped result OpenVLA/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x9)
 dropped result OpenVLA පුද්ගيه/Move Coke Can/Average success rates ± StdErr: waiting for benchmark 'Google robot evaluation' (a proposed new term is added by the terms step; the second pass then writes it)  (x5)
+dropped https://data.aegean.ai/vla/def-himani/results/2406.09246/table-12/diffusion-policy-from-scratch/libero-object-sr: value not found on page 37 in the row 'Diffusion Policy from scratch'
+dropped https://data.aegean.ai/vla/def-himani/results/2406.09246/table-12/openvla-fine-tuned-ours/libero-object-sr: value not found on page 37 in the row 'OpenVLA fine-tuned (ours)'
 [exit 0]
 $ uv run kdb ingest kdb/papers/2409.12514.pdf
   pages 1-2 of 8: from cache
@@ -313,15 +312,26 @@ $ uv run kdb ingest kdb/papers/2412.14058.pdf
   pages 32-33 of 37: from cache
   pages 34-35 of 37: from cache
   pages 36-37 of 37: from cache
-  pages 28-29: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 9-10 of 37: 7 requests, 86565 in / 6581 out tokens
+  pages 28-29: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=30432). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 28-28 of 37: from cache
   pages 29-29 of 37: from cache
-  pages 9-10: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 9-9 of 37: from cache
-  pages 10-10 of 37: from cache
-  read all pages: 64 facts; writing rows...
-  53 rows written; checking them with okf-validate and okf-ground...
-64 facts, 53 rows written, 0 dropped
+  read all pages: 65 facts; writing rows...
+  43 rows written; checking them with okf-validate and okf-ground...
+65 facts, 43 rows written, 14 dropped
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/hulc/2: value not found on page 20 in the row 'HULC'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/hulc/3: value not found on page 20 in the row 'HULC'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/hulc/4: value not found on page 20 in the row 'HULC'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/hulc/5: value not found on page 20 in the row 'HULC'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/hulc/avg.-len: value not found on page 20 in the row 'HULC'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/rt-1/2: value not found on page 20 in the row 'RT-1'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/rt-1/3: value not found on page 20 in the row 'RT-1'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/rt-1/4: value not found on page 20 in the row 'RT-1'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/rt-1/5: value not found on page 20 in the row 'RT-1'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/extended-table-2/rt-1/avg.-len: value not found on page 20 in the row 'RT-1'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/supplementary-table-2/abcd/1: value not found on page 29 in the row 'ABCD'  (x2)
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/supplementary-table-2/5x-abcd/1: value not found on page 29 in the row '5x ABCD'
+dropped https://data.aegean.ai/vla/def-himani/results/2412.14058/supplementary-table-2/abc/1: value not found on page 29 in the row 'ABC'
 [exit 0]
 $ uv run kdb ingest kdb/papers/2501.09747.pdf
   pages 1-2 of 19: from cache
@@ -341,17 +351,18 @@ $ uv run kdb ingest kdb/papers/2501.15830.pdf
   pages 3-4 of 20: from cache
   pages 5-6 of 20: from cache
   pages 7-8 of 20: from cache
+  pages 9-10 of 20: from cache
   pages 14-15 of 20: from cache
   pages 16-17 of 20: from cache
   pages 18-19 of 20: from cache
   pages 20-20 of 20: from cache
-  pages 9-10 of 20: 2 requests, 17682 in / 3455 out tokens
   read all pages: 50 facts; writing rows...
-  33 rows written; checking them with okf-validate and okf-ground...
-50 facts, 33 rows written, 4 dropped
+  31 rows written; checking them with okf-validate and okf-ground...
+50 facts, 31 rows written, 5 dropped
 dropped dataset 'Mixture Dataset of Google Fractal and BridgeData V2': a list of datasets, not one dataset name
 dropped trained_on SpatialVLA/Rh20t: unknown dataset or role  (x2)
 dropped trained_on SpatialVLA/Mixture Dataset of Google Fractal and BridgeData V2: unknown dataset or role
+dropped trained_on SpatialVLA/BC-Z: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2502.19645.pdf
   pages 1-2 of 24: from cache
@@ -419,12 +430,12 @@ $ uv run kdb ingest kdb/papers/2503.19757.pdf
   pages 7-8 of 17: from cache
   pages 13-14 of 17: from cache
   pages 17-17 of 17: from cache
-  pages 5-6: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
-  pages 5-5 of 17: from cache
-  pages 15-16: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 15-16: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 15-15 of 17: from cache
   pages 16-16 of 17: from cache
-  page 6: skipped: Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.
+  pages 5-6: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24051). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 5-5 of 17: from cache
+  page 6: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=24613). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
   read all pages: 64 facts; writing rows...
   58 rows written; checking them with okf-validate and okf-ground...
 64 facts, 58 rows written, 9 dropped
@@ -445,8 +456,8 @@ $ uv run kdb ingest kdb/papers/2503.22020.pdf
   pages 7-8 of 13: from cache
   pages 13-13 of 13: from cache
   read all pages: 39 facts; writing rows...
-  32 rows written; checking them with okf-validate and okf-ground...
-39 facts, 32 rows written, 0 dropped
+  30 rows written; checking them with okf-validate and okf-ground...
+39 facts, 30 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2504.16054.pdf
   pages 1-2 of 19: from cache
@@ -454,9 +465,9 @@ $ uv run kdb ingest kdb/papers/2504.16054.pdf
   pages 5-6 of 19: from cache
   pages 7-8 of 19: from cache
   pages 9-10 of 19: from cache
+  pages 11-12 of 19: from cache
   pages 17-18 of 19: from cache
   pages 19-19 of 19: from cache
-  pages 11-12 of 19: 1 requests, 7898 in / 281 out tokens
   read all pages: 30 facts; writing rows...
   14 rows written; checking them with okf-validate and okf-ground...
 30 facts, 14 rows written, 12 dropped
@@ -474,22 +485,22 @@ dropped trained_on π0.5/HL: unknown dataset or role
 dropped trained_on π0.5/VI: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2504.19854.pdf
-  pages 1-2 of 16: 2 requests, 12960 in / 396 out tokens
+  pages 1-2 of 16: from cache
   pages 3-4 of 16: from cache
   pages 5-6 of 16: from cache
   pages 9-10 of 16: from cache
   pages 11-12 of 16: from cache
   pages 13-14 of 16: from cache
   pages 15-15 of 16: from cache
-  pages 7-8: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
-  pages 7-7 of 16: from cache
-  pages 8-8 of 16: from cache
+  pages 7-8 of 16: 2 requests, 10192 in / 8228 out tokens
   read all pages: 14 facts; writing rows...
   4 rows written; checking them with okf-validate and okf-ground...
-14 facts, 4 rows written, 0 dropped
+  1 new terms proposed in 2504.19854.yaml; run scripts/make_spec.py
+14 facts, 4 rows written, 1 dropped
+dropped result RT-1/Put the red bottle and the hamburger in the pan/RT-1: waiting for benchmark 'real-world WidowX-250 robot manipulation tasks' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2505.06111.pdf
-  pages 1-2 of 18: 7 requests, 43746 in / 627 out tokens
+  pages 1-2 of 18: from cache
   pages 5-6 of 18: from cache
   pages 7-8 of 18: from cache
   pages 9-10 of 18: from cache
@@ -559,9 +570,9 @@ $ uv run kdb ingest kdb/papers/2505.19789.pdf
   pages 11-12 of 24: from cache
   pages 16-17 of 24: from cache
   pages 18-19 of 24: from cache
+  pages 20-21 of 24: from cache
+  pages 22-23 of 24: from cache
   pages 24-24 of 24: from cache
-  pages 22-23 of 24: 5 requests, 39052 in / 764 out tokens
-  pages 20-21 of 24: 1 requests, 7219 in / 4885 out tokens
   read all pages: 38 facts; writing rows...
   21 rows written; checking them with okf-validate and okf-ground...
 38 facts, 21 rows written, 1 dropped
@@ -569,24 +580,22 @@ dropped dataset 'expert-collected demonstration dataset': a description, not a d
 [exit 0]
 $ uv run kdb ingest kdb/papers/2506.01844.pdf
   pages 1-2 of 24: from cache
+  pages 4-5 of 24: from cache
   pages 6-7 of 24: from cache
   pages 8-9 of 24: from cache
   pages 12-13 of 24: from cache
   pages 20-21 of 24: from cache
+  pages 22-23 of 24: from cache
   pages 24-24 of 24: from cache
-  pages 22-23 of 24: 1 requests, 9075 in / 47 out tokens
-  pages 4-5 of 24: 1 requests, 7410 in / 388 out tokens
-  pages 10-11: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
-  pages 10-10 of 24: from cache
-  pages 11-11 of 24: 1 requests, 6255 in / 551 out tokens
-  pages 14-15: retrying page by page (Exceeded maximum output retries (4))
+  pages 14-15: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 14-14 of 24: from cache
-  pages 15-15 of 24: 7 requests, 47545 in / 600 out tokens
-  read all pages: 29 facts; writing rows...
+  pages 15-15 of 24: from cache
+  pages 10-11 of 24: 4 requests, 51144 in / 10573 out tokens
+  read all pages: 24 facts; writing rows...
   9 rows written; checking them with okf-validate and okf-ground...
-29 facts, 9 rows written, 13 dropped
-dropped model 'π': not a name
+24 facts, 9 rows written, 13 dropped
 dropped dataset 'public community datasets': a description, not a dataset name
+dropped dataset 'community datasets': a description, not a dataset name
 dropped trained_on SmolVLA/public community datasets: unknown dataset or role
 dropped result SmolVLA/Flow matching/S: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
 dropped result SmolVLA/Flow matching/O: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
@@ -600,15 +609,15 @@ dropped result SmolVLA/Regression/10: waiting for task 'robotic manipulation', e
 dropped result SmolVLA/Regression/Avg: waiting for task 'robotic manipulation', embodiment 'low-cost robot arm' (a proposed new term is added by the terms step; the second pass then writes it)
 [exit 0]
 $ uv run kdb ingest kdb/papers/2509.09674.pdf
-  pages 1-2 of 24: 12 requests, 92324 in / 9446 out tokens
+  pages 1-2 of 24: from cache
   pages 3-4 of 24: from cache
   pages 5-6 of 24: from cache
   pages 7-8 of 24: from cache
   pages 9-10 of 24: from cache
   pages 11-12 of 24: from cache
+  pages 13-14 of 24: from cache
   pages 15-16 of 24: from cache
-  pages 17-24 of 24: 2 requests, 9449 in / 208 out tokens
-  pages 13-14 of 24: 8 requests, 87221 in / 6312 out tokens
+  pages 17-24 of 24: from cache
   read all pages: 3 facts; writing rows...
   2 rows written; checking them with okf-validate and okf-ground...
 3 facts, 2 rows written, 1 dropped
