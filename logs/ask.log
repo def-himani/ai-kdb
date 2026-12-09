@@ -1,8 +1,8 @@
-$ uv run kdb ask Which datasets did CoT-VLA use for pretraining?
-[1] CoT-VLA used a part of the Open X-Embodiment dataset for robot demonstration pre-training.
-      2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
-[2] CoT-VLA used the Something2Something dataset for pretraining.
-      2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
-[3] CoT-VLA used the EPIC-KITCHEN-100 dataset for pretraining.
-      2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+$ uv run kdb ask Which datasets were RT-2 models co-trained or pretrained on?
+[1] RT-2-PaLI-X was co-trained on the RT-1 Training Dataset.
+      2307.15818 p.7: "We combine it with the robot demonstration data from Brohan et al. (2022), which was collected with 13 robots over 17 months in an office kitchen environment."
+[2] RT-2-PaLM-E was co-trained on the RT-1 Training Dataset.
+      2307.15818 p.7: "We combine it with the robot demonstration data from Brohan et al. (2022), which was collected with 13 robots over 17 months in an office kitchen environment."
+[3] RT-2-PaLI-X was pretrained on the WebLI dataset.
+      2307.15818 p.19: "The bulk of this data consists of the WebLI dataset, which is around 10B image-text pairs across 109 languages, filtered to the top 10% scoring cross-modal similarity examples to give 1B training examples."
 [exit 0]
