@@ -1,0 +1,24 @@
+# Tue Dec  8 20:34:27 EST 2026  branch setup-architecture-and-starter  commit 42909a0
+$ uv run kdb ingest kdb/papers/2410.24164.pdf
+  pages 1-2 of 17: 2 requests, 11240 in / 8400 out tokens
+  pages 3-4 of 17: from cache
+  pages 5-6 of 17: from cache
+  pages 9-10 of 17: from cache
+  pages 11-12 of 17: from cache
+  pages 17-17 of 17: from cache
+  pages 7-8 of 17: 3 requests, 17880 in / 3075 out tokens
+  pages 15-16 of 17: 5 requests, 27674 in / 737 out tokens
+  read all pages: 10 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+10 facts, 4 rows written, 4 dropped
+dropped dataset 'dexterous manipulation datasets': a description, not a dataset name
+dropped dataset 'π dataset': a description, not a dataset name
+dropped dataset 'fine-tuning datasets': a description, not a dataset name
+dropped dataset 'pre-training mixture': a description, not a dataset name
+[exit 0]
+$ uv run okf-validate kdb
+okf-validate: 0 errors, 0 warnings
+[exit 0]
+$ uv run okf-ground kdb
+okf-ground: 0 errors, 0 warnings
+[exit 0]
