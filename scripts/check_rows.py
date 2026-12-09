@@ -23,7 +23,7 @@ pdfs: dict[str, pdfplumber.PDF] = {}
 def line_text(pdf, page: int, bbox) -> str:
     """The words printed on the same line as bbox, left to right."""
     p = pdf.pages[page - 1]
-    mid = (bbox[1] + bbox[3]) / 2
+    mid = p.height - (bbox[1] + bbox[3]) / 2  # evidence boxes count y from the bottom of the page
     words = [w for w in p.extract_words(x_tolerance=1) if abs((w["top"] + w["bottom"]) / 2 - mid) < 3]
     return " ".join(w["text"] for w in sorted(words, key=lambda w: w["x0"]))
 
