@@ -1,10 +1,7 @@
 $ uv run kdb ask What success rate did fine-tuned OpenVLA report on LIBERO-Long? --show
-  (Exceeded maximum output retries (5); answering from the rows found so far)
-  sent back: no claim cites a real row and evidence entry: the row claim does not exist; the row claim does not exist. Cite the iri and evidence indexes exactly as the tools showed them, or set answerable to false.
-  sent back: no claim cites a real row and evidence entry: the row claim does not exist. Cite the iri and evidence indexes exactly as the tools showed them, or set answerable to false.
-  sent back: no claim cites a real row and evidence entry: the row claim does not exist. Cite the iri and evidence indexes exactly as the tools showed them, or set answerable to false.
-[1] Fine-tuned OpenVLA reported a success rate of 53.7 ± 1.3% on LIBERO-Long according to one source (paper 2406.09246 and 2503.22020).
-      2406.09246 p.37: table value 53.7 ± 1.3%
-Note: Different papers report varying success rates for fine-tuned OpenVLA on LIBERO-Long; another source reports 45.7% ± 0.6% (iri: https://data.aegean.ai/vla/def-himani/results/2412.10345/table-5/openvla-finetuned/libero-long).
-  [1] 2406.09246 p.37 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-1-2406.09246-p37.png
+[1] Fine-tuned OpenVLA reported a success rate of 45.7% (± 0.6%) on the LIBERO-Long benchmark for long-horizon manipulation tasks using a Franka Emika Panda robot, as reported in paper 2412.10345.
+      2412.10345 p.21: table value 45.7% ± 0.6%
+      2412.10345 p.21: "Multitask success rates on LIBERO simulation benchmarks."
+  [1] 2412.10345 p.21 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-1-2412.10345-p21.png
+  [2] 2412.10345 p.21 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-2-2412.10345-p21.png
 [exit 0]
