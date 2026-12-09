@@ -177,7 +177,7 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
     @_retry
     def search_results(ctx: RunContext[Lookup], model: str | None = None, benchmark: str | None = None,
                        suite: str | None = None, task: str | None = None, embodiment: str | None = None,
-                       perturbation: str | None = None, paper: str | None = None, limit: int = 20) -> dict:
+                       perturbation: str | None = None, paper: str | None = None) -> dict:
         """Result rows matching every filter given, each with its evidence entries to cite. Terms include their
         narrower terms (task 'manipulation' also finds pick-and-place). A label that is not a term ('Push-T') is
         matched against every condition of the row. model is a model name or iri; paper an arXiv id."""
@@ -213,7 +213,7 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
             out.append({"iri": iri, "model": d.short(m), "value": v, "metric": met, "benchmark": d.short(b),
                         "suite": d.short(s), "task": d.short(t), "embodiment": d.short(e),
                         "perturbation": d.short(p), "trials": n, "paper": iri.split("/results/")[1].split("/")[0]})
-        out = cap(out, max(1, min(limit, 40)), "results")
+        out = cap(out, 20, "results")  # fixed: a model once filled a limit argument with a 4,000-digit number
         for r in out["results"]:
             r["evidence"] = d.evidence(r["iri"])
         return out
