@@ -121,11 +121,18 @@ def cap(rows: list, limit: int, what: str) -> dict:
 
 def _retry(fn):
     @functools.wraps(fn)
-    def wrapped(*args, **kwargs):
+    def wrapped(ctx, *args, **kwargs):
         try:
-            return fn(*args, **kwargs)
+            out = fn(ctx, *args, **kwargs)
         except ToolInputError as e:  # a call the model should correct: it gets the message
             raise ModelRetry(str(e)) from e
+        key = (fn.__name__, repr(args), repr(sorted(kwargs.items())))
+        seen = ctx.deps.__dict__.setdefault("seen", set())
+        if key in seen and isinstance(out, dict):  # a model can repeat one call until it runs out of requests
+            out = {**out, "note": "You made this exact call before and got this same result. Do not repeat it: "
+                                  "use another tool (trained_on, search_results, contested) or give your answer now."}
+        seen.add(key)
+        return out
     return wrapped
 
 
@@ -136,7 +143,8 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
     @agent.tool
     @_retry
     def find_entities(ctx: RunContext[Lookup], name: str) -> dict:
-        """Papers, models and datasets whose title or alias matches name (pi0, π0 and pi_0 match each other)."""
+        """Papers, models and datasets whose title or alias matches name (pi0, π0 and pi_0 match each other).
+        Models and datasets come with their training links (with evidence) and how many results a model has."""
         out = []
         key = norm(QUALIFIERS.sub(" ", name)) or norm(name)
         for table in ("models", "datasets", "papers"):
@@ -146,7 +154,17 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
                 if any(key and key in norm(n) for n in names):
                     out.append({"iri": iri, "table": table, "title": title, "aliases": list(aliases or []),
                                 "description": desc})
-        return cap(out, 20, "entities")
+        out = cap(out, 20, "entities")
+        d = ctx.deps
+        for e in out["entities"][:5]:  # the training links of the best matches, ready to cite
+            if e["table"] in ("models", "datasets"):
+                col = "model" if e["table"] == "models" else "dataset"
+                links = d._q(f"SELECT iri, model, dataset, role FROM trained_on WHERE {col} = ?", [e["iri"]])[:10]
+                e["trained_on"] = [{"iri": i, "model": d.short(m), "dataset": d.short(x), "role": d.short(r),
+                                    "evidence": d.evidence(i)} for i, m, x, r in links]
+            if e["table"] == "models":
+                e["results"] = len(d._q("SELECT iri FROM results WHERE model = ?", [e["iri"]]))
+        return out
 
     @agent.tool
     @_retry
