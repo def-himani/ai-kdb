@@ -6,7 +6,7 @@ datatype: iri
 required: false
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:54:04Z'
+  at: '2026-12-09T01:31:13Z'
 ---
 
 The kind of model, as a term of the robotics ontology.

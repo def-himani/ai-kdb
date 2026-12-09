@@ -9,7 +9,7 @@ alt_labels:
 iri: https://kdb.aegean.ai/datasets/roles/fine-tuning
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:54:07Z'
+  at: '2026-12-09T01:31:17Z'
 sources:
 - id: seed-fine-tuning-1
   resource: /papers/2502.19645.pdf

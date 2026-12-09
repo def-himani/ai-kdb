@@ -8,7 +8,7 @@ extends:
 - /ontology/core/ontology.md
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:54:04Z'
+  at: '2026-12-09T01:31:13Z'
 ---
 
 * Terms: [index](index.md)

@@ -1,6 +1,6 @@
 # Log
 
-## 2026-12-08
+## 2026-12-09
 * **SeedOntology** (himanikamuthukumar): seeded the core ontology, 25 pages written
 * **SeedOntology** (himanikamuthukumar): seeded the vla ontology, 36 pages written
 * **BindTable** (himanikamuthukumar): bound https://kdb.aegean.ai/vla/classes/paper to table papers
@@ -14,6 +14,3 @@
 * **SeedOntology** (himanikamuthukumar): seeded the datasets ontology, 8 pages written
 * **SeedOntology** (himanikamuthukumar): seeded the robotics ontology, 31 pages written
 * **SeedOntology** (himanikamuthukumar): seeded the vla-datasets ontology, 8 pages written
-* **SeedOntology** (himanikamuthukumar): seeded the def-himani-robotics ontology, 6 pages written
-* **SeedOntology** (himanikamuthukumar): seeded the def-himani-robotics ontology, 367 pages written
-* **SeedOntology** (himanikamuthukumar): seeded the def-himani-vla-datasets ontology, 8 pages written

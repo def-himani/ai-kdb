@@ -8,7 +8,7 @@ properties:
 links: []
 generated:
   by: okf-seed/1
-  at: '2026-12-08T21:54:04Z'
+  at: '2026-12-09T01:31:13Z'
 ---
 
 A tool at the end of an arm that holds objects.
