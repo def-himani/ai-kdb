@@ -7,6 +7,128 @@
   page: 10
   quote: Our datasets feature the GR-1 humanoid robot, but we can adopt the system
     for a wide range of robots.
+- kind: tasks
+  label: place an object on the bottom shelf
+  alt_labels: []
+  broader: null
+  definition: The robot must first grasp the object with its left hand, transfer it
+    within reach of the right hand, and then complete the placement onto the shelf.
+  arxiv: '2503.14734'
+  page: 15
+  quote: In the first task, the robot is instructed to place an object on the bottom
+    shelf.
+- kind: tasks
+  label: place a novel object into an unseen target container
+  alt_labels: []
+  broader: null
+  definition: Placing a novel object into an unseen target container.
+  arxiv: '2503.14734'
+  page: 15
+  quote: In the second task, the robot is instructed to place a novel object into
+    an unseen target container.
+- kind: tasks
+  label: Pick up the red apple and place it in the basket
+  alt_labels: []
+  broader: null
+  definition: Picking up a red apple and placing it into a basket.
+  arxiv: '2503.14734'
+  page: 16
+  quote: When prompting the pre-trained GR00T N1 model with the task instruction “Pick
+    up the red apple and place it in the basket,” one of the tasks in our post-training
+    benchmark, we observe interesting behavioral patterns.
+- kind: roles
+  label: post-trained
+  alt_labels: []
+  broader: null
+  definition: Training a pretrained model on a specific set of tasks.
+  arxiv: '2503.14734'
+  page: 15
+  quote: In simulation, we compare the quantitative results for our post-trained GR00T
+    N1 models against from-scratch baselines in the three simulation benchmarks (Table
+    2).
+- kind: roles
+  label: pretrained
+  alt_labels: []
+  broader: null
+  definition: A model checkpoint resulting from large-scale pre-training.
+  arxiv: '2503.14734'
+  page: 15
+  quote: To evaluate the generalization capabilities of our pretrained checkpoint,
+    we design two tasks on the real GR-1 humanoid robot (Fig. 8).
+- kind: roles
+  label: large-scale pre-training
+  alt_labels: []
+  broader: null
+  definition: Initial training of the foundation model on a large dataset.
+  arxiv: '2503.14734'
+  page: 15
+  quote: The high performance under these two evaluation settings illustrates the
+    effectiveness of large-scale pre-training.
+- kind: roles
+  label: post-trained checkpoint
+  alt_labels: []
+  broader: null
+  definition: The model after the post-training process.
+  arxiv: '2503.14734'
+  page: 16
+  quote: In contrast, the post-trained checkpoint fails in this scenario.
+- kind: roles
+  label: pretrained checkpoint
+  alt_labels: []
+  broader: null
+  definition: The model checkpoint before post-training.
+  arxiv: '2503.14734'
+  page: 16
+  quote: Despite seeing few similar tasks during pretraining and exhibiting jerkier
+    motions, the pretrained checkpoint uses its left hand to grasp the apple, hands
+    it over to the right hand, and then places it into the basket.
+- kind: benchmarks
+  label: GR00T N1 trials
+  alt_labels: []
+  broader: null
+  definition: Number of trials conducted for certain evaluations.
+  arxiv: '2503.14734'
+  page: 15
+  quote: We conduct only 5 trials due to the time constraint.
+- kind: benchmarks
+  label: GR00T N1 object trials
+  alt_labels: []
+  broader: null
+  definition: Number of trials conducted per object.
+  arxiv: '2503.14734'
+  page: 15
+  quote: For each task, we evaluate the pretrained GR00T-N1-2B model using five different
+    objects, with three trials per object.
+- kind: benchmarks
+  label: from-scratch baselines
+  alt_labels: []
+  broader: null
+  definition: Models trained without pre-training.
+  arxiv: '2503.14734'
+  page: 15
+  quote: In simulation, we compare the quantitative results for our post-trained GR00T
+    N1 models against from-scratch baselines in the three simulation benchmarks (Table
+    2).
+- kind: benchmarks
+  label: post-training loss of inter-hand transfer
+  alt_labels: []
+  broader: null
+  definition: The observed loss of inter-hand transfer capability after post-training.
+  arxiv: '2503.14734'
+  page: 16
+  quote: Since all post-training data exclusively involve the right hand without any
+    inter-hand transfer, the post-trained policy loses the capability to perform this
+    behavior.
+- kind: benchmarks
+  label: three simulation benchmarks
+  alt_labels: []
+  broader: null
+  definition: The set of benchmarks consisting of RoboCasa, DexMG, and GR-1.
+  arxiv: '2503.14734'
+  page: 15
+  quote: In simulation, we compare the quantitative results for our post-trained GR00T
+    N1 models against from-scratch baselines in the three simulation benchmarks (Table
+    2).
 - kind: embodiments
   label: GR00T-N1-2B
   alt_labels: []
