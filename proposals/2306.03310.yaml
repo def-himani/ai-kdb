@@ -1,214 +1,84 @@
 - kind: roles
-  label: Task-ID embedding
-  alt_labels: []
-  broader: null
-  definition: A method of producing task identifiers by feeding task strings into
-    a pretrained BERT model.
-  arxiv: '2306.03310'
-  page: 8
-  quote: Task-ID embeddings are produced by feeding a string such as “Task 5” into
-    a pretrained BERT model.
-- kind: roles
-  label: MTL
-  alt_labels: []
-  broader: null
-  definition: Multi-Task Learning, used as a baseline for lifelong learning performance.
-  arxiv: '2306.03310'
-  page: 8
-  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
-    algorithms, together with the SEQL and MTL baselines.
-- kind: roles
-  label: SEQL
-  alt_labels: []
-  broader: null
-  definition: A lifelong learning algorithm used as a baseline.
-  arxiv: '2306.03310'
-  page: 8
-  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
-    algorithms, together with the SEQL and MTL baselines.
-- kind: roles
-  label: ER
-  alt_labels: []
-  broader: null
-  definition: Experience Replay, a lifelong learning rehearsal method.
-  arxiv: '2306.03310'
-  page: 8
-  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
-    algorithms, together with the SEQL and MTL baselines.
-- kind: roles
   label: EWC
   alt_labels: []
   broader: null
-  definition: Elastic Weight Consolidation, a lifelong learning algorithm.
+  definition: A regularization-based approach that constrains neural network updates
+    to the original single-task learning objective.
   arxiv: '2306.03310'
-  page: 8
-  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
-    algorithms, together with the SEQL and MTL baselines.
+  page: 20
+  quote: Elastic Weight Consolidation(EWC) [33] is a regularization-based approach
+    that add a regularization term that constraints neural network update to the original
+    single-task learning objective.
 - kind: roles
   label: PACKNET
   alt_labels: []
   broader: null
-  definition: A dynamic architecture approach for lifelong learning that splits the
-    network into sub-networks.
+  definition: A dynamic architecture-based approach that prevents changes to parameters
+    important for previous tasks in lifelong learning.
   arxiv: '2306.03310'
-  page: 8
-  quote: Table 2 reports the lifelong learning performance of the three lifelong learning
-    algorithms, together with the SEQL and MTL baselines.
+  page: 20
+  quote: PACKNET [41] is a dynamic architecture-based approach that aims to prevent
+    changes to parameters that are important for previous tasks in lifelong learning.
 - kind: roles
-  label: FWT
+  label: SEQL
   alt_labels: []
   broader: null
-  definition: Forward Transfer, a metric measuring the influence of previously learned
-    tasks on the learning of a new task.
+  definition: SEQL is a sequential learning baseline.
   arxiv: '2306.03310'
-  page: 8
+  page: 25
+  quote: the sequential learning baseline where the agent learns each task in the
+    sequence directly without any further consideration
+- kind: roles
+  label: MTL
+  alt_labels: []
+  broader: null
+  definition: MTL is a multitask learning baseline.
+  arxiv: '2306.03310'
+  page: 25
+  quote: the multitask learning baseline where the agent learns all tasks in the sequence
+    simultaneously
+- kind: roles
+  label: ER
+  alt_labels: []
+  broader: null
+  definition: ER is a replay-based lifelong learning method.
+  arxiv: '2306.03310'
+  page: 25
+  quote: the replay-based method ER [13]
+- kind: tasks
+  label: success rate
+  alt_labels: []
+  broader: null
+  definition: a performance metric across 10 tasks in a suite during sequential learning
+  arxiv: '2306.03310'
+  page: 27
+  quote: The y-axis represents the success rate, and the x-axis shows the agent’s
+    performance on each of the 10 tasks in a specific task suite over the course of
+    learning.
+- kind: tasks
+  label: FWT(↑)
+  alt_labels: []
+  broader: null
+  definition: performance metric in Table 8
+  arxiv: '2306.03310'
+  page: 26
   quote: FWT(↑)
-- kind: roles
-  label: NBT
+- kind: tasks
+  label: NBT(↓)
   alt_labels: []
   broader: null
-  definition: Negative Backward Transfer, a metric measuring the degradation of performance
-    on previous tasks after learning new ones.
+  definition: performance metric in Table 8
   arxiv: '2306.03310'
-  page: 8
+  page: 26
   quote: NBT(↓)
-- kind: roles
-  label: AUC
+- kind: tasks
+  label: AUC(↑)
   alt_labels: []
   broader: null
-  definition: Area Under the Curve, a metric for overall lifelong learning performance.
+  definition: performance metric in Table 8
   arxiv: '2306.03310'
-  page: 8
+  page: 26
   quote: AUC(↑)
-- kind: roles
-  label: Forward Transfer
-  alt_labels: []
-  broader: null
-  definition: The performance improvement on new tasks due to previous learning.
-  arxiv: '2306.03310'
-  page: 8
-  quote: 'We observed a series of interesting findings that could potentially benefit
-    future research on algorithm design for LLDM: 1) SEQL shows the best FWT over
-    all task suites.'
-- kind: roles
-  label: Backward Transfer
-  alt_labels: []
-  broader: null
-  definition: The change in performance on previous tasks after learning new ones
-    (forgetting).
-  arxiv: '2306.03310'
-  page: 8
-  quote: 2) PACKNET outperforms other lifelong learning algorithms on LIBERO-X but
-    is outperformed by ER significantly on LIBERO-LONG, mainly because of low forward
-    transfer.
-- kind: roles
-  label: forgetting
-  alt_labels: []
-  broader: null
-  definition: The loss of performance on previously learned tasks.
-  arxiv: '2306.03310'
-  page: 8
-  quote: This confirms that the dynamic architecture approach is good at preventing
-    forgetting.
-- kind: roles
-  label: language embeddings
-  alt_labels: []
-  broader: null
-  definition: Vector representations of task instructions used to differentiate tasks
-    in LLDM.
-  arxiv: '2306.03310'
-  page: 8
-  quote: From Table 3, we observe no statistically significant difference among various
-    language embeddings, including the Task-ID embedding.
-- kind: roles
-  label: language encoding
-  alt_labels: []
-  broader: null
-  definition: The process of converting task descriptions into embeddings to capture
-    semantic information.
-  arxiv: '2306.03310'
-  page: 8
-  quote: This insight calls for better language encoding to harness the semantic information
-    in task descriptions.
-- kind: roles
-  label: BERT embeddings
-  alt_labels: []
-  broader: null
-  definition: Embeddings generated by a pretrained BERT model used for task identification.
-  arxiv: '2306.03310'
-  page: 8
-  quote: Despite the similar performance, we opt for BERT embeddings as our default
-    task embedding.
-- kind: roles
-  label: CLIP embeddings
-  alt_labels: []
-  broader: null
-  definition: Embeddings generated by a pretrained CLIP model.
-  arxiv: '2306.03310'
-  page: 8
-  quote: Namely, we choose BERT [19], CLIP [52], GPT-2 [53] and the Task-ID embedding.
-- kind: roles
-  label: GPT-2 embeddings
-  alt_labels: []
-  broader: null
-  definition: Embeddings generated by a pretrained GPT-2 model.
-  arxiv: '2306.03310'
-  page: 8
-  quote: Namely, we choose BERT [19], CLIP [52], GPT-2 [53] and the Task-ID embedding.
-- kind: roles
-  label: seeds
-  alt_labels: []
-  broader: null
-  definition: Random initialization seeds used to average results across multiple
-    runs.
-  arxiv: '2306.03310'
-  page: 8
-  quote: Results are averaged over three seeds and we report the mean and standard
-    error.
-- kind: roles
-  label: statistically significant
-  alt_labels: []
-  broader: null
-  definition: A result that is unlikely to have occurred by chance, determined by
-    a t-test with p < 0.05.
-  arxiv: '2306.03310'
-  page: 8
-  quote: The best performance is bolded, and colored in purple if the improvement
-    is statistically significant over other algorithms, when a two-tailed, Student’s
-    t-test under equal sample sizes and unequal variance is applied with a p-value
-    of 0.05.
-- kind: roles
-  label: network capacity
-  alt_labels: []
-  broader: null
-  definition: The ability of a neural network to learn and store complex patterns,
-    related to model size.
-  arxiv: '2306.03310'
-  page: 8
-  quote: This potentially indicates that the ViT architecture is better at processing
-    visual information with more object varieties than the ResNet architecture when
-    the network capacity is sufficiently large (See the MTL results in Table 8 on
-    LIBERO-OBJECT as the supporting evidence).
-- kind: roles
-  label: spatial and temporal information
-  alt_labels: []
-  broader: null
-  definition: The visual and sequence-based data the model must process for robot
-    manipulation.
-  arxiv: '2306.03310'
-  page: 8
-  quote: The above findings shed light on how one can improve architecture design
-    for better processing of spatial and temporal information in LLDM.
-- kind: roles
-  label: rehearsal method
-  alt_labels: []
-  broader: null
-  definition: A lifelong learning approach that involves re-training on a small set
-    of old data (e.g., ER).
-  arxiv: '2306.03310'
-  page: 8
-  quote: In contrast, if ER is used, we observe that RESNET-T performs better than
-    VIT-T on all task suites except LIBERO-OBJECT.
 - kind: roles
   label: lifelong learning
   alt_labels: []
