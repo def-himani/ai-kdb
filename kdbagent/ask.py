@@ -179,15 +179,21 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
                        suite: str | None = None, task: str | None = None, embodiment: str | None = None,
                        perturbation: str | None = None, paper: str | None = None, limit: int = 20) -> dict:
         """Result rows matching every filter given, each with its evidence entries to cite. Terms include their
-        narrower terms (task 'manipulation' also finds pick-and-place). model is a model name or iri;
-        paper an arXiv id."""
+        narrower terms (task 'manipulation' also finds pick-and-place). A label that is not a term ('Push-T') is
+        matched against every condition of the row. model is a model name or iri; paper an arXiv id."""
         d = ctx.deps
         models = set(d.entity_iris(model, "models")) if model else None
         if model and not models:
             raise ToolInputError(f"no model is named {model!r}; try find_entities")
-        filt = {"benchmark": d.term_set(benchmark, "benchmarks"), "suite": d.term_set(suite, "benchmarks"),
-                "task": d.term_set(task, "tasks"), "embodiment": d.term_set(embodiment, "embodiments"),
-                "perturbation": d.term_set(perturbation, "perturbations")}
+        given = {"benchmark": (benchmark, "benchmarks"), "suite": (suite, "benchmarks"), "task": (task, "tasks"),
+                 "embodiment": (embodiment, "embodiments"), "perturbation": (perturbation, "perturbations")}
+        filt, loose = {}, []
+        for k, (label, kind) in given.items():
+            try:
+                filt[k] = d.term_set(label, kind)
+            except ToolInputError:  # not a term of that kind ("Push-T" as a task): match it in any condition
+                filt[k], key = None, norm(label)
+                loose.append(key)
         rows = d._q("SELECT iri, title, model, task, benchmark, suite, embodiment, perturbation, value, metric, "
                     "trials FROM results")
         out = []
@@ -200,6 +206,9 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
             if filt["benchmark"] and not ({b, s} & filt["benchmark"]):
                 continue
             if any(filt[k] is not None and vals[k] not in filt[k] for k in ("suite", "task", "embodiment", "perturbation")):
+                continue
+            if loose and not all(any(key and key in norm(f"{x or ''} {d.short(x) or ''}") for x in (*vals.values(), title))
+                                 for key in loose):
                 continue
             out.append({"iri": iri, "model": d.short(m), "value": v, "metric": met, "benchmark": d.short(b),
                         "suite": d.short(s), "task": d.short(t), "embodiment": d.short(e),
@@ -260,7 +269,8 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
     @_retry
     def sql(ctx: RunContext[Lookup], query: str) -> dict:
         """A read-only SQL SELECT over the tables papers, models, datasets, trained_on, results, contested and
-        analyses (DuckDB syntax). At most 50 rows come back. Select a row's iri column (as iri) to get the evidence
+        analyses (DuckDB syntax; use ILIKE, since LIKE is case-sensitive and iris are lowercase). At most 50 rows
+        come back. Select a row's iri column (as iri) to get the evidence
         entries you need to cite it."""
         q = query.strip().rstrip(";")
         if not re.match(r"(?is)^\s*(select|with)\b", q) or re.search(r"(?i)\b(insert|update|delete|drop|alter|create|attach|copy|install|load|pragma|call|set)\b", q):
