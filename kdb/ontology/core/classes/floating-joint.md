@@ -8,7 +8,7 @@ implements:
 - https://kdb.aegean.ai/core/interfaces/joint
 generated:
   by: okf-seed/1
-  at: '2026-12-09T01:31:13Z'
+  at: '2026-12-09T02:03:47Z'
 ---
 
 A joint that allows motion in all six degrees of freedom.

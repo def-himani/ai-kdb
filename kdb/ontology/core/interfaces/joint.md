@@ -16,7 +16,7 @@ links:
   required: true
 generated:
   by: okf-seed/1
-  at: '2026-12-09T01:31:13Z'
+  at: '2026-12-09T02:03:47Z'
 ---
 
 A connection between two links that allows one kind of relative motion. It joins a parent link to a child link.
