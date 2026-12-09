@@ -168,11 +168,15 @@ class Evidence:
         boxes = find_quote(p, value) if p else []
         if not boxes:
             return None
+        # The value must sit on its row's line when the row label is printed on the page: a model that swaps
+        # two rows' numbers cites values that are on the page, but on the wrong row.
+        rows = find_quote(p, row_label) if row_label else []
+        if rows:
+            boxes = [b for b in boxes if any(abs((b[1] + b[3]) / 2 - (r[1] + r[3]) / 2) < max(4, (r[3] - r[1]) / 2 + 2)
+                                             for r in rows)]
+            if not boxes:
+                return None
         if len(boxes) > 1:
-            rows = find_quote(p, row_label) if row_label else []
-            if rows:
-                same = [b for b in boxes if any(abs((b[1] + b[3]) / 2 - (r[1] + r[3]) / 2) < 4 for r in rows)]
-                boxes = same or boxes
             cols = find_quote(p, col_label) if col_label else []
             if cols and len(boxes) > 1:
                 boxes.sort(key=lambda b: min(abs((b[0] + b[2]) / 2 - (c[0] + c[2]) / 2) for c in cols))
@@ -341,7 +345,7 @@ def write_rows(ctx: Context, paper, facts) -> tuple[list[str], list[str]]:
                 continue
             cell = ev.value(r.page, r.value, r.row, r.column, iri)
             if not cell:
-                dropped.append(f"{iri}: value not found on page {r.page}")
+                dropped.append(f"{iri}: value not found on page {r.page} in the row {r.row!r}")
                 continue
             evidence = [cell]
             cap = ev.quote(r.caption.page, r.caption.quote, f"caption {r.table}") if r.caption else None

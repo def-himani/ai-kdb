@@ -34,7 +34,8 @@ How to work (be brief: a few tool calls are enough for most questions):
 - Once the rows you found answer the question, stop searching and give the answer.
 - If two or three searches find nothing relevant, set answerable to false. Do not keep searching.
 - Compare results only when their conditions (benchmark, suite, task, robot, perturbation, metric) match.
-  Say which paper each number comes from. If a contested row exists, report both numbers.
+  Say which paper each number comes from. When several papers report a number for the same thing, give each
+  one as its own claim. If a contested row exists, report both numbers. Keep iris out of the claim text.
 - Every sentence of your answer is a claim naming ONE row by its full iri (row_iri) and the indexes of that row's evidence entries
   that support it. Do not state anything that no row supports.
 - If the rows do not contain the answer, set answerable to false and say what is missing in note. Do not
