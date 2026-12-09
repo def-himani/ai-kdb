@@ -3,7 +3,7 @@
 # so every run is recorded in the repository.
 # Usage: see the step list below, or docs/runbook.md.
 set -uo pipefail
-step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|peek|reset|ask "<q>" [--show|--save]|history|final|diff <a> <b>|export <folder>|check|test}"
+step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|again|peek|reset|ask "<q>" [--show|--save]|history|final|diff <a> <b>|export <folder>|check|test}"
 mkdir -p logs
 case "$step" in ingest) log="logs/ingest-$2.log" ;; *) log="logs/${step}.log" ;; esac
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
@@ -36,6 +36,16 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
               run uv run kdb ingest "$pdf"
               for p in kdb kdb.toml proposals; do git add -A -- "$p" 2>/dev/null; done
               git commit -qm "Ingest $id" || true
+            done
+            run uv run okf-validate kdb
+            run uv run okf-ground kdb ;;
+    again)  # after terms: only the papers that proposed terms have results waiting for them
+            for f in proposals/*.yaml; do
+              [ -f "$f" ] || continue
+              id="$(basename "$f" .yaml)"
+              run uv run kdb ingest "kdb/papers/$id.pdf"
+              for p in kdb kdb.toml proposals; do git add -A -- "$p" 2>/dev/null; done
+              git commit -qm "Ingest $id again" || true
             done
             run uv run okf-validate kdb
             run uv run okf-ground kdb ;;

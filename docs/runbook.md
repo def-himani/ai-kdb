@@ -40,13 +40,13 @@ in `.cache/`, so a rebuild does not pay for them again.
 bash scripts/run.sh ingest 2406.09246
 bash scripts/run.sh all
 bash scripts/run.sh terms
-bash scripts/run.sh all
+bash scripts/run.sh again
 bash scripts/run.sh peek
 ```
 
 `ingest` builds one paper. `all` builds every paper except 2510.13626. `terms` adds the new
-ontology terms the agent proposed, and the second `all` writes the results that were waiting for
-them. `peek` summarizes the lake. `check` runs `okf-validate` and `okf-ground` alone.
+ontology terms the agent proposed, and `again` re-ingests only the papers whose results were
+waiting for them. `peek` summarizes the lake. `check` runs `okf-validate` and `okf-ground` alone.
 
 ## 5. Ask
 
