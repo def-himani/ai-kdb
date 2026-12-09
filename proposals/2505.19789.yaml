@@ -1,0 +1,1045 @@
+- kind: roles
+  label: SFT
+  alt_labels: []
+  broader: null
+  definition: Supervised fine-tuning
+  arxiv: '2505.19789'
+  page: 4
+  quote: SFT learns from an expert-collected demonstration dataset DT = {(τ(i), l(i))}N
+- kind: roles
+  label: RL fine-tuning
+  alt_labels: []
+  broader: null
+  definition: Reinforcement learning fine-tuning
+  arxiv: '2505.19789'
+  page: 4
+  quote: RL fine-tuning maximizes scalar rewards or preference signals through direct
+    interactions with environments.
+- kind: benchmarks
+  label: ManiSkill
+  alt_labels: []
+  broader: null
+  definition: A simulation environment where tasks are performed with an 8-DoF WidowX-250S
+    arm.
+  arxiv: '2505.19789'
+  page: 7
+  quote: Built upon these assets, our tasks run in ManiSkill (Tao et al., 2024) with
+    an 8-DoF WidowX-250S arm.
+- kind: perturbations
+  label: Dynamic Noise
+  alt_labels: []
+  broader: null
+  definition: Image-level noise applied with either weak or strong intensity.
+  arxiv: '2505.19789'
+  page: 7
+  quote: We include both foreground (Dynamic Textures) and background (Unseen Table)
+    changes, as well as image-level Dynamic Noise, applied with either weak or strong
+    intensity.
+- kind: perturbations
+  label: Instruction Phrasings
+  alt_labels: []
+  broader: null
+  definition: Unseen variations in how instructions are phrased.
+  arxiv: '2505.19789'
+  page: 7
+  quote: We consider previously unseen variations in Objects, Receptacles, and Instruction
+    Phrasings.
+- kind: tasks
+  label: Multi-Object
+  alt_labels: []
+  broader: null
+  definition: Tasks where one of two objects must be picked.
+  arxiv: '2505.19789'
+  page: 7
+  quote: Additionally, we design new tasks where one of two objects must be picked
+    (Multi-Object), using either seen or unseen object sets.
+- kind: tasks
+  label: Multi-Receptacle
+  alt_labels: []
+  broader: null
+  definition: Tasks requiring the object to be placed in one of two unseen receptacles.
+  arxiv: '2505.19789'
+  page: 7
+  quote: We also include a task with a Distractive Receptacle, and a task requiring
+    the object to be placed in one of two unseen receptacles (Multi-Receptacle).
+- kind: perturbations
+  label: Mid-Episode Object Reposition
+  alt_labels: []
+  broader: null
+  definition: A scenario where the object's position changes while the task is ongoing.
+  arxiv: '2505.19789'
+  page: 7
+  quote: Furthermore, we introduce a new scenario in which the object’s position changes
+    during the task (Mid-Episode Object Reposition).
+- kind: tasks
+  label: pick-and-place tasks
+  alt_labels: []
+  broader: null
+  definition: tasks involving picking up an object and placing it in a target location
+  arxiv: '2505.19789'
+  page: 9
+  quote: Second, our evaluation is confined to pick-and-place tasks; scaling to a
+    broader, more complex, multi-task setting remains an important direction for future
+    work.
+- kind: tasks
+  label: screw motion
+  alt_labels: []
+  broader: null
+  definition: a helical motion generated using a task-space guided iterative inverse
+    kinematics method.
+  arxiv: '2505.19789'
+  page: 17
+  quote: we employ a task-space guided iterative inverse kinematics method to generate
+    a locally feasible path that approximates a screw (helical) motion, using the
+    robot’s kinematic model (from URDF) and the current joint angles.
+- kind: tasks
+  label: Put O on R
+  alt_labels: []
+  broader: null
+  definition: putting an object on a receptacle
+  arxiv: '2505.19789'
+  page: 18
+  quote: The language instruction is “put $O$ on $R$”, where $O$ and $R$ denote the
+    names of the object and receptacle, respectively.
+- kind: perturbations
+  label: Unseen Table
+  alt_labels: []
+  broader: null
+  definition: the table appearance is selected from 5 unseen appearances
+  arxiv: '2505.19789'
+  page: 18
+  quote: The table appearance is selected from 5 unseen appearances.
+- kind: perturbations
+  label: Dynamic Texture (weak)
+  alt_labels: []
+  broader: null
+  definition: a texture is overlaid on top of the object, receptacle, and robot arm
+    with 0.3 transparency
+  arxiv: '2505.19789'
+  page: 18
+  quote: In addition to selecting an object and a table appearance, a texture from
+    the 16 textures is chosen at the start of each episode. This texture is cropped
+    and resized differently at each step in the episode, and is overlaid on top of
+    the object, receptacle, and robot arm in the image, with an image mixing transparency
+    of 0.3.
+- kind: perturbations
+  label: Dynamic Texture (strong)
+  alt_labels: []
+  broader: null
+  definition: a texture is overlaid on top of the object, receptacle, and robot arm
+    with 0.5 transparency
+  arxiv: '2505.19789'
+  page: 18
+  quote: The settings are the same as in the Dynamic Texture (weak) setting, except
+    with an image mixing transparency of 0.5.
+- kind: perturbations
+  label: Dynamic Noise (weak)
+  alt_labels: []
+  broader: null
+  definition: a texture is overlaid on the whole image with 0.3 transparency
+  arxiv: '2505.19789'
+  page: 18
+  quote: In addition to selecting an object and a table appearance, a texture from
+    the 16 textures is chosen at the start of each episode. This texture is cropped
+    and resized differently at each step in the episode, and is overlaid on whole
+    image, with an image mixing transparency of 0.3.
+- kind: perturbations
+  label: Dynamic Noise (strong)
+  alt_labels: []
+  broader: null
+  definition: a texture is overlaid on the whole image with 0.5 transparency
+  arxiv: '2505.19789'
+  page: 18
+  quote: The settings are the same as in the Dynamic Noise (weak) setting, except
+    with an image mixing transparency of 0.5.
+- kind: perturbations
+  label: Unseen Objects (Gen Eval)
+  alt_labels: []
+  broader: null
+  definition: the object is selected from the 9 unseen objects
+  arxiv: '2505.19789'
+  page: 18
+  quote: The object is selected from the 9 unseen objects.
+- kind: perturbations
+  label: Unseen Receptacles
+  alt_labels: []
+  broader: null
+  definition: a receptacle from the 16 unseen receptacles is chosen, replacing the
+    default training receptacle
+  arxiv: '2505.19789'
+  page: 18
+  quote: In addition to selecting an object and a table appearance, a receptacle from
+    the 16 unseen receptacles is chosen at the start of each episode, replacing the
+    default training receptacle (yellow plate).
+- kind: perturbations
+  label: Unseen Instruction Phrasing
+  alt_labels: []
+  broader: null
+  definition: a language instruction template from the 16 unseen language templates
+    is chosen, replacing the default language template
+  arxiv: '2505.19789'
+  page: 18
+  quote: In addition to selecting an object and a table appearance, a language instruction
+    template from the 16 unseen language templates is chosen at the start of each
+    episode, replacing the default language template (“put $O$ on $R$”).
+- kind: perturbations
+  label: Multi-Object (both seen)
+  alt_labels: []
+  broader: null
+  definition: two different objects from the training objects are placed on the table
+  arxiv: '2505.19789'
+  page: 19
+  quote: At the start of each episode, two different objects from the 16 training
+    objects and one of the 16 training table appearances is selected. These two objects
+    and the receptacle (yellow plate) are placed on the table, with their positions
+    randomized within a rectangular area on the table.
+- kind: perturbations
+  label: Multi-Object (both unseen)
+  alt_labels: []
+  broader: null
+  definition: two unseen objects are placed on the table
+  arxiv: '2505.19789'
+  page: 19
+  quote: The two objects are selected from the 9 unseen objects, and they are different
+    from each other.
+- kind: perturbations
+  label: Distractive Receptacle
+  alt_labels: []
+  broader: null
+  definition: a distractive receptacle from the 16 unseen receptacles is placed on
+    the table without being used
+  arxiv: '2505.19789'
+  page: 19
+  quote: In addition to selecting an object and a table appearance, a distractive
+    receptacle from the 16 unseen receptacles is chosen at the start of each episode,
+    and placed on the table without being used.
+- kind: perturbations
+  label: Multi-Receptacle (both unseen)
+  alt_labels: []
+  broader: null
+  definition: two different receptacles from the 16 unseen receptacles are placed
+    on the table
+  arxiv: '2505.19789'
+  page: 19
+  quote: At the start of each episode, an objects from the 16 training objects, two
+    different receptacles from the 16 unseen receptacles, and one of the 16 training
+    table appearances is selected.
+- kind: perturbations
+  label: Unseen Position (Object & Receptacle)
+  alt_labels: []
+  broader: null
+  definition: the object and receptacle positions are randomized within a larger square
+    frame
+  arxiv: '2505.19789'
+  page: 19
+  quote: The object and the receptacle (yellow plate) are placed on the table, with
+    their positions randomized within a surrounding square frame, larger than the
+    rectangular area, on the table.
+- kind: perturbations
+  label: Unseen Robot Init Pose
+  alt_labels: []
+  broader: null
+  definition: the initial pose of each articulation of the robot is randomized at
+    the start of each episode
+  arxiv: '2505.19789'
+  page: 19
+  quote: The initial pose of each articulation of the robot is randomized at the start
+    of each episode, rather than being set to a fixed pose as in the Training setting.
+- kind: benchmarks
+  label: Real-world evaluation
+  alt_labels: []
+  broader: null
+  definition: The real-world evaluation involves 6 new objects (pepper, cucumber,
+    banana, mangosteen, kiwi, sponge), a table as the background, and a green bowl
+    as the receptacle.
+  arxiv: '2505.19789'
+  page: 20
+  quote: The real-world evaluation involves 6 new objects (pepper, cucumber, banana,
+    mangosteen, kiwi, sponge), a table as the background, and a green bowl as the
+    receptacle.
+- kind: benchmarks
+  label: Simulation training environment
+  alt_labels: []
+  broader: null
+  definition: In simulation, the training environment contains 16 objects (as described
+    in Sec. 5.1), 7 backgrounds, and a plate as the receptacle.
+  arxiv: '2505.19789'
+  page: 20
+  quote: In simulation, the training environment contains 16 objects (as described
+    in Sec. 5.1), 7 backgrounds, and a plate as the receptacle.
+- kind: tasks
+  label: IND
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Table
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Texture-w
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Texture-s
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Noise-w
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Noise-s
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Obj.
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Recep.
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Instruct
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: M-Obj. (IND)
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: M-Obj. (OOD)
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Disturb Recep.
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: M-Recep.
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Obj. Pos.
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Robot Pose
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Obj. Rep.
+  alt_labels: []
+  broader: null
+  definition: A task evaluated in Table 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT model
+  alt_labels: []
+  broader: null
+  definition: The model trained using Supervised Fine-Tuning.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL model
+  alt_labels: []
+  broader: null
+  definition: The model trained using Reinforcement Learning.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result column
+  alt_labels: []
+  broader: null
+  definition: Column label for SFT results.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result column
+  alt_labels: []
+  broader: null
+  definition: Column label for RL results.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT model result label
+  alt_labels: []
+  broader: null
+  definition: Row label for SFT model.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL model result label
+  alt_labels: []
+  broader: null
+  definition: Row label for RL model.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Acc.
+  alt_labels: []
+  broader: null
+  definition: Accuracy metric.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Cont. Acc.
+  alt_labels: []
+  broader: null
+  definition: Continuous Accuracy metric.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: Suc.
+  alt_labels: []
+  broader: null
+  definition: Success rate metric.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result row label
+  alt_labels: []
+  broader: null
+  definition: SFT row label.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result row label
+  alt_labels: []
+  broader: null
+  definition: RL row label.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result column label
+  alt_labels: []
+  broader: null
+  definition: SFT column label.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result column label
+  alt_labels: []
+  broader: null
+  definition: RL column label.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT results label
+  alt_labels: []
+  broader: null
+  definition: Label for SFT results.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL results label
+  alt_labels: []
+  broader: null
+  definition: Label for RL results.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result column (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result column.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result column (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result column.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result row (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result row.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result row (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result row.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT column (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT column.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL column (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL column.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT row (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT row.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL row (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL row.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT value (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT value.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL value (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL value.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT metric (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT metric.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL metric (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL metric.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT accuracy (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT accuracy.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL accuracy (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL accuracy.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT success (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT success.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL success (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL success.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT continuous accuracy (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT continuous accuracy.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL continuous accuracy (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL continuous accuracy.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 1 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 1 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 1.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 2 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 2.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 2 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 2.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 3 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 3.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 3 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 3.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 4 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 4.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 4 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 4.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 5 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 5.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 5 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 5.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 6 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 6.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 6 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 6.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 7 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 7.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 7 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 7.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 8 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 8.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 8 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 8.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 9 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 9.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 9 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 9.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 10 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: SFT result label 10.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: RL result label 10 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: RL result label 10.
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: tasks
+  label: SFT result label 11 (Table 1)
+  alt_labels: []
+  broader: null
+  definition: ''
+  arxiv: '2505.19789'
+  page: 21
+  quote: 'Table 1: Detailed results across different tasks, with the best results
+    across SFT and RL highlighted in bold.'
+- kind: benchmarks
+  label: Preliminary real-world evaluation
+  alt_labels: []
+  broader: null
+  definition: Real-world evaluation measuring grasp and pick-and-place success rates.
+  arxiv: '2505.19789'
+  page: 22
+  quote: 'Table 2: Preliminary real-world evaluation results.'
+- kind: embodiments
+  label: WidowX robot arm
+  alt_labels: []
+  broader: null
+  definition: A robot arm used in the preliminary evaluation.
+  arxiv: '2505.19789'
+  page: 22
+  quote: the WidowX robot arm
+- kind: embodiments
+  label: Franka Panda arm
+  alt_labels: []
+  broader: null
+  definition: A robot arm used for opening articulated objects.
+  arxiv: '2505.19789'
+  page: 22
+  quote: Franka Panda arm
+- kind: tasks
+  label: open articulated objects task
+  alt_labels: []
+  broader: null
+  definition: A task where the agent must grasp an object's handle and open the door
+    past 20 degrees.
+  arxiv: '2505.19789'
+  page: 22
+  quote: we design an open articulated objects task
+- kind: benchmarks
+  label: six out-of-distribution (OOD) splits
+  alt_labels: []
+  broader: null
+  definition: OOD generalization splits for articulated object manipulation.
+  arxiv: '2505.19789'
+  page: 22
+  quote: 'We then evaluate generalization on six out-of-distribution (OOD) splits:'
+- kind: benchmarks
+  label: sim-to-real transfer evaluation
+  alt_labels: []
+  broader: null
+  definition: An evaluation of how well a model trained in simulation transfers to
+    real-world robots.
+  arxiv: '2505.19789'
+  page: 22
+  quote: RL fine-tuning in simulation helps sim-to-real transfer compared to SFT.
+- kind: benchmarks
+  label: semantic and execution splits evaluation
+  alt_labels: []
+  broader: null
+  definition: Evaluation of semantic and execution generalization splits.
+  arxiv: '2505.19789'
+  page: 22
+  quote: RL continues to outperform SFT on semantic and execution splits, consistent
+    with our main pick-and-place results.
+- kind: benchmarks
+  label: Table 4 evaluation
+  alt_labels: []
+  broader: null
+  definition: Evaluation reported in Table 4.
+  arxiv: '2505.19789'
+  page: 22
+  quote: As shown in Tab. 4, RL continues to outperform SFT on semantic and execution
+    splits, consistent with our main pick-and-place results.
+- kind: tasks
+  label: sim-to-real transfer
+  alt_labels: []
+  broader: null
+  definition: Transfer from simulation to real-world robot.
+  arxiv: '2505.19789'
+  page: 22
+  quote: RL fine-tuning in simulation helps sim-to-real transfer compared to SFT.
+- kind: tasks
+  label: semantic and execution splits task
+  alt_labels: []
+  broader: null
+  definition: Tasks evaluating semantic and execution generalization.
+  arxiv: '2505.19789'
+  page: 22
+  quote: RL continues to outperform SFT on semantic and execution splits, consistent
+    with our main pick-and-place results.
+- kind: tasks
+  label: Table 4 task
+  alt_labels: []
+  broader: null
+  definition: Tasks reported in Table 4.
+  arxiv: '2505.19789'
+  page: 22
+  quote: As shown in Tab. 4, RL continues to outperform SFT on semantic and execution
+    splits, consistent with our main pick-and-place results.
+- kind: tasks
+  label: Grasp task
+  alt_labels: []
+  broader: null
+  definition: Grasping an object.
+  arxiv: '2505.19789'
+  page: 22
+  quote: Grasp Success Rate
+- kind: tasks
+  label: Pick-and-Place task
+  alt_labels: []
+  broader: null
+  definition: Picking and placing an object.
+  arxiv: '2505.19789'
+  page: 22
+  quote: Pick-and-Place Success Rate
