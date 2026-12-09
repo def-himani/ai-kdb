@@ -1,6 +1,3 @@
-$ uv run kdb ask What data was pi0.5 trained on?
-[1] π0.5 was trained in its first training stage with a broad range of robot and non-robot data, including the Open X-Embodiment dataset, diverse mobile manipulator data, diverse multi-environment non-mobile robot data, and cross-embodiment laboratory data.
-      2504.16054 p.6: "In the first training stage, π 0.5 is trained with a broad range of robot and non-robot data, which we summarize below and illustrate in Figure 4."
-[2] π0.5 was also trained on multi-modal web data and the WebLI dataset, where the web data corresponds to captioning and the prediction corresponds to a high-level language command.
-      2504.16054 p.9: "It also includes high-level data where the prediction corresponds to a high-level language command (HL), and web data corresponding to captioning, VQA, and object localization tasks (WD)."
-[exit 0]
+$ uv run kdb ask Which datasets did CoT-VLA use for pretraining?
+kdb ask: Resource In Use Error: connection is busy with another call; it refuses instead of waiting, so use a separate connection from cursor()
+[exit 1]
