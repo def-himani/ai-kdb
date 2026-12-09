@@ -1,4 +1,15 @@
 - kind: benchmarks
+  label: evaluation tasks
+  alt_labels: []
+  broader: null
+  definition: A set of tasks used to evaluate the performance and robustness of policies
+    co-trained with DROID.
+  arxiv: '2403.12945'
+  page: 9
+  quote: We find that across all our evaluation tasks, co-training with DROID significantly
+    improves both in distribution and OOD performance over both no co-training and
+    co-training with the Open-X dataset.
+- kind: benchmarks
   label: DROID dataset
   alt_labels: []
   broader: null
