@@ -35,7 +35,12 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9.]+", "-", s).strip("-.") or "x"
 
 
+FOREIGN = re.compile(r"[^\x00-\u024F\u0370-\u03FF\u2010-\u2015]")  # not Latin, Greek or a dash
+
+
 def _clean_name(name: str, method: str | None) -> str:
+    # A word in another script is noise the model added ("OpenVLA පුද්ගيه"), not part of the name.
+    name = " ".join(w for w in name.split() if not FOREIGN.search(w)) or name
     if not OURS.search(name):
         return name.strip()
     stripped = OURS.sub("", name).strip(" -,")
@@ -78,6 +83,10 @@ def junk_entity(table: str, name: str) -> str | None:
             return "an abbreviation from a table, not a dataset name"
         if n == n.lower() and GENERIC_DATA.search(n):
             return "a description, not a dataset name"
+        if re.search(r"<[^>]*>", n):
+            return "a template with a placeholder, not a dataset name"
+        if re.search(r"\band\b|,", n) and GENERIC_DATA.search(n):
+            return "a list of datasets, not one dataset name"
     return None
 
 

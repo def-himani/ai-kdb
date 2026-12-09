@@ -7,6 +7,7 @@ folder next to it, so you can run it from anywhere inside your project.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import sys
 from pathlib import Path
 
@@ -101,8 +102,8 @@ def _ingest(toml: Path, root: Path, args) -> int:
     finally:
         ctx.lake.close()
     print(f"{len(done.facts)} facts, {len(done.rows)} rows written, {len(done.dropped)} dropped")
-    for line in done.dropped:
-        print(f"dropped {line}")
+    for line, n in Counter(done.dropped).items():  # the same drop once, with a count
+        print(f"dropped {line}" + (f"  (x{n})" if n > 1 else ""))
     for problem in done.checked.errors + done.checked.warnings:
         print(f"{problem.level} {problem.rule} {problem.path}: {problem.message}")
     return 1 if done.checked.errors else 0
