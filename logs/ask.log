@@ -1,4 +1,8 @@
-$ uv run kdb ask What success rate did Diffusion Policy reach on the real-world Push-T task?
-[1] Diffusion Policy achieved a success rate of 0.95 on the Realworld Push-T Experiment task using a UR5 embodiment, as reported in paper 2303.04137.
-      2303.04137 p.9: table value 0.95
+$ uv run kdb ask Which models were trained on BridgeData V2?
+  (The next request would exceed the request_limit of 25. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits; answering from the rows found so far)
+  (the answer step failed: Exceeded maximum output retries (5))
+  sent back: no claim cites a real row and evidence entry: the row sql({"query":"SELECT m.title, t.role FROM models m JOIN trained_on t ON m.iri = t.model JOIN datasets d ON t.dataset = d.iri WHERE d.title = 'BridgeData V2'"}) does not exist; the row sql({"query":"SELECT m.title, t.role FROM models m JOIN traine
+  sent back: no claim cites a real row and evidence entry: the row sql("{\"query\":\"SELECT m.title, t.role FROM models m JOIN trained_on t ON m.iri = t.model JOIN datasets d ON t.dataset = d.iri WHERE d.title = 'BridgeData V2'\"}") does not exist. Cite the iri and evidence indexes exactly as the tools showed th
+  sent back: no claim cites a real row and evidence entry: the row sql({"query":"SELECT m.title, t.role FROM models m JOIN trained_on t ON m.iri = t.model JOIN datasets d ON t.dataset = d.iri WHERE d.title = 'BridgeData V2'"}) does not exist. Cite the iri and evidence indexes exactly as the tools showed them, or
+The kDB does not contain the answer. The models trained on BridgeData V2 (SpatialVLA and OpenVLA-OFT) were found using the sql tool, but the sql tool output does not provide row_iris or evidence indexes required for citation in the requested format.
 [exit 0]
