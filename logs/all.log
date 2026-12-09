@@ -1,10 +1,10 @@
-# Tue Dec  8 19:00:14 EST 2026  branch setup-architecture-and-starter  commit 101f927
+# Tue Dec  8 19:11:44 EST 2026  branch setup-architecture-and-starter  commit c40f95e
 $ uv run kdb ingest kdb/papers/2112.03227.pdf
   pages 1-2 of 10: from cache
   pages 5-6 of 10: from cache
   pages 7-9 of 10: from cache
   pages 10-10 of 10: from cache
-  pages 3-4: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 3-4: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
   pages 3-3 of 10: from cache
   pages 4-4 of 10: from cache
   read all pages: 6 facts; writing rows...
@@ -22,24 +22,16 @@ $ uv run kdb ingest kdb/papers/2212.06817.pdf
   pages 27-28 of 31: from cache
   pages 29-30 of 31: from cache
   pages 31-31 of 31: from cache
-  pages 13-14: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 9-9 of 31: from cache
-  pages 11-12: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 3-4: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 13: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 9-10 of 31: 2 requests, 20667 in / 3544 out tokens
+  pages 3-4 of 31: 4 requests, 39869 in / 379 out tokens
+  pages 23-24 of 31: 1 requests, 6206 in / 324 out tokens
+  pages 11-12 of 31: 6 requests, 72486 in / 5622 out tokens
+  pages 13-14: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 13-13 of 31: 6 requests, 60378 in / 2951 out tokens
   pages 14-14 of 31: from cache
-  pages 23-24: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 11: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 23: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 24-24 of 31: from cache
-  page 12: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 3: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 4: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
   read all pages: 15 facts; writing rows...
   2 rows written; checking them with okf-validate and okf-ground...
-  6 new terms proposed in 2212.06817.yaml; run scripts/make_spec.py
+  13 new terms proposed in 2212.06817.yaml; run scripts/make_spec.py
 15 facts, 2 rows written, 2 dropped
 dropped trained_on RT-1/RT-1 dataset: unknown dataset or role
 dropped trained_on RT-1/RT-1 dataset: unknown dataset or role
@@ -53,13 +45,11 @@ $ uv run kdb ingest kdb/papers/2303.04137.pdf
   pages 11-12 of 19: from cache
   pages 16-17 of 19: from cache
   pages 18-19 of 19: from cache
-  pages 13-15: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 13-13 of 19: from cache
-  pages 15-15 of 19: from cache
-  read all pages: 9 facts; writing rows...
+  pages 13-15 of 19: 1 requests, 10279 in / 153 out tokens
+  read all pages: 10 facts; writing rows...
   2 rows written; checking them with okf-validate and okf-ground...
   6 new terms proposed in 2303.04137.yaml; run scripts/make_spec.py
-9 facts, 2 rows written, 0 dropped
+10 facts, 2 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2304.13705.pdf
   pages 1-2 of 18: from cache
@@ -92,22 +82,18 @@ $ uv run kdb ingest kdb/papers/2306.03310.pdf
   pages 40-41 of 44: from cache
   pages 42-43 of 44: from cache
   pages 44-44 of 44: from cache
-  pages 18-19: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 7-8 of 44: 2 requests, 20051 in / 147 out tokens
+  pages 18-19: retrying page by page (Exceeded maximum output retries (4))
   pages 18-18 of 44: from cache
   pages 19-19 of 44: from cache
-  pages 34-35: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 26-27: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 26-26 of 44: from cache
-  pages 27-27 of 44: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 34: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 34-35: retrying page by page (Exceeded maximum output retries (4))
+  pages 26-27 of 44: 2 requests, 21442 in / 5237 out tokens
+  page 34: skipped: Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.
   pages 35-35 of 44: from cache
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 8-8 of 44: from cache
-  read all pages: 7 facts; writing rows...
-  1 rows written; checking them with okf-validate and okf-ground...
-  25 new terms proposed in 2306.03310.yaml; run scripts/make_spec.py
-7 facts, 1 rows written, 0 dropped
+  read all pages: 3 facts; writing rows...
+  0 rows written; checking them with okf-validate and okf-ground...
+  12 new terms proposed in 2306.03310.yaml; run scripts/make_spec.py
+3 facts, 0 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2307.15818.pdf
   pages 1-2 of 26: from cache
@@ -130,13 +116,14 @@ $ uv run kdb ingest kdb/papers/2308.12952.pdf
   pages 3-4 of 15: from cache
   pages 5-6 of 15: from cache
   pages 13-14 of 15: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 15: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 15-15 of 15: 2 requests, 16756 in / 2080 out tokens
+  pages 7-8: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 7-7 of 15: 3 requests, 25891 in / 286 out tokens
   pages 8-8 of 15: from cache
-  read all pages: 4 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-4 facts, 0 rows written, 0 dropped
+  read all pages: 6 facts; writing rows...
+  1 rows written; checking them with okf-validate and okf-ground...
+  3 new terms proposed in 2308.12952.yaml; run scripts/make_spec.py
+6 facts, 1 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2310.08864.pdf
   pages 1-2 of 12: from cache
@@ -158,18 +145,14 @@ $ uv run kdb ingest kdb/papers/2403.12945.pdf
   pages 21-22 of 26: from cache
   pages 23-24 of 26: from cache
   pages 25-26 of 26: from cache
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 9-9 of 26: from cache
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 9-10 of 26: 1 requests, 8563 in / 201 out tokens
   read all pages: 10 facts; writing rows...
   2 rows written; checking them with okf-validate and okf-ground...
-  3 new terms proposed in 2403.12945.yaml; run scripts/make_spec.py
+  4 new terms proposed in 2403.12945.yaml; run scripts/make_spec.py
 10 facts, 2 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2405.05941.pdf
-  pages 1-2: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 1: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 2-2 of 22: from cache
+  pages 1-2 of 22: 1 requests, 7176 in / 204 out tokens
   pages 3-4 of 22: from cache
   pages 5-6 of 22: from cache
   pages 9-10 of 22: from cache
@@ -178,12 +161,10 @@ $ uv run kdb ingest kdb/papers/2405.05941.pdf
   pages 18-19 of 22: from cache
   pages 20-21 of 22: from cache
   pages 22-22 of 22: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 7-7 of 22: from cache
-  pages 8-8 of 22: from cache
-  read all pages: 10 facts; writing rows...
-  6 rows written; checking them with okf-validate and okf-ground...
-10 facts, 6 rows written, 0 dropped
+  pages 7-8 of 22: 4 requests, 39450 in / 962 out tokens
+  read all pages: 14 facts; writing rows...
+  10 rows written; checking them with okf-validate and okf-ground...
+14 facts, 10 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2405.12213.pdf
   pages 1-2 of 17: from cache
@@ -191,12 +172,12 @@ $ uv run kdb ingest kdb/papers/2405.12213.pdf
   pages 5-6 of 17: from cache
   pages 14-15 of 17: from cache
   pages 16-17 of 17: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 7-8: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 7-7 of 17: 2 requests, 20784 in / 3792 out tokens
   pages 8-8 of 17: from cache
   read all pages: 15 facts; writing rows...
   1 rows written; checking them with okf-validate and okf-ground...
-  1 new terms proposed in 2405.12213.yaml; run scripts/make_spec.py
+  3 new terms proposed in 2405.12213.yaml; run scripts/make_spec.py
 15 facts, 1 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2406.09246.pdf
@@ -223,10 +204,11 @@ $ uv run kdb ingest kdb/papers/2409.12514.pdf
   pages 1-2 of 8: from cache
   pages 3-4 of 8: from cache
   pages 5-6 of 8: from cache
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 5 facts; writing rows...
-  1 rows written; checking them with okf-validate and okf-ground...
-5 facts, 1 rows written, 0 dropped
+  pages 7-7 of 8: 4 requests, 36407 in / 1708 out tokens
+  read all pages: 9 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+  2 new terms proposed in 2409.12514.yaml; run scripts/make_spec.py
+9 facts, 4 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2410.07864.pdf
   pages 1-2 of 28: from cache
@@ -241,42 +223,33 @@ $ uv run kdb ingest kdb/papers/2410.07864.pdf
   pages 24-25 of 28: from cache
   pages 26-27 of 28: from cache
   pages 28-28 of 28: from cache
-  pages 19-20: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 5-5 of 28: from cache
-  page 19: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 20-20 of 28: from cache
-  page 6: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 15 facts; writing rows...
+  pages 19-20 of 28: 1 requests, 9298 in / 445 out tokens
+  pages 5-6 of 28: 4 requests, 40708 in / 700 out tokens
+  read all pages: 17 facts; writing rows...
   1 rows written; checking them with okf-validate and okf-ground...
-  6 new terms proposed in 2410.07864.yaml; run scripts/make_spec.py
-15 facts, 1 rows written, 1 dropped
+  4 new terms proposed in 2410.07864.yaml; run scripts/make_spec.py
+17 facts, 1 rows written, 1 dropped
 dropped trained_on Rh20t/Rh20t: unknown dataset or role
 [exit 0]
 $ uv run kdb ingest kdb/papers/2410.24164.pdf
-  pages 1-2: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 1-2: retrying page by page (Tool 'find_quote' exceeded max retries count of 4. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries)
   pages 1-1 of 17: from cache
   pages 2-2 of 17: from cache
   pages 3-4 of 17: from cache
   pages 17-17 of 17: from cache
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 5-5 of 17: from cache
-  pages 6-6 of 17: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 9-10 of 17: 3 requests, 25905 in / 3203 out tokens
+  pages 15-16: retrying page by page (Exceeded maximum output retries (4))
+  pages 15-15 of 17: from cache
+  pages 16-16 of 17: 3 requests, 21832 in / 282 out tokens
+  pages 5-6 of 17: 4 requests, 56420 in / 11452 out tokens
+  pages 11-12 of 17: 15 requests, 140046 in / 3121 out tokens
+  pages 7-8: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 7-7 of 17: from cache
   pages 8-8 of 17: from cache
-  pages 11-12: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 15-16: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 15-15 of 17: from cache
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 9-9 of 17: from cache
-  page 11: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 16: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 12: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 6 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-6 facts, 0 rows written, 0 dropped
+  read all pages: 7 facts; writing rows...
+  3 rows written; checking them with okf-validate and okf-ground...
+  11 new terms proposed in 2410.24164.yaml; run scripts/make_spec.py
+7 facts, 3 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2411.19650.pdf
   pages 1-2 of 20: from cache
@@ -287,9 +260,9 @@ $ uv run kdb ingest kdb/papers/2411.19650.pdf
   pages 14-15 of 20: from cache
   pages 18-19 of 20: from cache
   pages 20-20 of 20: from cache
-  pages 16-17: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 16-17: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=26215). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 16-16 of 20: from cache
-  page 17: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 17-17 of 20: 1 requests, 7183 in / 49 out tokens
   read all pages: 7 facts; writing rows...
   2 rows written; checking them with okf-validate and okf-ground...
 7 facts, 2 rows written, 0 dropped
@@ -304,57 +277,14 @@ $ uv run kdb ingest kdb/papers/2412.10345.pdf
   pages 17-18 of 21: from cache
   pages 19-20 of 21: from cache
   pages 21-21 of 21: from cache
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 5: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 6-6 of 21: from cache
-  read all pages: 72 facts; writing rows...
+  pages 5-6 of 21: 5 requests, 65586 in / 7961 out tokens
+  read all pages: 25 facts; writing rows...
   19 rows written; checking them with okf-validate and okf-ground...
-72 facts, 19 rows written, 42 dropped
-dropped result OpenVLA-Phi3/Visual Matching/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA-Phi3/Visual Matching/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA-Phi3/Visual Matching/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA-Phi3/Visual Matching/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA-Phi3/Visual Matching/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA-Phi3/Visual Matching/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA/Visual Matching/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA/Visual Matching/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA/Visual Matching/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA/Visual Matching/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA/Visual Matching/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA/Visual Matching/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result Octo-Base/Visual Matching/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result Octo-Base/Visual Matching/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result Octo-Base/Visual Matching/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result RT1-X/Visual Matching/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result RT1-X/Visual Matching/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result RT1-X/Visual Matching/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA-Phi3/Variant Aggregation/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA-Phi3/Variant Aggregation/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA-Phi3/Variant Aggregation/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA-Phi3/Variant Aggregation/Overall Performance: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA-Phi3/Variant Aggregation/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA-Phi3/Variant Aggregation/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA-Phi3/Variant Aggregation/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA-Phi3/Variant Aggregation/Overall Performance: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA/Variant Aggregation/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA/Variant Aggregation/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA/Variant Aggregation/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result OpenVLA/Variant Aggregation/Overall Performance: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA/Variant Aggregation/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA/Variant Aggregation/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA/Variant Aggregation/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result TraceVLA/Variant Aggregation/Overall Performance: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result Octo-Base/Variant Aggregation/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result Octo-Base/Variant Aggregation/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result Octo-Base/Variant Aggregation/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result Octo-Base/Variant Aggregation/Overall Performance: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result RT1-X/Variant Aggregation/Move Near: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result RT1-X/Variant Aggregation/Pick Coke Can: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result RT1-X/Variant Aggregation/Open/Close Drawer: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
-dropped result RT1-X/Variant Aggregation/Overall Performance: waiting for suite 'SimplerEnv' (a proposed new term is added by the terms step; the second pass then writes it)
+  2 new terms proposed in 2412.10345.yaml; run scripts/make_spec.py
+25 facts, 19 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2412.14058.pdf
-  pages 1-2: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 1-2: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 1-1 of 37: from cache
   pages 2-2 of 37: from cache
   pages 3-4 of 37: from cache
@@ -368,25 +298,19 @@ $ uv run kdb ingest kdb/papers/2412.14058.pdf
   pages 30-31 of 37: from cache
   pages 32-33 of 37: from cache
   pages 34-35 of 37: from cache
-  pages 21-22: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 21-21 of 37: from cache
-  pages 22-22 of 37: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 7-7 of 37: from cache
-  pages 28-29: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 28: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 21-22 of 37: 2 requests, 21975 in / 6261 out tokens
+  pages 36-37 of 37: 1 requests, 5240 in / 15 out tokens
+  pages 28-29: retrying page by page (Tool 'find_quote' exceeded max retries count of 4. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries)
+  pages 7-8 of 37: 4 requests, 59148 in / 10038 out tokens
+  page 28: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
   pages 29-29 of 37: from cache
-  pages 36-37: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 36-36 of 37: from cache
-  pages 37-37 of 37: from cache
-  page 8: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 9: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 115 facts; writing rows...
-  45 rows written; checking them with okf-validate and okf-ground...
-  2 new terms proposed in 2412.14058.yaml; run scripts/make_spec.py
-115 facts, 45 rows written, 0 dropped
+  pages 9-10: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24915). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 9-9 of 37: 1 requests, 8186 in / 147 out tokens
+  pages 10-10 of 37: 1 requests, 8723 in / 42 out tokens
+  read all pages: 65 facts; writing rows...
+  32 rows written; checking them with okf-validate and okf-ground...
+  13 new terms proposed in 2412.14058.yaml; run scripts/make_spec.py
+65 facts, 32 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2501.09747.pdf
   pages 1-2 of 19: from cache
@@ -408,17 +332,15 @@ $ uv run kdb ingest kdb/papers/2501.15830.pdf
   pages 7-8 of 20: from cache
   pages 14-15 of 20: from cache
   pages 18-19 of 20: from cache
-  page 20: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 16-17 of 20: 2 requests, 19284 in / 1203 out tokens
+  pages 20-20 of 20: 3 requests, 39387 in / 10767 out tokens
+  pages 9-10: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=27427). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 9-9 of 20: from cache
-  pages 16-17: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 16: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 17: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 36 facts; writing rows...
+  page 10: skipped: Exceeded maximum output retries (4)
+  read all pages: 38 facts; writing rows...
   13 rows written; checking them with okf-validate and okf-ground...
-  2 new terms proposed in 2501.15830.yaml; run scripts/make_spec.py
-36 facts, 13 rows written, 3 dropped
+  8 new terms proposed in 2501.15830.yaml; run scripts/make_spec.py
+38 facts, 13 rows written, 3 dropped
 dropped trained_on SpatialVLA/Rh20t: unknown dataset or role
 dropped trained_on SpatialVLA/BC-Z: unknown dataset or role
 dropped trained_on SpatialVLA/Rh20t: unknown dataset or role
@@ -434,11 +356,12 @@ $ uv run kdb ingest kdb/papers/2502.19645.pdf
   pages 20-21 of 24: from cache
   pages 22-23 of 24: from cache
   pages 24-24 of 24: from cache
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 5: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 6: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 5-6: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 5-5 of 24: 1 requests, 8308 in / 170 out tokens
+  page 6: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=30410). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
   read all pages: 32 facts; writing rows...
   16 rows written; checking them with okf-validate and okf-ground...
+  1 new terms proposed in 2502.19645.yaml; run scripts/make_spec.py
 32 facts, 16 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2503.14734.pdf
@@ -454,52 +377,42 @@ $ uv run kdb ingest kdb/papers/2503.14734.pdf
   pages 23-24 of 36: from cache
   pages 25-26 of 36: from cache
   pages 27-28 of 36: from cache
-  pages 15-16: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 15-15 of 36: from cache
-  pages 16-16 of 36: from cache
-  pages 3-4: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 3-3 of 36: from cache
-  pages 4-4 of 36: from cache
-  read all pages: 31 facts; writing rows...
-  4 rows written; checking them with okf-validate and okf-ground...
-  27 new terms proposed in 2503.14734.yaml; run scripts/make_spec.py
-31 facts, 4 rows written, 0 dropped
+  pages 3-4 of 36: 1 requests, 8687 in / 244 out tokens
+  pages 15-16 of 36: 3 requests, 42528 in / 13151 out tokens
+  read all pages: 30 facts; writing rows...
+  5 rows written; checking them with okf-validate and okf-ground...
+  40 new terms proposed in 2503.14734.yaml; run scripts/make_spec.py
+30 facts, 5 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2503.19757.pdf
-  pages 1-2: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 1: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 2: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 1-2 of 17: 1 requests, 9064 in / 138 out tokens
   pages 3-4 of 17: from cache
   pages 7-8 of 17: from cache
   pages 13-14 of 17: from cache
   pages 17-17 of 17: from cache
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 15-16: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 5-6: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=28583). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 5-5 of 17: from cache
-  page 6: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 15-16: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 15: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  page 6: skipped: Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.
+  page 15: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
   pages 16-16 of 17: from cache
-  read all pages: 63 facts; writing rows...
+  read all pages: 64 facts; writing rows...
   53 rows written; checking them with okf-validate and okf-ground...
   10 new terms proposed in 2503.19757.yaml; run scripts/make_spec.py
-63 facts, 53 rows written, 0 dropped
+64 facts, 53 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2503.22020.pdf
   pages 1-2 of 13: from cache
   pages 13-13 of 13: from cache
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 7-8 of 13: 4 requests, 44052 in / 6003 out tokens
+  pages 3-4 of 13: 5 requests, 72221 in / 10504 out tokens
+  pages 5-6: retrying page by page (Exceeded maximum output retries (4))
   pages 5-5 of 13: from cache
   pages 6-6 of 13: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 3-4: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 3: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 4-4 of 13: from cache
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 8: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 40 facts; writing rows...
-  25 rows written; checking them with okf-validate and okf-ground...
-  4 new terms proposed in 2503.22020.yaml; run scripts/make_spec.py
-40 facts, 25 rows written, 0 dropped
+  read all pages: 38 facts; writing rows...
+  23 rows written; checking them with okf-validate and okf-ground...
+  14 new terms proposed in 2503.22020.yaml; run scripts/make_spec.py
+38 facts, 23 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2504.16054.pdf
   pages 1-2 of 19: from cache
@@ -507,219 +420,116 @@ $ uv run kdb ingest kdb/papers/2504.16054.pdf
   pages 5-6 of 19: from cache
   pages 9-10 of 19: from cache
   pages 17-18 of 19: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 7-7 of 19: from cache
-  pages 8-8 of 19: from cache
-  pages 11-12: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 19: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 11: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 11-12: retrying page by page (Exceeded maximum output retries (4))
+  pages 11-11 of 19: 1 requests, 6364 in / 200 out tokens
   pages 12-12 of 19: from cache
+  pages 7-8 of 19: 3 requests, 26215 in / 2359 out tokens
+  page 19: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=25437). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
   read all pages: 29 facts; writing rows...
-  11 rows written; checking them with okf-validate and okf-ground...
-29 facts, 11 rows written, 0 dropped
+  13 rows written; checking them with okf-validate and okf-ground...
+  4 new terms proposed in 2504.16054.yaml; run scripts/make_spec.py
+29 facts, 13 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2504.19854.pdf
-  pages 1-2: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 1: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
+  pages 1-2: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 1-1 of 16: 1 requests, 5599 in / 223 out tokens
   pages 2-2 of 16: from cache
   pages 3-4 of 16: from cache
   pages 5-6 of 16: from cache
   pages 13-14 of 16: from cache
   pages 15-15 of 16: from cache
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
+  pages 11-12 of 16: 1 requests, 8117 in / 388 out tokens
+  pages 7-8: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24352). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
   pages 7-7 of 16: from cache
-  pages 11-12: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 8: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 11: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 9: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 12: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 9 facts; writing rows...
-  2 rows written; checking them with okf-validate and okf-ground...
-  3 new terms proposed in 2504.19854.yaml; run scripts/make_spec.py
-9 facts, 2 rows written, 0 dropped
+  pages 9-10 of 16: 5 requests, 86020 in / 20458 out tokens
+  pages 8-8 of 16: 3 requests, 42809 in / 15905 out tokens
+  read all pages: 15 facts; writing rows...
+  3 rows written; checking them with okf-validate and okf-ground...
+  36 new terms proposed in 2504.19854.yaml; run scripts/make_spec.py
+15 facts, 3 rows written, 0 dropped
 [exit 0]
 $ uv run kdb ingest kdb/papers/2505.06111.pdf
-  pages 1-2: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 1: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 2: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 3-4: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 11-16: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 17-18: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 3: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 5: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 9: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 17: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 4: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 11: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 18: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 6: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 8: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 16: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 0 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-0 facts, 0 rows written, 0 dropped
+  pages 1-2: retrying page by page (Exceeded maximum output retries (4))
+  pages 1-1 of 18: 1 requests, 8328 in / 319 out tokens
+  pages 2-2 of 18: 1 requests, 8520 in / 228 out tokens
+  pages 3-4: retrying page by page (Exceeded maximum output retries (4))
+  pages 9-10 of 18: 5 requests, 47865 in / 3323 out tokens
+  pages 7-8 of 18: 2 requests, 20666 in / 5411 out tokens
+  pages 3-3 of 18: 2 requests, 13292 in / 49 out tokens
+  pages 4-4 of 18: 3 requests, 21972 in / 473 out tokens
+  pages 11-16 of 18: 1 requests, 8311 in / 6498 out tokens
+  pages 17-18 of 18: 3 requests, 33913 in / 8741 out tokens
+  pages 5-6 of 18: 4 requests, 77507 in / 19380 out tokens
+  read all pages: 62 facts; writing rows...
+  56 rows written; checking them with okf-validate and okf-ground...
+  25 new terms proposed in 2505.06111.yaml; run scripts/make_spec.py
+62 facts, 56 rows written, 0 dropped
 [exit 0]
-On branch setup-architecture-and-starter
-Your branch is ahead of 'origin/setup-architecture-and-starter' by 26 commits.
-  (use "git push" to publish your local commits)
-
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   logs/all.log
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	compose.yml
-
-no changes added to commit (use "git add" and/or "git commit -a")
 $ uv run kdb ingest kdb/papers/2505.19789.pdf
-  pages 1-4: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 1: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 4: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 11-12: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 20-21: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 18-19: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 22-23: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 16-17: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 24: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 5: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 11: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 9: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 18: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 22: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 20: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 16: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 6: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 12: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 21: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 23: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 19: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 8: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 17: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 0 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-0 facts, 0 rows written, 0 dropped
+  pages 1-4 of 24: 1 requests, 7121 in / 189 out tokens
+  pages 11-12 of 24: 1 requests, 7830 in / 15 out tokens
+  pages 9-10 of 24: 1 requests, 8892 in / 149 out tokens
+  pages 5-6 of 24: 1 requests, 9290 in / 290 out tokens
+  pages 7-8 of 24: 1 requests, 9528 in / 757 out tokens
+  pages 16-17 of 24: 1 requests, 8430 in / 158 out tokens
+  pages 24-24 of 24: 1 requests, 7587 in / 51 out tokens
+  pages 20-21: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 18-19 of 24: 3 requests, 24396 in / 3089 out tokens
+  pages 22-23: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 20-20 of 24: 2 requests, 19311 in / 9538 out tokens
+  pages 22-22 of 24: 3 requests, 28843 in / 10428 out tokens
+  pages 21-21 of 24: 2 requests, 15765 in / 10273 out tokens
+  page 23: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  read all pages: 6 facts; writing rows...
+  4 rows written; checking them with okf-validate and okf-ground...
+  114 new terms proposed in 2505.19789.yaml; run scripts/make_spec.py
+6 facts, 4 rows written, 0 dropped
 [exit 0]
-On branch setup-architecture-and-starter
-Your branch is ahead of 'origin/setup-architecture-and-starter' by 26 commits.
-  (use "git push" to publish your local commits)
-
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   logs/all.log
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	compose.yml
-
-no changes added to commit (use "git add" and/or "git commit -a")
 $ uv run kdb ingest kdb/papers/2506.01844.pdf
-  pages 1-2: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 1: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 2: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 4-5: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 8-9: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 6-7: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 10-11: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 12-13: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 22-23: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 14-15: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 20-21: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 24: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 8: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 6: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 4: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 22: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 14: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 12: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 20: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 5: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 9: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 11: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 13: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 15: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 23: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 21: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 0 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-0 facts, 0 rows written, 0 dropped
+  pages 1-2 of 24: 2 requests, 23293 in / 10351 out tokens
+  pages 6-7 of 24: 1 requests, 8814 in / 49 out tokens
+  pages 8-9 of 24: 1 requests, 8974 in / 1388 out tokens
+  pages 12-13 of 24: 2 requests, 17129 in / 470 out tokens
+  pages 20-21 of 24: 1 requests, 10847 in / 51 out tokens
+  pages 10-11: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 14-15: retrying page by page (Model token limit (8192) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.)
+  pages 24-24 of 24: 1 requests, 7499 in / 27 out tokens
+  pages 10-10 of 24: 1 requests, 8287 in / 373 out tokens
+  pages 14-14 of 24: 1 requests, 8183 in / 1685 out tokens
+  pages 4-5: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 4-4 of 24: 1 requests, 8468 in / 169 out tokens
+  pages 22-23: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 22-22 of 24: 1 requests, 9195 in / 28 out tokens
+  pages 23-23 of 24: 1 requests, 9166 in / 31 out tokens
+  page 11: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  page 15: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  page 5: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  read all pages: 24 facts; writing rows...
+  19 rows written; checking them with okf-validate and okf-ground...
+  15 new terms proposed in 2506.01844.yaml; run scripts/make_spec.py
+24 facts, 19 rows written, 0 dropped
 [exit 0]
-On branch setup-architecture-and-starter
-Your branch is ahead of 'origin/setup-architecture-and-starter' by 26 commits.
-  (use "git push" to publish your local commits)
-
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   logs/all.log
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	compose.yml
-
-no changes added to commit (use "git add" and/or "git commit -a")
 $ uv run kdb ingest kdb/papers/2509.09674.pdf
-  pages 1-2: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 1: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 2: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  pages 3-4: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 9-10: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 7-8: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 5-6: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 15-16: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 13-14: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 17-24: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  pages 11-12: retrying page by page (status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}})
-  page 3: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 9: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 7: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 5: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 13: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 15: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 17: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 8: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 10: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 4: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 6: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 14: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 16: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 24: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 11: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  page 12: skipped: status_code: 401, model_name: google/gemma-4-31b-it, body: {'message': 'API key expired.', 'code': 401, 'metadata': {'headers': {'WWW-Authenticate': 'Bearer error="invalid_token", error_description="API key expired"'}}}
-  read all pages: 0 facts; writing rows...
-  0 rows written; checking them with okf-validate and okf-ground...
-0 facts, 0 rows written, 0 dropped
+  pages 1-2: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=24615). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  page 1: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=24975). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  page 2: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 3-4 of 24: 1 requests, 8983 in / 178 out tokens
+  pages 7-8 of 24: 2 requests, 16480 in / 131 out tokens
+  pages 11-12 of 24: 1 requests, 9400 in / 681 out tokens
+  pages 5-6 of 24: 2 requests, 16038 in / 8229 out tokens
+  pages 9-10 of 24: 2 requests, 18376 in / 9627 out tokens
+  pages 15-16 of 24: 4 requests, 48208 in / 9567 out tokens
+  pages 17-24: retrying page by page (The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  pages 13-14: retrying page by page (Exceeded the output_tokens_limit of 24000 (output_tokens=29420). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits)
+  page 17: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  page 24: skipped: The next request would exceed the request_limit of 16. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  page 13: skipped: Exceeded the output_tokens_limit of 24000 (output_tokens=24613). Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-limits
+  pages 14-14 of 24: 2 requests, 14806 in / 8229 out tokens
+  read all pages: 2 facts; writing rows...
+  1 rows written; checking them with okf-validate and okf-ground...
+  32 new terms proposed in 2509.09674.yaml; run scripts/make_spec.py
+2 facts, 1 rows written, 0 dropped
 [exit 0]
-On branch setup-architecture-and-starter
-Your branch is ahead of 'origin/setup-architecture-and-starter' by 26 commits.
-  (use "git push" to publish your local commits)
-
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   logs/all.log
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	compose.yml
-
-no changes added to commit (use "git add" and/or "git commit -a")
 $ uv run okf-validate kdb
 ERROR   project.term-label     ontology/def-himani-robotics/benchmarks/robot-manipulation.md: the label Robot manipulation also names ontology/robotics/tasks/manipulation.md in the def-himani-robotics ontology or one it extends or is extended by
 ERROR   project.term-label     ontology/robotics/tasks/manipulation.md: the label Robot manipulation also names ontology/def-himani-robotics/benchmarks/robot-manipulation.md in the robotics ontology or one it extends or is extended by
