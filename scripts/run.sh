@@ -8,7 +8,6 @@ mkdir -p logs
 case "$step" in ingest) log="logs/ingest-$2.log" ;; *) log="logs/${step}.log" ;; esac
 run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
 {
-  echo "# $(date)  branch $(git rev-parse --abbrev-ref HEAD)  commit $(git rev-parse --short HEAD)"
   case "$step" in
     test)   run uv run pytest -q ;;
     setup)  run uv run pytest -q
