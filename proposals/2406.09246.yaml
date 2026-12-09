@@ -36,23 +36,3 @@
   page: 31
   quote: 'Finally, in the Franka-DROID environment, we experiment with one task and
     variants of it: Wipe Table (see Fig. 11).'
-- kind: benchmarks
-  label: BridgeData V2 WidowX robot evaluation suite
-  alt_labels: []
-  broader: null
-  definition: a subset of 8 representative tasks from the BridgeData V2 WidowX robot
-    evaluation suite
-  arxiv: '2406.09246'
-  page: 33
-  quote: We evaluate OpenVLA and OpenVLA-Bridge on a subset of 8 representative tasks
-    from the BridgeData V2 WidowX robot evaluation suite discussed in Appendix B.1.1.
-- kind: perturbations
-  label: out-of-distribution (OOD) generalization conditions
-  alt_labels: []
-  broader: Perturbation
-  definition: out-of-distribution (OOD) generalization conditions
-  arxiv: '2406.09246'
-  page: 32
-  quote: Each policy is tested against both in-distribution and out-of-distribution
-    (OOD) generalization conditions (see Fig. 10 for Franka-Tabletop tasks and Fig.
-    11 for Franka-DROID tasks).
