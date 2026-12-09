@@ -1,31 +1,3 @@
-- kind: benchmarks
-  label: ManiSkill2
-  alt_labels: []
-  broader: null
-  definition: A simulation benchmark used to illustrate generalization across unseen
-    camera views.
-  arxiv: '2503.19757'
-  page: 4
-  quote: ManiSkill2 [22] is re-rendered to illustrate generalization across unseen
-    camera views.
-- kind: perturbations
-  label: match
-  alt_labels: []
-  broader: null
-  definition: A test scenario in SimplerEnv.
-  arxiv: '2503.19757'
-  page: 5
-  quote: Table 1. Success rate comparison with RT-1-X [8], Octo-Base [72] and OpenVLA-7B
-    [32] on SimplerEnv (both match and variant results of Google Robot [8]).
-- kind: perturbations
-  label: variant
-  alt_labels: []
-  broader: null
-  definition: A test scenario in SimplerEnv.
-  arxiv: '2503.19757'
-  page: 5
-  quote: Table 1. Success rate comparison with RT-1-X [8], Octo-Base [72] and OpenVLA-7B
-    [32] on SimplerEnv (both match and variant results of Google Robot [8]).
 - kind: embodiments
   label: Dita
   alt_labels: []
@@ -35,145 +7,19 @@
   page: 5
   quote: Dita (Ours)
 - kind: tasks
-  label: pick-up
+  label: match
   alt_labels: []
   broader: null
-  definition: the act of picking up an object, which OpenVLA performs well at compared
-    to Octo.
-  arxiv: '2503.19757'
-  page: 16
-  quote: We observe that OpenVLA [32] demonstrates superior pick-up performance compared
-    to Octo [72].
-- kind: tasks
-  label: rotational operations
-  alt_labels: []
-  broader: null
-  definition: tasks that require performing rotations, such as opening a box.
-  arxiv: '2503.19757'
-  page: 16
-  quote: However, for tasks requiring the learning of rotational operations, such
-    as opening a box, Octo achieves better performance.
-- kind: benchmarks
-  label: Google Robot Simulation
-  alt_labels: []
-  broader: null
-  definition: A robot evaluation benchmark.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 12. The impact of the number of denoising steps (# Steps) of DDIM on
-    Google Robot Simulation during inference, trained with 1000 DDPM denoising steps.
-- kind: tasks
-  label: No. Instructions in a Row
-  alt_labels: []
-  broader: null
-  definition: A task metric in the Calvin benchmark measuring the number of instructions
-    executed in a row.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 8. The ablation study on the learning rate scheduler in the Calvin
-    benchmark.
-- kind: perturbations
-  label: '# Steps (Denoising)'
-  alt_labels: []
-  broader: null
-  definition: A model setting for the number of denoising steps.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 12. The impact of the number of denoising steps (# Steps) of DDIM on
-    Google Robot Simulation during inference, trained with 1000 DDPM denoising steps.
-- kind: perturbations
-  label: '# Steps (Execution)'
-  alt_labels: []
-  broader: null
-  definition: A model setting for the number of execution steps.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 10. The effect of the number of execution steps (# Steps) on ManiSkill2.
-- kind: perturbations
-  label: Shuffle Buffer Size
-  alt_labels: []
-  broader: null
-  definition: A model setting regarding the shuffle buffer size.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 11. Ablation study of shuffle buffer size on SimplerEnv (both math
-    and variant results of Google Robot [8]).
-- kind: perturbations
-  label: w lr decay
-  alt_labels: []
-  broader: null
-  definition: A model setting for learning rate decay.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 8. The ablation study on the learning rate scheduler in the Calvin
-    benchmark.
-- kind: perturbations
-  label: w/o lr decay
-  alt_labels: []
-  broader: null
-  definition: A model setting without learning rate decay.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 8. The ablation study on the learning rate scheduler in the Calvin
-    benchmark.
-- kind: embodiments
-  label: ManiSkill2 robot
-  alt_labels: []
-  broader: null
-  definition: The robot embodiment used in the ManiSkill2 benchmark.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 10. The effect of the number of execution steps (# Steps) on ManiSkill2.
-- kind: embodiments
-  label: Google Robot Simulation robot
-  alt_labels: []
-  broader: null
-  definition: The robot embodiment used in the Google Robot Simulation.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 12. The impact of the number of denoising steps (# Steps) of DDIM on
-    Google Robot Simulation during inference, trained with 1000 DDPM denoising steps.
-- kind: embodiments
-  label: SIMPLER-Env robot
-  alt_labels: []
-  broader: null
-  definition: The robot embodiment used in the SIMPLER-Env benchmark.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 11. Ablation study of shuffle buffer size on SimplerEnv (both math
-    and variant results of Google Robot [8]).
-- kind: embodiments
-  label: Calvin robot
-  alt_labels: []
-  broader: null
-  definition: The robot embodiment used in the Calvin benchmark.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 8. The ablation study on the learning rate scheduler in the Calvin
-    benchmark.
-- kind: tasks
-  label: ABC→D
-  alt_labels: []
-  broader: null
-  definition: A generalization task in the Calvin benchmark.
-  arxiv: '2503.19757'
-  page: 17
-  quote: Table 9 shows that Dita achieves the better generalization on Calvin (ABC→D),
-    compared to other diffusion head strategies [3, 17, 85].
-- kind: tasks
-  label: coke can
-  alt_labels: []
-  broader: null
-  definition: A task involving a coke can in the SIMPLER-Env benchmark.
+  definition: A task involving a match in the SIMPLER-Env benchmark.
   arxiv: '2503.19757'
   page: 17
   quote: Table 11. Ablation study of shuffle buffer size on SimplerEnv (both math
     and variant results of Google Robot [8]).
 - kind: tasks
-  label: match variant
+  label: variant
   alt_labels: []
   broader: null
-  definition: A variant of the match task in the SIMPLER-Env benchmark.
+  definition: A variant task in the SIMPLER-Env benchmark.
   arxiv: '2503.19757'
   page: 17
   quote: Table 11. Ablation study of shuffle buffer size on SimplerEnv (both math
