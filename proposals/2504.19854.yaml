@@ -1,3 +1,21 @@
+- kind: embodiments
+  label: Qwen-2.5-VL-3B
+  alt_labels: []
+  broader: null
+  definition: multimodal model used as backbone for NORA
+  arxiv: '2504.19854'
+  page: 1
+  quote: NORA adopts the Qwen-2.5-VL-3B multimodal model as its backbone, leveraging
+    its superior visual-semantic understanding to enhance visual reasoning and action
+    grounding.
+- kind: perturbations
+  label: FAST+ tokenizer
+  alt_labels: []
+  broader: null
+  definition: tokenizer for efficient action sequence generation
+  arxiv: '2504.19854'
+  page: 1
+  quote: equipped with the FAST+ tokenizer for efficient action sequence generation.
 - kind: roles
   label: training
   alt_labels: []
@@ -17,14 +35,310 @@
   page: 3
   quote: Our work builds on the Qwen2.5-VL model (Bai et al., 2025), a state-of-the-art
     open-source VLM.
+- kind: benchmarks
+  label: nine real-world WidowX-250 robot manipulation tasks
+  alt_labels: []
+  broader: null
+  definition: A real-world evaluation suite consisting of nine manipulation tasks
+    using a WidowX-250 robot.
+  arxiv: '2504.19854'
+  page: 8
+  quote: 'Table 1: Experimental results (% success rate) of NORA and baselines on
+    nine real-world WidowX-250 robot manipulation tasks.'
+- kind: tasks
+  label: out-of-domain object grasping
+  alt_labels: []
+  broader: null
+  definition: Grasping objects that were not seen during training.
+  arxiv: '2504.19854'
+  page: 8
+  quote: 'The experimental results in Fig. 4 demonstrate the significant superiority
+    of NORA in policy generation over the baselines across three types of tasks: out-of-domain
+    object grasping, tasks requiring spatial reasoning, and multi-object grasping.'
+- kind: tasks
+  label: tasks requiring spatial reasoning
+  alt_labels: []
+  broader: null
+  definition: Robotic tasks that necessitate reasoning about the spatial arrangement
+    of objects.
+  arxiv: '2504.19854'
+  page: 8
+  quote: 'The experimental results in Fig. 4 demonstrate the significant superiority
+    of NORA in policy generation over the baselines across three types of tasks: out-of-domain
+    object grasping, tasks requiring spatial reasoning, and multi-object grasping.'
+- kind: tasks
+  label: multi-object grasping
+  alt_labels: []
+  broader: null
+  definition: Tasks that require the robot to grasp and manipulate multiple objects.
+  arxiv: '2504.19854'
+  page: 8
+  quote: 'The experimental results in Fig. 4 demonstrate the significant superiority
+    of NORA in policy generation over the baselines across three types of tasks: out-of-domain
+    object grasping, tasks requiring spatial reasoning, and multi-object grasping.'
+- kind: benchmarks
+  label: LIBERO Simulation Benchmark
+  alt_labels: []
+  broader: null
+  definition: A benchmark to evaluate the adaptability of NORA to new robot embodiments.
+  arxiv: '2504.19854'
+  page: 9
+  quote: To economically evaluate the adaptability of NORA to new robot embodiments,
+    we employ LIBERO Simulation Benchmark (Liu et al., 2023).
+- kind: tasks
+  label: long-horizon planning
+  alt_labels: []
+  broader: null
+  definition: Predicting the next five actions at each step.
+  arxiv: '2504.19854'
+  page: 9
+  quote: The fine-tuning objective of NORA-LO N G is long-horizon planning, predicting
+    the next five actions at each step, instead of only the next action for NORA-fine-tuned.
+- kind: tasks
+  label: put the carrot in the pot
+  alt_labels: []
+  broader: null
+  definition: A robotic task.
+  arxiv: '2504.19854'
+  page: 10
+  quote: 'we evaluated NORA-LONG by selecting one task from each of the three categories:
+    (put the carrot in the pot”), (put the red bottle and hamburger in the pot”),
+    and (“Put the pink toy at the right corner”).'
+- kind: tasks
+  label: put the red bottle and hamburger in the pot
+  alt_labels: []
+  broader: null
+  definition: A robotic task.
+  arxiv: '2504.19854'
+  page: 10
+  quote: 'we evaluated NORA-LONG by selecting one task from each of the three categories:
+    (put the carrot in the pot”), (put the red bottle and hamburger in the pot”),
+    and (“Put the pink toy at the right corner”).'
+- kind: tasks
+  label: Put the pink toy at the right corner
+  alt_labels: []
+  broader: null
+  definition: A robotic task.
+  arxiv: '2504.19854'
+  page: 10
+  quote: 'we evaluated NORA-LONG by selecting one task from each of the three categories:
+    (put the carrot in the pot”), (put the red bottle and hamburger in the pot”),
+    and (“Put the pink toy at the right corner”).'
+- kind: tasks
+  label: Move the banana close to the pan
+  alt_labels: []
+  broader: null
+  definition: A robotic task.
+  arxiv: '2504.19854'
+  page: 10
+  quote: We further evaluated performance on another spatial task (“Move the banana
+    close to the pan”) and found that NORA-LONG struggled to grasp the banana due
+    to poor affordance point estimation.
+- kind: tasks
+  label: affordance point estimation
+  alt_labels: []
+  broader: null
+  definition: Estimating where to grip an object.
+  arxiv: '2504.19854'
+  page: 10
+  quote: We further evaluated performance on another spatial task (“Move the banana
+    close to the pan”) and found that NORA-LONG struggled to grasp the banana due
+    to poor affordance point estimation.
+- kind: tasks
+  label: multi-object pick-and-place tasks
+  alt_labels: []
+  broader: null
+  definition: Robotic tasks involving picking and placing multiple objects.
+  arxiv: '2504.19854'
+  page: 10
+  quote: We observe NORA-LONG achieve a 70% success rate (“Put the pink toy at the
+    right corner”), demonstrating similar performance to NORA.
+- kind: perturbations
+  label: action chunking strategy
+  alt_labels: []
+  broader: null
+  definition: Strategy used for long-horizon tasks.
+  arxiv: '2504.19854'
+  page: 9
+  quote: Notably, when both NORA variants are fine-tuned with action chunking, there
+    is a significant increase in the LIBERO-Long success rate, emphasizing the importance
+    of action chunking for long-horizon tasks.
+- kind: perturbations
+  label: action chunk size of 5
+  alt_labels: []
+  broader: null
+  definition: The number of actions predicted in a chunk.
+  arxiv: '2504.19854'
+  page: 10
+  quote: We finetuned NORA and NORA-LONG model on the LIBERO simulation benchmark
+    with both action chunk size of 5, obtaining NORA-fine-tuned-AC and NORA-Long-fine-tuned.
+- kind: perturbations
+  label: distractions
+  alt_labels: []
+  broader: null
+  definition: Additional objects introduced into the environment.
+  arxiv: '2504.19854'
+  page: 10
+  quote: We then introduced additional objects into the environment to serve as distractions.
+- kind: perturbations
+  label: presence of distractions
+  alt_labels: []
+  broader: null
+  definition: The condition where distractions are present in the environment.
+  arxiv: '2504.19854'
+  page: 10
+  quote: As illustrated in Fig. 6, both policies experienced significant performance
+    drop in the presence of these distractions, highlighting their fragility.
+- kind: perturbations
+  label: executing all 5 predicted actions sequentially without replanning
+  alt_labels: []
+  broader: null
+  definition: A method of executing actions from a chunk.
+  arxiv: '2504.19854'
+  page: 10
+  quote: We first experimented by executing all 5 predicted actions sequentially without
+    replanning.
+- kind: perturbations
+  label: executing only the first action from each predicted action chunk
+  alt_labels: []
+  broader: null
+  definition: A method of executing actions from a chunk.
+  arxiv: '2504.19854'
+  page: 10
+  quote: Next, we evaluated NORA-LONG by executing only the first action from each
+    predicted action chunk.
+- kind: roles
+  label: pretraining with action chunking
+  alt_labels: []
+  broader: null
+  definition: Pretraining a model using action chunking.
+  arxiv: '2504.19854'
+  page: 10
+  quote: NORA-Long-fine-tuned significantly outperforms all baselines, highlighting
+    the effectiveness of pretraining with action chunking and transferring the long
+    horizon planning ability to the downstream task.
+- kind: roles
+  label: transferring long horizon planning ability
+  alt_labels: []
+  broader: null
+  definition: Applying long-horizon planning ability to downstream tasks.
+  arxiv: '2504.19854'
+  page: 10
+  quote: NORA-Long-fine-tuned significantly outperforms all baselines, highlighting
+    the effectiveness of pretraining with action chunking and transferring the long
+    horizon planning ability to the downstream task.
+- kind: perturbations
+  label: gripping objects from the side
+  alt_labels: []
+  broader: null
+  definition: A specific way of grasping objects.
+  arxiv: '2504.19854'
+  page: 10
+  quote: Notably, NORA-LONG estimates affordance points differently, consistently
+    attempting to grip objects from the side — specifically around the 2 o’clock direction
+    - whereas NORA tends to grip objects directly from above.
+- kind: perturbations
+  label: gripping objects directly from above
+  alt_labels: []
+  broader: null
+  definition: A specific way of grasping objects.
+  arxiv: '2504.19854'
+  page: 10
+  quote: Notably, NORA-LONG estimates affordance points differently, consistently
+    attempting to grip objects from the side — specifically around the 2 o’clock direction
+    - whereas NORA tends to grip objects directly from above.
+- kind: tasks
+  label: grip objects from the 2 o’clock direction
+  alt_labels: []
+  broader: null
+  definition: A specific side-grasping angle.
+  arxiv: '2504.19854'
+  page: 10
+  quote: Notably, NORA-LONG estimates affordance points differently, consistently
+    attempting to grip objects from the side — specifically around the 2 o’clock direction
+    - whereas NORA tends to grip objects directly from above.
+- kind: perturbations
+  label: robot crashing into environment (SpatialVLA)
+  alt_labels: []
+  broader: null
+  definition: A failure event where SpatialVLA hits a physical obstacle.
+  arxiv: '2504.19854'
+  page: 10
+  quote: Similarly, SpatialVLA also exhibits similar behavior of crashing into the
+    environment when executing all actions predicted (4 actions) at the same time.
+- kind: tasks
+  label: grip objects from the side (NORA-LONG)
+  alt_labels: []
+  broader: null
+  definition: Grasping behavior specific to NORA-LONG.
+  arxiv: '2504.19854'
+  page: 10
+  quote: Notably, NORA-LONG estimates affordance points differently, consistently
+    attempting to grip objects from the side — specifically around the 2 o’clock direction
+    - whereas NORA tends to grip objects directly from above.
+- kind: tasks
+  label: grip objects from above (NORA)
+  alt_labels: []
+  broader: null
+  definition: Grasping behavior specific to NORA.
+  arxiv: '2504.19854'
+  page: 10
+  quote: Notably, NORA-LONG estimates affordance points differently, consistently
+    attempting to grip objects from the side — specifically around the 2 o’clock direction
+    - whereas NORA tends to grip objects directly from above.
+- kind: tasks
+  label: NORA-LONG
+  alt_labels: []
+  broader: null
+  definition: A variant of NORA focused on long-horizon planning.
+  arxiv: '2504.19854'
+  page: 9
+  quote: The fine-tuning objective of NORA-LO N G is long-horizon planning, predicting
+    the next five actions at each step, instead of only the next action for NORA-fine-tuned.
+- kind: tasks
+  label: NORA-fine-tuned
+  alt_labels: []
+  broader: null
+  definition: NORA fine-tuned on the LIBERO training dataset.
+  arxiv: '2504.19854'
+  page: 9
+  quote: NORA-fine-tuned are obtained by fine-tuning the pretrained NORA on the LIBERO
+    training dataset.
+- kind: tasks
+  label: NORA-fine-tuned-AC
+  alt_labels: []
+  broader: null
+  definition: NORA fine-tuned with action chunk size of 5 on the LIBERO simulation
+    benchmark.
+  arxiv: '2504.19854'
+  page: 10
+  quote: We finetuned NORA and NORA-LONG model on the LIBERO simulation benchmark
+    with both action chunk size of 5, obtaining NORA-fine-tuned-AC and NORA-Long-fine-tuned.
+- kind: tasks
+  label: NORA-Long-fine-tuned
+  alt_labels: []
+  broader: null
+  definition: NORA-LONG fine-tuned with action chunk size of 5 on the LIBERO simulation
+    benchmark.
+  arxiv: '2504.19854'
+  page: 10
+  quote: We finetuned NORA and NORA-LONG model on the LIBERO simulation benchmark
+    with both action chunk size of 5, obtaining NORA-fine-tuned-AC and NORA-Long-fine-tuned.
 - kind: tasks
   label: NORA
   alt_labels: []
   broader: null
-  definition: a 3B-parameter Visual-Language-Action (VLA) model designed to optimize
-    robotic task execution by reducing computational overhead and improving efficiency
+  definition: The core model of the paper.
   arxiv: '2504.19854'
-  page: 13
-  quote: We introduce NORA, a 3B-parameter Visual-Language-Action (VLA) model designed
-    to optimize robotic task execution by reducing computational overhead and improving
-    efficiency.
+  page: 9
+  quote: NORA-fine-tuned are obtained by fine-tuning the pretrained NORA on the LIBERO
+    training dataset.
+- kind: tasks
+  label: pretrained NORA
+  alt_labels: []
+  broader: null
+  definition: The NORA model before fine-tuning.
+  arxiv: '2504.19854'
+  page: 9
+  quote: NORA-fine-tuned are obtained by fine-tuning the pretrained NORA on the LIBERO
+    training dataset.
