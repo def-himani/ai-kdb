@@ -1,29 +1,10 @@
-$ uv run kdb ask Which models were pretrained on Open X-Embodiment, and which papers say so? --show
-[1] The RT-X model was pretrained on Open X-Embodiment, as stated in paper 2310.08864.
-      2310.08864 p.2: "Specifically, we train the RT-1 [8] and RT-2 [9] models on 9 different robotic manipulators."
-[2] The Octo model was pretrained on 800k episodes from the Open X-Embodiment dataset, as described in paper 2405.12213.
-      2405.12213 p.1: "Octo is a transformer-based policy pretrained on 800k diverse robot episodes from the Open X-Embodiment dataset [67]."
-[3] OpenVLA was trained on 970k robot episodes from the Open X-Embodiment dataset, according to paper 2406.09246.
-      2406.09246 p.1: "We present OpenVLA, a 7B-parameter open-source vision-language-action model (VLA), trained on 970k robot episodes from the Open X-Embodiment dataset [1]."
-[4] CogAct was pretrained on 25 VLA datasets from Open X-Embodiment, as cited in paper 2411.19650.
-      2411.19650 p.13: "We pretrain our model on 25 VLA datasets from Open X-Embodiment [48]."
-[5] RoboVLMs used Open X-Embodiment as a cross-embodiment dataset, according to paper 2412.14058.
-      2412.14058 p.11: "We use Open X-Embodiment (OXE) [33] as the cross-embodiment dataset, which comprises a diverse range of robot manipulation data collected worldwide and is the most widely used one in recent works [4, 7, 20, 38]."
-[6] SpatialVLA was pretrained on the Open-X-Embodiment dataset, as stated in paper 2504.19854.
-      2504.19854 p.7: "It is pretrained on the Open-X-Embodiment dataset (Collaboration et al., 2023), which comprises 970k real-world robot demonstrations."
-[7] CoT-VLA used a part of the Open X-Embodiment dataset for robot demonstration pre-training, as described in paper 2503.22020.
-      2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
-[8] The $\pi 0.5$ model was trained with robot data, including Open X-Embodiment, in its first training stage, as mentioned in paper 2504.16054.
-      2504.16054 p.6: "In the first training stage, π 0.5 is trained with a broad range of robot and non-robot data, which we summarize below and illustrate in Figure 4."
-[9] NORA was trained on the Open X-Embodiment dataset, as stated in paper 2504.19854.
-      2504.19854 p.2: "To address these challenges, we introduce the Neural Orchestrator for Robotic Autonomy, NORA, a 3B-parameter VLA model trained on the Open X-Embodiment dataset (Collaboration et al., 2023)."
-  [1] 2310.08864 p.2 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-1-2310.08864-p2.png
-  [2] 2405.12213 p.1 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-2-2405.12213-p1.png
-  [3] 2406.09246 p.1 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-3-2406.09246-p1.png
-  [4] 2411.19650 p.13 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-4-2411.19650-p13.png
-  [5] 2412.14058 p.11 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-5-2412.14058-p11.png
-  [6] 2504.19854 p.7 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-6-2504.19854-p7.png
-  [7] 2503.22020 p.13 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-7-2503.22020-p13.png
-  [8] 2504.16054 p.6 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-8-2504.16054-p6.png
-  [9] 2504.19854 p.2 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-9-2504.19854-p2.png
+$ uv run kdb ask What success rate did fine-tuned OpenVLA report on LIBERO-Long? --show
+  (Exceeded maximum output retries (5); answering from the rows found so far)
+  sent back: no claim cites a real row and evidence entry: the row claim does not exist; the row claim does not exist. Cite the iri and evidence indexes exactly as the tools showed them, or set answerable to false.
+  sent back: no claim cites a real row and evidence entry: the row claim does not exist. Cite the iri and evidence indexes exactly as the tools showed them, or set answerable to false.
+  sent back: no claim cites a real row and evidence entry: the row claim does not exist. Cite the iri and evidence indexes exactly as the tools showed them, or set answerable to false.
+[1] Fine-tuned OpenVLA reported a success rate of 53.7 ± 1.3% on LIBERO-Long according to one source (paper 2406.09246 and 2503.22020).
+      2406.09246 p.37: table value 53.7 ± 1.3%
+Note: Different papers report varying success rates for fine-tuned OpenVLA on LIBERO-Long; another source reports 45.7% ± 0.6% (iri: https://data.aegean.ai/vla/def-himani/results/2412.10345/table-5/openvla-finetuned/libero-long).
+  [1] 2406.09246 p.37 -> /Users/himanikamuthukumar/Himanika/ai-kdb/show/cite-1-2406.09246-p37.png
 [exit 0]
