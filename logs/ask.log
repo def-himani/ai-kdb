@@ -1,10 +1,21 @@
-$ uv run kdb ask Which LIBERO suites was Octo fine-tuned on?
-[1] Octo was fine-tuned on the LIBERO-Spatial suite (https://data.aegean.ai/vla/def-himani/trained-on/octo/libero-spatial, 0).
-      2406.09246 p.37: "The methods that we compare include Diffusion Policy8 [3] trained from scratch, Octo [5] fine-tuned on the target dataset, and OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3."
-[2] Octo was fine-tuned on the LIBERO-Object suite (https://data.aegean.ai/vla/def-himani/trained-on/octo/libero-object, 0).
-      2406.09246 p.37: "The methods that we compare include Diffusion Policy8 [3] trained from scratch, Octo [5] fine-tuned on the target dataset, and OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3."
-[3] Octo was fine-tuned on the LIBERO-Goal suite (https://data.aegean.ai/vla/def-himani/trained-on/octo/libero-goal, 0).
-      2406.09246 p.37: "The methods that we compare include Diffusion Policy8 [3] trained from scratch, Octo [5] fine-tuned on the target dataset, and OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3."
-[4] Octo was fine-tuned on the LIBERO-Long suite (https://data.aegean.ai/vla/def-himani/trained-on/octo/libero-long, 0).
-      2406.09246 p.37: "The methods that we compare include Diffusion Policy8 [3] trained from scratch, Octo [5] fine-tuned on the target dataset, and OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3."
+$ uv run kdb ask Which models were pretrained on Open X-Embodiment, and which papers say so? --save
+[1] RT-X was pretrained on the Open X-Embodiment dataset, as stated in paper 2310.08864.
+      2310.08864 p.2: "Specifically, we train the RT-1 [8] and RT-2 [9] models on 9 different robotic manipulators."
+[2] Octo was pretrained on 800k episodes from the Open X-Embodiment dataset, according to paper 2405.12213.
+      2405.12213 p.1: "Octo is a transformer-based policy pretrained on 800k diverse robot episodes from the Open X-Embodiment dataset [67]."
+[3] OpenVLA was trained on 970k episodes from the Open X-Embodiment dataset, as reported in paper 2406.09246.
+      2406.09246 p.1: "We present OpenVLA, a 7B-parameter open-source vision-language-action model (VLA), trained on 970k robot episodes from the Open X-Embodiment dataset [1]."
+[4] CogAct was pretrained on 25 VLA datasets from Open X-Embodiment, as stated in paper 2411.19650.
+      2411.19650 p.13: "We pretrain our model on 25 VLA datasets from Open X-Embodiment [48]."
+[5] RoboVLMs were pretrained on the Open X-Embodiment dataset, according to paper 2412.14058.
+      2412.14058 p.11: "We use Open X-Embodiment (OXE) [33] as the cross-embodiment dataset, which comprises a diverse range of robot manipulation data collected worldwide and is the most widely used one in recent works [4, 7, 20, 38]."
+[6] SpatialVLA was pretrained on the Open X-Embodiment dataset, as stated in paper 2504.19854.
+      2504.19854 p.7: "It is pretrained on the Open-X-Embodiment dataset (Collaboration et al., 2023), which comprises 970k real-world robot demonstrations."
+[7] CoT-VLA was pretrained using a part of the Open X-Embodiment dataset, as reported in paper 2503.22020.
+      2503.22020 p.13: "We select part of the Open X-Embodiment dataset [48] as our robot demonstration pre-training data, and Something2Something [20], and EPIC-KITCHEN-100 [27] as our action-less video data."
+[8] pi0.5 was trained using a broad range of robot and non-robot data in its first stage, as described in paper 2504.16054.
+      2504.16054 p.6: "In the first training stage, π 0.5 is trained with a broad range of robot and non-robot data, which we summarize below and illustrate in Figure 4."
+[9] NORA was trained on the Open X-Embodiment dataset, as stated in paper 2504.19854.
+      2504.19854 p.2: "To address these challenges, we introduce the Neural Orchestrator for Robotic Autonomy, NORA, a 3B-parameter VLA model trained on the Open X-Embodiment dataset (Collaboration et al., 2023)."
+saved as https://data.aegean.ai/vla/def-himani/analyses/faea434031ea
 [exit 0]
