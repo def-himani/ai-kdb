@@ -16,7 +16,7 @@ import re
 
 from kdb_tools.actions import Context
 from kdb_tools.tools import KdbTools, ToolInputError
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic_ai import Agent, ModelRetry, PromptedOutput, RunContext
 
 from .terms import Terms, norm
@@ -35,7 +35,7 @@ How to work (be brief: a few tool calls are enough for most questions):
 - If two or three searches find nothing relevant, set answerable to false. Do not keep searching.
 - Compare results only when their conditions (benchmark, suite, task, robot, perturbation, metric) match.
   Say which paper each number comes from. If a contested row exists, report both numbers.
-- Every sentence of your answer is a claim naming ONE row iri and the indexes of that row's evidence entries
+- Every sentence of your answer is a claim naming ONE row by its full iri (row_iri) and the indexes of that row's evidence entries
   that support it. Do not state anything that no row supports.
 - If the rows do not contain the answer, set answerable to false and say what is missing in note. Do not
   answer from your own knowledge. A partial answer is fine when the rows support part of it.
@@ -43,8 +43,11 @@ How to work (be brief: a few tool calls are enough for most questions):
 
 
 class Claim(BaseModel):
+    # The model sees "row_iri": named "object", it was filled with words such as "claim" instead of an iri.
+    model_config = ConfigDict(populate_by_name=True)
     text: str = Field(description="one sentence of the answer, in your own words")
-    object: str = Field(description="the iri of the row the evidence is on")
+    object: str = Field(alias="row_iri", description="the iri of the row the evidence is on, exactly as a tool showed "
+                        "it (it starts with https://)")
     evidence: list[int] = Field(min_length=1, description="indexes into that row's evidence list, counted from 0")
 
 
