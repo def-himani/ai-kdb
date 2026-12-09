@@ -7,24 +7,6 @@
   page: 1
   quote: We finally fine-tuned RDT on a self-created multi-task bimanual dataset with
     over 6K+ episodes to refine its manipulation capabilities.
-- kind: roles
-  label: models
-  alt_labels: []
-  broader: null
-  definition: Robotics Diffusion Transformer (RDT) is a model presented in this paper.
-  arxiv: '2410.07864'
-  page: 5
-  quote: We now present Robotics Diffusion Transformer (RDT), as illustrated in Fig.
-    3.
-- kind: collection
-  label: datasets
-  alt_labels: []
-  broader: null
-  definition: A comprehensive multi-task bimanual dataset collected for fine-tuning.
-  arxiv: '2410.07864'
-  page: 5
-  quote: We also collect a comprehensive multi-task bimanual dataset for fine-tuning
-    to improve the bimanual manipulation capabilities of RDT.
 - kind: collection
   label: Songling dataset
   alt_labels: []
