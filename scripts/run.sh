@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs one step, saves its output to logs/<step>.log, commits the kDB and the log, and pushes,
-# so Claude can read the result from GitHub instead of you pasting it.
-# Usage: bash scripts/run.sh setup | ingest <arxiv-id> | check | test
+# so every run is recorded in the repository.
+# Usage: see the step list below, or docs/runbook.md.
 set -uo pipefail
 step="${1:?usage: bash scripts/run.sh setup|ingest <arxiv-id>|all|terms|peek|reset|ask "<q>" [--show|--save]|history|final|diff <a> <b>|export <folder>|check|test}"
 mkdir -p logs
@@ -34,7 +34,7 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
               id="$(basename "$pdf" .pdf)"
               [ "$id" = "2510.13626" ] && continue
               run uv run kdb ingest "$pdf"
-              for p in kdb kdb.toml proposals; do [ -e "$p" ] && git add -A "$p"; done
+              for p in kdb kdb.toml proposals; do git add -A -- "$p" 2>/dev/null; done
               git commit -qm "Ingest $id" || true
             done
             run uv run okf-validate kdb
@@ -56,5 +56,5 @@ run() { echo "\$ $*"; "$@" 2>&1; echo "[exit $?]"; }
     *) echo "unknown step $step"; exit 2 ;;
   esac
 } 2>&1 | tee "$log"
-for p in kdb kdb.toml logs proposals ontology-specs history.sqlite; do [ -e "$p" ] && git add -A "$p"; done
+for p in kdb kdb.toml logs proposals ontology-specs history.sqlite; do git add -A -- "$p" 2>/dev/null; done  # also stages deletions
 git commit -qm "Run $step${2:+ $2}"; git pull -q --no-rebase --no-edit && git push -q && echo "pushed $log"

@@ -3,7 +3,7 @@
 This document describes how our system meets the project requirements (Physical AI kDB, aegean.ai,
 course repository [pantelis/physical-ai-kdb](https://github.com/pantelis/physical-ai-kdb)). It
 covers the components, the data flow, the ingestion and chunking pipeline, storage, the ask
-pipeline, and where Claude Code fits.
+pipeline, and the development rules.
 
 ## 1. What we are building, in one paragraph
 
@@ -21,7 +21,7 @@ ingested last as an incremental update.
 
 | Constraint | Consequence for the design |
 |---|---|
-| The agent must be our own Pydantic AI program | No LangChain agents, OpenWiki, NotebookLM, ChatGPT/Claude apps doing the work. Claude Code may help **write our code**, never write rows or answer questions (section 9). |
+| The agent must be our own Pydantic AI program | No other agent, app or hosted agent service does the work. Only our agent writes rows and answers questions (section 9). |
 | Model: local OpenAI-compatible server, or OpenRouter (`:free`, or paid with a credit limit) | All model settings live in `kdb.toml` (`base_url`, `model`, `context`, `api_key_env`). Graders swap this file to point at their server, so nothing model-specific may be hard-coded. |
 | Servers silently truncate prompts longer than the context | Every prompt goes through `kdb_tools.guard.check` before sending, and we compare `usage.prompt_tokens` with our estimate after. Tool results are capped. |
 | Every page change must be a logged action | We never edit files in `kdb/` by hand (not even `index.md`/`log.md`). Only actions (`SeedOntology`, `RegisterMedia`, `UpsertObjects`, ...) write. |
@@ -71,22 +71,29 @@ Ours to write: the PDF reader/chunker improvements, the ingest instructions and 
 
 ```text
 ai-kdb/
-  README.md              setup + links (Drive export folders, demo video)
-  CLAUDE.md              rules for Claude Code when it helps develop this repo
+  README.md              what the project is, how to run it, submission links
   pyproject.toml uv.lock from the starter (pins kdb-tools v0.5.1, physical-ai-kdb v0.3.1)
   kdb.toml               model server + [lake]; committed, no secrets
+  kdb.toml.example       the starter's example configuration
   kdbagent/              our program (starter + our code)
     cli.py               kdb lake init | ingest | ask | export | history
-    ingest.py            ingest agent, chunk loop, write_rows
-    reader.py            (new) column-aware page text + table cells with bboxes
-    resolve.py           (new) entity resolution, aliases, IRIs, ontology term lookup
-    rows.py              (new) facts -> rows, evidence, highlights, contested
-    ask.py               ask agent + search tools
-    history.py           (new) SQLite history, --save as an analyses row
-    show.py              (new) crop + render highlighted region to PNG
+    reader.py            column-aware page text, bibliography pages skipped
+    ingest.py            ingest agent, output types, validators, chunk loop, cache
+    rows.py              facts -> rows: entity resolution, evidence, highlights, contested
+    terms.py             ontology term lookup (labels, alt labels, narrower terms)
+    ask.py               ask agent + read-only search tools, citations
+    history.py           SQLite history, --show crops, --save analyses rows
+    lake.py              lake helpers from the starter
   tests/                 offline tests (scripted model)
-  scripts/get_papers.sh  downloads the pinned arXiv versions
-  docs/                  this file, findings report (Submission 2)
+  scripts/
+    get_papers.sh        downloads the pinned arXiv versions
+    run.sh               runs one step, logs it to logs/, commits and pushes
+    make_spec.py         turns term proposals into ontology specs
+    peek.py              row counts and a sample of the lake
+  proposals/             new terms the agent proposed, per paper
+  ontology-specs/        our ontology extensions, written by make_spec.py
+  logs/                  output of each run.sh step
+  docs/                  this file, runbook, findings report (Submission 2)
   kdb/                   the OKF bundle (written only by actions)
     papers/ annotated/ ontology/ index.md log.md
   lake/                  DuckLake catalog + data (gitignored; submitted via `kdb export`)
@@ -163,20 +170,15 @@ We use the **local lake** (no Docker). Decide before the first `lake init`.
 7. `kdb ingest kdb/papers/2510.13626.pdf` once, `okf-diff`, findings report (max 2 pages).
 8. **Submission 2:** commit + new export + report. Record the demo video, link it in README.
 
-## 9. How Claude Code fits
+## 9. Development rules
 
-Claude Code is a **development tool**, the same as an IDE: it helps write and debug the Python
-code of `kdbagent/`, write tests, read check output and explain errors. It is not part of the
-running system:
-
-- It must not write rows, pages, highlights or answers, and must not edit anything in `kdb/` or
-  `lake/` (that is the Pydantic AI agent's job, and hand edits fail `action.unlogged`).
-- It must not read papers for the kDB or send paper text to Anthropic's API; only our agent,
-  through the configured model server, reads papers.
-- Long jobs (uv sync, ingest, full checks) are run by us in our own terminal; Claude Code reads the
-  pasted output and fixes the code.
-
-`CLAUDE.md` in the repo root states these rules so every Claude Code session follows them.
+- Only our Pydantic AI agent writes rows, pages, highlights and answers. Nothing in `kdb/` or
+  `lake/` is edited by hand (hand edits fail `action.unlogged`).
+- Paper text goes only to the model server configured in `kdb.toml`.
+- No API key in any file: `kdb.toml` names the environment variable (`api_key_env`).
+- `kdb/papers/*.pdf` are never modified.
+- No row cites 2510.13626 (LIBERO-Plus) before Submission 2.
+- Tests run offline with a scripted model: `uv run pytest`.
 
 ## 10. Known traps (from the reference agent) and our fix
 

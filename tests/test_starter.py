@@ -19,9 +19,8 @@ from kdb_tools import ground as G
 from kdb_tools import media as M
 from kdb_tools import validate as V
 from kdb_tools.actions.objects import RegisterMedia, UpsertObjects
-from kdb_tools.annotate import highlight
 from kdb_tools.export import restore
-from kdb_tools.lake import COMPOSE, Lake, load_config, store_for
+from kdb_tools.lake import COMPOSE, Lake, load_config
 from kdb_tools.report import Report
 from kdb_tools.seed import seed_action
 from kdb_tools.tools import KdbTools

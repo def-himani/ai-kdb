@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import hashlib
 import re
-from pathlib import Path
 
 import pdfplumber
 from kdb_tools.actions import Context, Failed

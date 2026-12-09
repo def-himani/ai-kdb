@@ -8,3 +8,5 @@ lake/
 # Images written by `ask --show`
 show/
 .cache/
+.DS_Store
+*.part
