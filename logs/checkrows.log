@@ -1,26 +1,12 @@
 $ uv run python scripts/check_rows.py
-188 results: OK 129, SUSPECT 59
+163 results: OK 129, SUSPECT 34
 
 SUSPECT: the model's name is not on the value's line (paper p.page | row | model | value | the line)
   2303.04137 p.9 | 2303.04137/table-6/succ/diffusion-policy | Diffusion Policy | 0.95 | Succ% 1.00 0.00 0.00 0.20 0.10 0.65 0.15 0.80 0.95 rate but predicts jittery actions and is more likely to get stuck
-  2406.09246 p.7 | 2406.09246/figure-3/put-yellow-corn-on-pink-plate/average-success-rates-stderr | OpenVLA | 87.0 | 87.0 85.0 90.0
-  2406.09246 p.8 | 2406.09246/figure-4/move-coke-can/average-success-rates-stderr | OpenVLA | 85.0 | 2-X on Google robot evaluations and signifi- 85.0 88.0
-  2406.09246 p.37 | 2406.09246/table-12/diffusion-policy-from-scratch/libero-object-sr | Diffusion Policy | 88.4 ± 0.8% | OpenVLA fine-tuned (ours) 84.7 ± 0.9% 1 88.4 ± 0.8% 2 79.2 ± 1.0% 2 53.7 ± 1.3% 1 76.5 ± 0.6% 1.5
-  2406.09246 p.37 | 2406.09246/table-12/openvla-fine-tuned-ours/libero-object-sr | OpenVLA | 92.5 ± 0.7% | Diffusion Policy from scratch 78.3 ± 1.1% 3 92.5 ± 0.7% 1 68.3 ± 1.2% 3 50.5 ± 1.3% 3 72.4 ± 0.7% 2.5
   2412.10345 p.18 | 2412.10345/table-2/linewidth-1/simplerenv-average-success-rate | TraceVLA | 47.2% | linewidth=1 47.2%
   2412.10345 p.18 | 2412.10345/table-2/linewidth-3/simplerenv-average-success-rate | TraceVLA | 47.8% | linewidth=3 47.8%
   2412.10345 p.18 | 2412.10345/table-3/0.8/simplerenv-average-success-rate | TraceVLA | 47.3% | α = 0.8 47.3%
   2412.10345 p.18 | 2412.10345/table-4/pobgg/simplerenv-average-success-rate | TraceVLA | 47.3% | POBGG 47.3%
-  2412.14058 p.20 | 2412.14058/extended-table-2/hulc/2 | HULC | 0.617 | RT-1 ✗ 0.844 0.617 0.438 0.323 0.227 2.45
-  2412.14058 p.20 | 2412.14058/extended-table-2/hulc/3 | HULC | 0.438 | RT-1 ✗ 0.844 0.617 0.438 0.323 0.227 2.45
-  2412.14058 p.20 | 2412.14058/extended-table-2/hulc/4 | HULC | 0.323 | RT-1 ✗ 0.844 0.617 0.438 0.323 0.227 2.45
-  2412.14058 p.20 | 2412.14058/extended-table-2/hulc/5 | HULC | 0.227 | RT-1 ✗ 0.844 0.617 0.438 0.323 0.227 2.45
-  2412.14058 p.20 | 2412.14058/extended-table-2/hulc/avg.-len | HULC | 2.45 | RT-1 ✗ 0.844 0.617 0.438 0.323 0.227 2.45
-  2412.14058 p.20 | 2412.14058/extended-table-2/rt-1/2 | RT-1 | 0.566 | Voltron (Fine-tuned) ✗ 0.837 0.566 0.352 0.208 0.115 2.08
-  2412.14058 p.20 | 2412.14058/extended-table-2/rt-1/3 | RT-1 | 0.352 | Voltron (Fine-tuned) ✗ 0.837 0.566 0.352 0.208 0.115 2.08
-  2412.14058 p.20 | 2412.14058/extended-table-2/rt-1/4 | RT-1 | 0.208 | Voltron (Fine-tuned) ✗ 0.837 0.566 0.352 0.208 0.115 2.08
-  2412.14058 p.20 | 2412.14058/extended-table-2/rt-1/5 | RT-1 | 0.115 | Voltron (Fine-tuned) ✗ 0.837 0.566 0.352 0.208 0.115 2.08
-  2412.14058 p.20 | 2412.14058/extended-table-2/rt-1/avg.-len | RT-1 | 2.08 | Voltron (Fine-tuned) ✗ 0.837 0.566 0.352 0.208 0.115 2.08
   2412.14058 p.30 | 2412.14058/supplementary-table-3/rotate-blue-block-right/flamingo-3b | Flamingo-3B | 0.222 | rotate blue block right 0.222 0.300 0.322 0.493 0.234 0.816 0.057 0.689
   2412.14058 p.30 | 2412.14058/supplementary-table-3/rotate-blue-block-right/flamingo-4b | Flamingo-4B | 0.300 | rotate blue block right 0.222 0.300 0.322 0.493 0.234 0.816 0.057 0.689
   2412.14058 p.30 | 2412.14058/supplementary-table-3/rotate-blue-block-right/flamingo-9b | Flamingo-9B | 0.322 | rotate blue block right 0.222 0.300 0.322 0.493 0.234 0.816 0.057 0.689
@@ -33,6 +19,7 @@ SUSPECT: the model's name is not on the value's line (paper p.page | row | model
   2501.15830 p.9 | 2501.15830/table-v/5-.-spatial-embedding-adaption/libero-long | SpatialVLA | 55.5 ± 1.0% | [5]. + Spatial embedding adaption 88.2 ± 0.5% 89.9 ± 0.7% 78.6 ± 0.6% 55.5 ± 1.0%
   2501.15830 p.9 | 2501.15830/table-v/5-.-spatial-embedding-adaption/libero-object | SpatialVLA | 89.9 ± 0.7% | [5]. + Spatial embedding adaption 88.2 ± 0.5% 89.9 ± 0.7% 78.6 ± 0.6% 55.5 ± 1.0%
   2501.15830 p.9 | 2501.15830/table-v/5-.-spatial-embedding-adaption/libero-spatial | SpatialVLA | 88.2 ± 0.5% | [5]. + Spatial embedding adaption 88.2 ± 0.5% 89.9 ± 0.7% 78.6 ± 0.6% 55.5 ± 1.0%
+  2504.19854 p.8 | 2504.19854/table-1/put-the-red-bottle-and-the-hamburger-in-the-pan/rt-1 | RT-1 | 0 | Multiple objects Put the red bottle and the hamburger in the pan 0 20 0 40
   2505.19789 p.21 | 2505.19789/table-1/disturb-recep/suc | RL | 0.812 | Disturb Recep. 0.880 (.032) 0.948 (.007) 0.844 (.044) 0.896 (.027) 0.672 (.056) 0.812 (.034)
   2505.19789 p.21 | 2505.19789/table-1/ind/suc | RL | 0.938 | IND 0.922 (.013) 0.974 (.007) 0.906 (.026) 0.948 (.007) 0.781 (.013) 0.938 (.013)
   2505.19789 p.21 | 2505.19789/table-1/instruct/suc | RL | 0.891 | Instruct 0.885 (.045) 0.969 (.013) 0.859 (.044) 0.948 (.027) 0.672 (.034) 0.891 (.034)
@@ -49,16 +36,4 @@ SUSPECT: the model's name is not on the value's line (paper p.page | row | model
   2505.19789 p.21 | 2505.19789/table-1/table/suc | RL | 0.844 | Table 0.880 (.032) 0.979 (.007) 0.828 (.022) 0.927 (.019) 0.719 (.051) 0.844 (.034)
   2505.19789 p.21 | 2505.19789/table-1/texture-s/suc | RL | 0.630 | Texture-s 0.839 (.019) 0.802 (.039) 0.750 (.034) 0.703 (.066) 0.557 (.041) 0.630 (.039)
   2505.19789 p.21 | 2505.19789/table-1/texture-w/suc | RL | 0.833 | Texture-w 0.896 (.019) 0.948 (.019) 0.870 (.039) 0.906 (.046) 0.719 (.078) 0.833 (.048)
-  2510.13626 p.31 | 2510.13626/table-10/spatial/background | OpenVLA | 50.4 | Spatial 0.0 3.7 27.7 12.3 50.4 12.0 40.7 19.4
-  2510.13626 p.31 | 2510.13626/table-10/spatial/camera | OpenVLA | 0.0 | Spatial 0.0 3.7 27.7 12.3 50.4 12.0 40.7 19.4
-  2510.13626 p.31 | 2510.13626/table-10/spatial/language | OpenVLA | 27.7 | Spatial 0.0 3.7 27.7 12.3 50.4 12.0 40.7 19.4
-  2510.13626 p.31 | 2510.13626/table-10/spatial/layout | OpenVLA | 40.7 | Spatial 0.0 3.7 27.7 12.3 50.4 12.0 40.7 19.4
-  2510.13626 p.31 | 2510.13626/table-10/spatial/light | OpenVLA | 12.3 | Spatial 0.0 3.7 27.7 12.3 50.4 12.0 40.7 19.4
-  2510.13626 p.31 | 2510.13626/table-10/spatial/noise | OpenVLA | 12.0 | Spatial 0.0 3.7 27.7 12.3 50.4 12.0 40.7 19.4
-  2510.13626 p.31 | 2510.13626/table-10/spatial/robot | OpenVLA | 3.7 | Spatial 0.0 3.7 27.7 12.3 50.4 12.0 40.7 19.4
-  2510.13626 p.31 | 2510.13626/table-10/spatial/total | OpenVLA | 19.4 | Spatial 0.0 3.7 27.7 12.3 50.4 12.0 40.7 19.4
-  2510.13626 p.8 | 2510.13626/table-2/camera-viewpoint/success-rate | OpenVLA-OFT (mixed fine-tuned) | 92.8 | robustness (92.8%), surpassing the next best model by 37.2 percentage points. Significant gains are also
-  2510.13626 p.8 | 2510.13626/table-2/object-layout/success-rate | OpenVLA-OFT (mixed fine-tuned) | 77.6 | observed under noise (89.3%) and layout (77.6%) perturbations. These results demonstrate that training with
-  2510.13626 p.8 | 2510.13626/table-2/overall/success-rate | OpenVLA-OFT (mixed fine-tuned) | 79.6 | As shown in Table 2, our method achieves the highest overall success rate (79.6%), outperforming all baseline
-  2510.13626 p.8 | 2510.13626/table-2/sensor-noise/success-rate | OpenVLA-OFT (mixed fine-tuned) | 89.3 | observed under noise (89.3%) and layout (77.6%) perturbations. These results demonstrate that training with
 [exit 0]
