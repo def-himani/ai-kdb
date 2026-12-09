@@ -372,9 +372,14 @@ def save_proposals(ctx: Context, paper: Paper, facts: Facts) -> Path | None:
 
     terms = Terms.load(ctx.root)
     kinds = {"collection": "collection", "roles": "roles"}
+    # Only terms that a fact of this paper actually needs: a result's condition, a dataset's collection or a
+    # training link's role. A proposal nothing uses would only add noise to the ontology.
+    used = {norm(x) for r in facts.results for x in (r.task, r.benchmark, r.suite, r.embodiment, r.perturbation) if x}
+    used |= {norm(c) for d in facts.datasets for c in d.collection} | {norm(t.role) for t in facts.trained_on}
     seen, out = set(), []
     for t in facts.new_terms:
-        if norm(t.label) in seen or terms.resolve(t.label, kinds.get(t.kind, t.kind)):
+        names = {norm(t.label), *map(norm, t.alt_labels)}
+        if norm(t.label) in seen or terms.resolve(t.label, kinds.get(t.kind, t.kind)) or not names & used:
             continue
         seen.add(norm(t.label))
         out.append({"kind": t.kind, "label": t.label, "alt_labels": t.alt_labels, "broader": t.broader,
