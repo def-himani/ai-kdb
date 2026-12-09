@@ -17,37 +17,6 @@
   page: 3
   quote: Our work builds on the Qwen2.5-VL model (Bai et al., 2025), a state-of-the-art
     open-source VLM.
-- kind: benchmarks
-  label: Real-world OOD evaluation suite
-  alt_labels: []
-  broader: null
-  definition: suite of challenging evaluation tasks that involve out-of-domain (OOD)
-    objects, spatial relationships, and multiple pick-and-place tasks
-  arxiv: '2504.19854'
-  page: 6
-  quote: To determine the generalization capabilities of the policy model, we develop
-    a suite of challenging evaluation tasks that involve out-of-domain (OOD) objects,
-    spatial relationships, and multiple pick-and-place tasks, as shown in Fig. 3.
-- kind: benchmarks
-  label: LIBERO benchmark trial count
-  alt_labels: []
-  broader: null
-  definition: predict the end-effector velocity actions to control the robot across
-    500 trials.
-  arxiv: '2504.19854'
-  page: 6
-  quote: predict the end-effector velocity actions to control the robot across 500
-    trials.
-- kind: benchmarks
-  label: NORA evaluation tasks
-  alt_labels: []
-  broader: null
-  definition: 9 diverse tasks to assess its instruction understanding, spatial reasoning,
-    and multi-task motion planning capabilities
-  arxiv: '2504.19854'
-  page: 7
-  quote: We evaluate NORA across 9 diverse tasks to assess its instruction understanding,
-    spatial reasoning, and multi-task motion planning capabilities.
 - kind: tasks
   label: NORA
   alt_labels: []
