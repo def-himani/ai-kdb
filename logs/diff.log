@@ -1,25 +1,6 @@
-$ uv run okf-diff kdb --lake-config kdb.toml --snapshots 199 209
-WARNING diff.row-added         datasets: https://data.aegean.ai/vla/def-himani/datasets/libero-plus-training-dataset (20261209T065052.672966Z-86d3303d)
-WARNING diff.row-added         kdb.media: 4c7a12d3d297a5f6fb73631972b78b5a83ec80a3636aadbae9104bf9edc5ad9d (20261209T065052.130431Z-03713650)
-WARNING diff.row-added         kdb.media: 661de08e0ed1bb4bb4774177cac9fafa94f06b5385fa2f4107a1927b9a4aada7 (20261209T062948.865158Z-7824ffa5)
-WARNING diff.row-added         kdb.media: ab3b8bfb81a5d185b690d853f39d9ff2bf5c07dd1c37a5789eaabf5f18500d1c (20261209T063149.689837Z-03713650)
-WARNING diff.row-added         models: https://data.aegean.ai/vla/def-himani/models/openvla-oft-m (20261209T063150.519294Z-238cc531)
-WARNING diff.row-added         models: https://data.aegean.ai/vla/def-himani/models/openvla-oft-mixed-fine-tuned (20261209T065052.211675Z-d6aec2b0)
-WARNING diff.row-added         models: https://data.aegean.ai/vla/def-himani/models/openvla-oft-w (20261209T063150.519294Z-238cc531)
-WARNING diff.row-added         models: https://data.aegean.ai/vla/def-himani/models/worldvla (20261209T063150.519294Z-238cc531)
-WARNING diff.row-added         papers: https://data.aegean.ai/vla/def-himani/papers/2510.13626 (20261209T063149.797316Z-0705512a)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-10/spatial/background (20261209T063151.433634Z-0ced57ec)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-10/spatial/camera (20261209T063151.433634Z-0ced57ec)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-10/spatial/language (20261209T063151.433634Z-0ced57ec)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-10/spatial/layout (20261209T063151.433634Z-0ced57ec)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-10/spatial/light (20261209T063151.433634Z-0ced57ec)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-10/spatial/noise (20261209T063151.433634Z-0ced57ec)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-10/spatial/robot (20261209T063151.433634Z-0ced57ec)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-10/spatial/total (20261209T063151.433634Z-0ced57ec)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-2/camera-viewpoint/success-rate (20261209T065054.082686Z-a8cf9ed4)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-2/object-layout/success-rate (20261209T065054.082686Z-a8cf9ed4)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-2/overall/success-rate (20261209T065054.082686Z-a8cf9ed4)
-WARNING diff.row-added         results: https://data.aegean.ai/vla/def-himani/results/2510.13626/table-2/sensor-noise/success-rate (20261209T065054.082686Z-a8cf9ed4)
-WARNING diff.row-changed       trained_on: https://data.aegean.ai/vla/def-himani/trained-on/nora/open-x-embodiment (20261209T065053.226994Z-6dc0a644)
-okf-diff: 0 errors, 22 warnings
-[exit 0]
+$ uv run okf-diff kdb --lake-config kdb.toml --snapshots X Y
+usage: okf-diff [-h] [--git OLD_REV NEW_REV] [--lake-config PATH]
+                [--snapshots A B] [--json]
+                bundles [bundles ...]
+okf-diff: error: argument --snapshots: invalid int value: 'X'
+[exit 2]
