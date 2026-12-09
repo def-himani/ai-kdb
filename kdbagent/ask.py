@@ -13,6 +13,7 @@ from __future__ import annotations
 import functools
 import json
 import re
+import threading
 
 from kdb_tools.actions import Context
 from kdb_tools.tools import KdbTools, ToolInputError
@@ -119,11 +120,17 @@ def cap(rows: list, limit: int, what: str) -> dict:
     return out
 
 
+# The model can ask for several tools at once, and they run in parallel threads; one DuckDB connection takes
+# one call at a time ("connection is busy"), so the tools take turns.
+_LAKE = threading.Lock()
+
+
 def _retry(fn):
     @functools.wraps(fn)
     def wrapped(ctx, *args, **kwargs):
         try:
-            out = fn(ctx, *args, **kwargs)
+            with _LAKE:
+                out = fn(ctx, *args, **kwargs)
         except ToolInputError as e:  # a call the model should correct: it gets the message
             raise ModelRetry(str(e)) from e
         key = (fn.__name__, repr(args), repr(sorted(kwargs.items())))
@@ -177,17 +184,23 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
     @_retry
     def search_results(ctx: RunContext[Lookup], model: str | None = None, benchmark: str | None = None,
                        suite: str | None = None, task: str | None = None, embodiment: str | None = None,
-                       perturbation: str | None = None, paper: str | None = None, limit: int = 20) -> dict:
+                       perturbation: str | None = None, paper: str | None = None) -> dict:
         """Result rows matching every filter given, each with its evidence entries to cite. Terms include their
-        narrower terms (task 'manipulation' also finds pick-and-place). model is a model name or iri;
-        paper an arXiv id."""
+        narrower terms (task 'manipulation' also finds pick-and-place). A label that is not a term ('Push-T') is
+        matched against every condition of the row. model is a model name or iri; paper an arXiv id."""
         d = ctx.deps
         models = set(d.entity_iris(model, "models")) if model else None
         if model and not models:
             raise ToolInputError(f"no model is named {model!r}; try find_entities")
-        filt = {"benchmark": d.term_set(benchmark, "benchmarks"), "suite": d.term_set(suite, "benchmarks"),
-                "task": d.term_set(task, "tasks"), "embodiment": d.term_set(embodiment, "embodiments"),
-                "perturbation": d.term_set(perturbation, "perturbations")}
+        given = {"benchmark": (benchmark, "benchmarks"), "suite": (suite, "benchmarks"), "task": (task, "tasks"),
+                 "embodiment": (embodiment, "embodiments"), "perturbation": (perturbation, "perturbations")}
+        filt, loose = {}, []
+        for k, (label, kind) in given.items():
+            try:
+                filt[k] = d.term_set(label, kind)
+            except ToolInputError:  # not a term of that kind ("Push-T" as a task): match it in any condition
+                filt[k], key = None, norm(label)
+                loose.append(key)
         rows = d._q("SELECT iri, title, model, task, benchmark, suite, embodiment, perturbation, value, metric, "
                     "trials FROM results")
         out = []
@@ -201,10 +214,13 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
                 continue
             if any(filt[k] is not None and vals[k] not in filt[k] for k in ("suite", "task", "embodiment", "perturbation")):
                 continue
+            if loose and not all(any(key and key in norm(f"{x or ''} {d.short(x) or ''}") for x in (*vals.values(), title))
+                                 for key in loose):
+                continue
             out.append({"iri": iri, "model": d.short(m), "value": v, "metric": met, "benchmark": d.short(b),
                         "suite": d.short(s), "task": d.short(t), "embodiment": d.short(e),
                         "perturbation": d.short(p), "trials": n, "paper": iri.split("/results/")[1].split("/")[0]})
-        out = cap(out, max(1, min(limit, 40)), "results")
+        out = cap(out, 20, "results")  # fixed: a model once filled a limit argument with a 4,000-digit number
         for r in out["results"]:
             r["evidence"] = d.evidence(r["iri"])
         return out
@@ -260,7 +276,8 @@ def make_agent(model, settings: dict | None = None, retries: int = 5) -> Agent[L
     @_retry
     def sql(ctx: RunContext[Lookup], query: str) -> dict:
         """A read-only SQL SELECT over the tables papers, models, datasets, trained_on, results, contested and
-        analyses (DuckDB syntax). At most 50 rows come back. Select a row's iri column (as iri) to get the evidence
+        analyses (DuckDB syntax; use ILIKE, since LIKE is case-sensitive and iris are lowercase). At most 50 rows
+        come back. Select a row's iri column (as iri) to get the evidence
         entries you need to cite it."""
         q = query.strip().rstrip(";")
         if not re.match(r"(?is)^\s*(select|with)\b", q) or re.search(r"(?i)\b(insert|update|delete|drop|alter|create|attach|copy|install|load|pragma|call|set)\b", q):

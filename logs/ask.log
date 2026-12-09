@@ -1,3 +1,4 @@
-$ uv run kdb ask How much does a Franka Panda robot cost?
-The kDB does not contain the answer. The knowledge base contains performance results for models using the Franka Emika Panda robot, but it does not contain information regarding the cost of the robot.
+$ uv run kdb ask How did OpenVLA perform on LIBERO-Plus under camera perturbations?
+[1] OpenVLA-OFT (mixed fine-tuned) achieved a success rate of 92.8% on the LIBERO-Plus benchmark under camera viewpoint perturbations (https://data.aegean.ai/vla/def-himani/results/2510.13626/table-2/camera-viewpoint/success-rate [0])
+      2510.13626 p.8: table value 92.8
 [exit 0]

@@ -68,7 +68,9 @@ The model server is configured in `kdb.toml`. Any OpenAI-compatible server works
 
 All links must open without requesting access.
 
-- Shared Google Drive folder (lake exports): https://drive.google.com/drive/folders/1fKkHAaCZeRCSxD53YhMyDinzOLWn9mZz?usp=sharing
-- Submission 1 export: `def-himani-198` in the shared folder (lake snapshot 198)
-- Submission 2 export and findings report: _TODO_
-- Demo video: _TODO_
+- Shared Google Drive folder: https://drive.google.com/drive/folders/16bnj1qChPJf0whuIiyn9WZVOGOH__hem?usp=sharing
+- Submission 1 export: `def-himani-201` in the shared folder (lake snapshot 201, git tag `submission-1`)
+- Submission 2 export: `def-himani-208` in the shared folder (lake snapshot 208)
+- Submission 2 findings report: [docs/findings-report.md](docs/findings-report.md)
+- Demo video: `Demo.mov` in the shared folder
+- Slides: https://docs.google.com/presentation/d/1YRr8UasN6bvu68Lk1-8psfEDDWIlkG-RRaYFkr1MFTc/edit?usp=sharing (PDF copy: `Cortex kDB.pdf` in the shared folder)
